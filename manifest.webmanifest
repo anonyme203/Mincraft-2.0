@@ -1,0 +1,17 @@
+{
+  "name": "Cubelands",
+  "short_name": "Cubelands",
+  "description": "Jeu de voxels 3D en monde infini : biomes, minerais, boutique.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#0d1322",
+  "theme_color": "#0d1322",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,3 +1,4 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0d1322"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cubelands"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Cubelands</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -930,4 +931,8 @@ window.__cl = Object.assign(window.__cl || {}, { loginAs, logout, saveKey, getAc
 // ---------- démarrage
 (async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); await loadWorld((Math.random() * 1e9) | 0, null); if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); requestAnimationFrame(frame); })();
 })();
+// installation comme appli (PWA) : uniquement sur un vrai site en https
+try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel=manifest]')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) {}
 </script>
+
+</body></html>
