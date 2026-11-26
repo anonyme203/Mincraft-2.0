@@ -884,13 +884,13 @@ window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.code
 
 // ---------- chargement du monde
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
-async function loadWorld(seed, e, center) {
+async function loadWorld(seed, e, center, rad) { rad = rad === undefined ? 2 : rad;
   worldReady = false; curSeed = seed; SEED = seed | 0; lamps.clear(); editsC.clear(); dirtyQ.length = 0; genJob = null; for (const c of Array.from(chunkMap.values())) unloadChunk(c); chunkMap.clear(); _ck = -1;
   for (let i = mobs.length - 1; i >= 0; i--) scene.remove(mobs[i].g); mobs.length = 0; for (const d of drops) scene.remove(d.m); drops.length = 0;
   const set = (t, p) => { $('ldTxt').textContent = t; $('ldBar').style.width = Math.round(p * 100) + '%'; };
   set('Création du monde…', 0); await nextFrame(); if (e) for (let i = 0; i + 3 < e.length; i += 4) addEdit(e[i], e[i + 1], e[i + 2], e[i + 3]);
   spawnPt = findSpawn(); const cx = center ? center[0] : spawnPt[0], cz = center ? center[1] : spawnPt[2]; buildOffs();
-  for (let k = 0; k < 400; k++) { stream(cx, cz, 14, 3); const [n, t] = meshedNear(cx, cz, 3); set('Sculpture du relief…', n / t); if (n >= t) break; await nextFrame(); } worldReady = true; }
+  for (let k = 0; k < 600; k++) { stream(cx, cz, 26, rad); const [n, t] = meshedNear(cx, cz, rad); set('Sculpture du relief…', n / t); if (n >= t) break; await nextFrame(); } worldReady = true; }
 async function startGame(cont) {
   initAudio(); setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
   await loadWorld(sv ? sv.seed : (Math.random() * 1e9) | 0, sv ? sv.e : null, sv ? [sv.pos[0], sv.pos[2]] : null); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
@@ -929,7 +929,7 @@ function frame(now) {
   renderer.render(scene, camera); }
 window.__cl = Object.assign(window.__cl || {}, { loginAs, logout, saveKey, getAccts, addCoins, openShop, closeShop, buy, sell, buySkin, renderShop, getProfile: () => profile, SKINS, countItem, biomeName, P, mobs, drops, K, T, inv, setScreen, updatePlayer, updMobs, spawnMob, breakBlock, raycast, craft, loadWorld, startGame, buildChar, drawSkin2D, iconURL, trySpawn, boxHit, addItem, tryUse, breakTime, getScreen: () => screen, setDay: v => { dayF = v; }, saveGame, updateInteract, updateWorld, setGm: m => { gm = m; }, getTarget: () => target, setSel: v => { P.sel = v; }, chunkCount: () => Array.from(chunkMap.values()).filter(c => c.meshed).length, dirtyN: () => dirtyQ.length, getInv: () => inv, getB, stream, chunkMap, genChunk, heightAt, findSpawn, buildChunkData, meshChunk, unloadFar, getChunk, getHM });
 // ---------- démarrage
-(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); await loadWorld((Math.random() * 1e9) | 0, null); if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); requestAnimationFrame(frame); })();
+(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); requestAnimationFrame(frame); })();
 })();
 // installation comme appli (PWA) : uniquement sur un vrai site en https
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel=manifest]')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) {}
