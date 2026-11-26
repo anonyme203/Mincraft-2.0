@@ -92,11 +92,14 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 #shop{background:rgba(8,12,24,.78);z-index:16;align-items:center;justify-content:center;padding:12px;overflow:auto}.shopbox{width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .shophd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.shophd h2{margin:0;font:700 18px var(--disp);letter-spacing:.1em;color:var(--amber);flex:1}.coinbig{display:flex;align-items:center;gap:8px;font:700 18px var(--disp);color:var(--amber)}.coinbig .coin{width:18px;height:18px}.shophd .btn{padding:8px 14px;font-size:12px}
 .shopbox h3{margin:10px 0 6px;font:700 12px var(--disp);letter-spacing:.12em;color:var(--amber)}.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}#shopMsg{min-height:18px;margin:0;font-size:13px}.shopbox p{font-size:13px;line-height:1.45}
+#online{align-items:center;justify-content:center;padding:16px;background:rgba(8,12,24,.88);overflow:auto;z-index:31}
+#onForm{display:flex;gap:8px;flex-wrap:wrap}#onForm input{flex:1 1 140px;min-width:0;font:700 18px var(--disp);letter-spacing:.2em;text-transform:uppercase;padding:12px 14px;background:rgba(242,238,227,.1);color:var(--bone);border:2px solid rgba(242,238,227,.25);outline:none;text-align:center}#onForm input:focus{border-color:var(--moss)}
+#netChip{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:max(70px,calc(env(safe-area-inset-top,0px) + 66px));background:rgba(13,19,34,.7);border:0;color:var(--sky);font:700 12px var(--disp);letter-spacing:.06em;padding:5px 10px;cursor:pointer;pointer-events:auto;z-index:5}
 </style>
 <div id="app">
 <canvas id="gl"></canvas><div class="fx" id="uw"></div><div class="fx" id="hurt"></div>
 <div id="hud" hidden>
- <button id="coins" type="button" aria-label="Boutique"><span class="coin"></span><b id="coinN">0</b><i id="coinGain"></i></button><div id="cross"></div><div id="coord"></div><div id="dbg" hidden></div><div id="quest" hidden></div><div id="toasts"></div>
+ <button id="coins" type="button" aria-label="Boutique"><span class="coin"></span><b id="coinN">0</b><i id="coinGain"></i></button><button id="netChip" type="button" hidden></button><div id="cross"></div><div id="coord"></div><div id="dbg" hidden></div><div id="quest" hidden></div><div id="toasts"></div>
  <div id="itemname"></div>
  <div id="stat"><div class="bar hp" id="bHp"></div><div class="bar arm" id="bArm"></div><div class="bar food" id="bFood"></div></div>
  <div id="hotbar"></div>
@@ -114,7 +117,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
   <div class="acctbar" id="acctBar"><img id="acctPic" alt="" hidden><b id="acctTxt"></b><button class="btn alt" id="btnAcct" type="button">Changer de compte</button></div>
   <div class="modes" id="modes"></div>
-  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button></div>
+  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button><button class="btn alt" id="btnOnline" type="button">En ligne</button></div>
   <p class="keys"><kbd>ZQSD</kbd> / <kbd>WASD</kbd> bouger · <kbd>Espace</kbd> sauter · <kbd>Maj</kbd> courir · <kbd>E</kbd> sac et fabrication · <kbd>V</kbd> vue 3D · <kbd>1-9</kbd> barre d'objets · <kbd>F3</kbd> infos · Créatif : double-saut pour voler, <kbd>R</kbd> pour voler très vite.</p>
  </div>
  <aside class="chars card"><h2>Personnages</h2><div id="skinGrid"></div><p id="skinInfo"></p></aside>
@@ -130,9 +133,18 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
+<section id="online" class="screen" hidden><div class="acct-in card">
+ <h2>Jouer en ligne</h2>
+ <p>Joue avec tes amis dans le même monde : l'un crée un salon et reçoit un code, les autres le saisissent. Vous voyez les autres joueurs et les blocs posés ou cassés. Les monstres et les animaux restent propres à chacun.</p>
+ <button class="btn" id="onHost" type="button">Créer un salon avec ma partie</button>
+ <div class="sep"><span>ou</span></div>
+ <form id="onForm" onsubmit="return false"><input id="onCode" type="text" maxlength="8" placeholder="Code du salon" aria-label="Code du salon" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn" id="onJoin" type="button">Rejoindre</button></form>
+ <p class="note" id="onMsg" role="status"></p>
+ <button class="btn alt" id="onClose" type="button">Retour</button>
+</div></section>
 <div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
-<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
+<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="pNet" style="margin-top:10px;font-size:14px;color:var(--sky)"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
 <div id="win" class="screen ovl" hidden><h2>Victoire !</h2><p>La Balise brille de nouveau sur les Cubelands. Un nouveau personnage t'attend dans le menu.</p><button class="btn" id="btnWin" type="button">Continuer l'exploration</button></div>
 <section id="inv" class="screen" hidden><div class="invbox">
@@ -423,7 +435,7 @@ function stream(px, pz, budget, rad) { const t0 = performance.now(), pcx = Math.
 function unloadFar(px, pz) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; for (const c of Array.from(chunkMap.values())) if (Math.max(Math.abs(c.cx - pcx), Math.abs(c.cz - pcz)) > RDIST + 3) unloadChunk(c); }
 function meshedNear(px, pz, rad) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; let n = 0, t = 0; for (let dz = -rad; dz <= rad; dz++) for (let dx = -rad; dx <= rad; dx++) { t++; const c = getChunk(pcx + dx, pcz + dz); if (c && c.meshed) n++; } return [n, t]; }
 function setBlock(x, y, z, id, rec) { const c = getChunk(x >> 4, z >> 4); if (!c || y < 1 || y >= H) return; const lx = x & 15, lz = z & 15, li = ((y << 4) + lz) * 16 + lx, old = c.b[li]; if (old === id) return;
-  c.b[li] = id; if (rec !== false) addEdit(x, y, z, id); const lk = x + ',' + y + ',' + z; if (old === 17) lamps.delete(lk); if (id === 17) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
+  c.b[li] = id; if (rec !== false) { addEdit(x, y, z, id); if (net.role && !netApplying) netSendAll({ t: 'b', x, y, z, id }); } const lk = x + ',' + y + ',' + z; if (old === 17) lamps.delete(lk); if (id === 17) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
   if (old === 17 || id === 17) markAround(x, z, 9); else { markDirty(c.cx, c.cz); if (lx === 0) markDirty(c.cx - 1, c.cz); if (lx === 15) markDirty(c.cx + 1, c.cz); if (lz === 0) markDirty(c.cx, c.cz - 1); if (lz === 15) markDirty(c.cx, c.cz + 1); } }
 
 // ---------- ciel
@@ -570,7 +582,7 @@ const saveProfile = () => { if (acct) store.set(profKey(), JSON.stringify(profil
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[0];
 const saveKey = m => 'cubelands.save.v2.' + (acct ? acct.id + '.' : '') + m;
 let lastSave = 0;
-function saveGame(manual) { if (!worldReady || !acct || screen === 'menu' || screen === 'acct') return false; const e = flatEdits();
+function saveGame(manual) { if (!worldReady || !acct || net.role === 'guest' || screen === 'menu' || screen === 'acct') return false; const e = flatEdits();
   const ok = store.set(saveKey(gm), JSON.stringify({ dp: DEEP, seed: curSeed, e, inv: inv.map(s => s ? [s.id, s.n] : 0), armor: P.armor, sel: P.sel, pos: [P.x, P.y, P.z, P.yaw, P.pitch], hp: P.hp, hunger: P.hunger, time: P.time, qi, R, fly: P.flying })); saveProfile();
   if (ok) { lastSave = Date.now(); const s = $('saveInd'); if (s) { s.textContent = '✔ Partie sauvegardée'; s.className = 'on'; clearTimeout(saveGame.t); saveGame.t = setTimeout(() => { s.className = ''; }, 1600); } }
   else if (manual) toast('Sauvegarde impossible : stockage du navigateur plein ou bloqué.', false);
@@ -746,7 +758,7 @@ const isTouch = (window.matchMedia && matchMedia('(pointer: coarse)').matches) |
 const locked = () => document.pointerLockElement === canvas;
 function setScreen(s) { const prev = screen; screen = s; if (s === 'pause' && prev === 'play') saveGame(); const sh = (id, v) => { $(id).hidden = !v; }; sh('menu', s === 'menu'); sh('acct', s === 'acct'); sh('loading', s === 'loading'); sh('resume', s === 'resume'); sh('pause', s === 'pause'); sh('dead', s === 'dead'); sh('win', s === 'win'); sh('inv', s === 'inv'); sh('shop', s === 'shop');
   $('hud').hidden = !(s === 'play' || s === 'pause' || s === 'inv' || s === 'resume' || s === 'dead' || s === 'win'); if (s === 'dead') $('deadTxt').textContent = onDeadReason;
-  if (s !== 'play' && s !== 'resume' && locked()) try { document.exitPointerLock(); } catch (e) {} if (s === 'inv') renderInv(); if (s !== 'play') { mouseL = mouseR = false; T.brk = false; for (const k in K) K[k] = false; } $('touch').style.visibility = s === 'play' ? 'visible' : 'hidden'; hudDirty = true; updCoins(); }
+  if (s !== 'play' && s !== 'resume' && locked()) try { document.exitPointerLock(); } catch (e) {} if (s === 'inv') renderInv(); if (s !== 'play') { mouseL = mouseR = false; T.brk = false; for (const k in K) K[k] = false; } $('touch').style.visibility = s === 'play' ? 'visible' : 'hidden'; hudDirty = true; updCoins(); netUI(); }
 function requestLock() { if (isTouch || noLock) return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => { noLock = true; }); } catch (e) { noLock = true; } }
 document.addEventListener('pointerlockerror', () => { if (!noLock) toast('Souris non capturée : clic droit maintenu pour regarder, relâche pour poser un bloc.'); noLock = true; if (screen === 'resume') { setScreen('play'); } });
 document.addEventListener('pointerlockchange', () => { if (!locked() && screen === 'play' && !noLock) setScreen('pause'); });
@@ -821,6 +833,67 @@ function renderShop() { updCoins(); const tabs = $('shopTabs'), list = $('shopLi
   else { const g = document.createElement('div'); g.className = 'shopgrid'; for (const s of SKINS) { const sw = document.createElement('div'); sw.className = 'slot'; sw.style.background = 'linear-gradient(180deg,' + s.c.skin + ' 0 28%,' + s.c.shirt + ' 28% 62%,' + s.c.pants + ' 62%)';
       const own = !!profile.unlocked[s.id]; g.appendChild(shopRow(sw, s.n, own ? 'Débloqué' : s.req ? s.req[2] : '', own ? [shopBtn(profile.skin === s.id ? 'Équipé' : 'Équiper', () => { profile.skin = s.id; saveProfile(); rebuildChar(); renderShop(); }, 1)] : [shopBtn(SKIN_PRICE[s.id] + ' ●', () => buySkin(s), (profile.coins | 0) < SKIN_PRICE[s.id])])); } list.appendChild(g); } }
 $('shopClose').addEventListener('click', closeShop); $('pShop').addEventListener('click', () => openShop('pause')); $('coins').addEventListener('click', () => { if (screen === 'play') openShop('play'); });
+// ---------- jeu en ligne : pair à pair via PeerJS (un joueur héberge, les autres rejoignent avec un code)
+const net = { role: null, peer: null, conns: new Map(), code: '', players: new Map(), sendT: 0, timeT: 0, joining: null };
+let netApplying = false;
+const NET_PREFIX = 'cubelands-', NET_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const netMsg = (t, bad) => { const m = $('onMsg'); m.textContent = t; m.style.color = bad ? 'var(--coral)' : 'var(--moss)'; };
+function loadPeerLib() { return new Promise((res, rej) => { if (window.Peer) return res(); const s = document.createElement('script'); s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'; s.onload = () => (window.Peer ? res() : rej(new Error('lib'))); s.onerror = () => rej(new Error('net')); document.head.appendChild(s); }); }
+function netUI() { const chip = $('netChip'), on = net.role !== null; chip.hidden = !on || !(screen === 'play'); if (on) chip.textContent = '● ' + net.code + ' · ' + (net.players.size + 1) + ' joueur' + (net.players.size ? 's' : '');
+  const pn = $('pNet'); pn.textContent = on ? (net.role === 'host' ? 'Salon en ligne : donne le code ' + net.code + ' à tes amis (' + (net.players.size + 1) + ' joueur' + (net.players.size ? 's' : '') + ').' : 'Connecté au salon ' + net.code + ' (' + (net.players.size + 1) + ' joueurs). Ta partie n\'est pas sauvegardée ici.') : '';
+  $('pSave').style.display = net.role === 'guest' ? 'none' : ''; }
+function netSendAll(d, except) { net.conns.forEach((c, id) => { if (id !== except && c.open) { try { c.send(d); } catch (e) {} } }); }
+function mkNameTag(name) { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d'); g.font = '700 30px sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(13,19,34,.7)'; const w = Math.min(244, g.measureText(name).width + 24); g.fillRect(128 - w / 2, 8, w, 46); g.fillStyle = '#f2eee3'; g.fillText(name.slice(0, 14), 128, 43);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); sp.scale.set(1.7, .42, 1); sp.position.y = 2.25; return sp; }
+function netAddPlayer(id, name, skin) { if (net.players.has(id)) return; const ch = buildChar(skinById(skin)); ch.g.add(mkNameTag(name)); scene.add(ch.g); net.players.set(id, { id, name, skin, ch, x: 0, y: -999, z: 0, tx: 0, ty: -999, tz: 0, yaw: 0, pitch: 0, sp: 0, wt: 0, seen: false }); netUI(); }
+function netDropPlayer(id) { const p = net.players.get(id); if (!p) return; scene.remove(p.ch.g); net.players.delete(id); toast(p.name + ' a quitté la partie'); netUI(); }
+function netLeave() { try { net.conns.forEach(c => c.close()); } catch (e) {} try { if (net.peer) net.peer.destroy(); } catch (e) {} net.players.forEach(p => scene.remove(p.ch.g)); net.players.clear(); net.conns.clear(); net.peer = null; net.role = null; net.code = ''; netUI(); }
+function netApplyBlock(x, y, z, id) { netApplying = true; try { if (getChunk(x >> 4, z >> 4)) setBlock(x, y, z, id, true); else addEdit(x, y, z, id); } finally { netApplying = false; } }
+function netOnData(conn, d) { if (!d || typeof d !== 'object') return;
+  if (d.t === 'p') { const id = net.role === 'host' ? conn.peer : d.id; const p = net.players.get(id); if (!p) return; p.tx = d.x; p.ty = d.y; p.tz = d.z; p.yaw = d.yaw; p.pitch = d.pitch; p.sp = d.sp; if (!p.seen) { p.seen = true; p.x = d.x; p.y = d.y; p.z = d.z; }
+    if (net.role === 'host') netSendAll({ t: 'p', id, x: d.x, y: d.y, z: d.z, yaw: d.yaw, pitch: d.pitch, sp: d.sp }, conn.peer); }
+  else if (d.t === 'b') { if ([d.x, d.y, d.z, d.id].every(Number.isFinite)) { netApplyBlock(d.x, d.y, d.z, d.id); if (net.role === 'host') netSendAll(d, conn.peer); } }
+  else if (d.t === 'time') { if (net.role === 'guest' && Number.isFinite(d.v)) P.time = d.v; }
+  else if (d.t === 'join' && net.role === 'guest') netAddPlayer(d.id, d.name, d.skin);
+  else if (d.t === 'left' && net.role === 'guest') netDropPlayer(d.id);
+  else if (d.t === 'hi' && net.role === 'host') { const name = String(d.name || 'Joueur').slice(0, 16), skin = String(d.skin || 'explorer'); conn.meta2 = { name, skin };
+    conn.send({ t: 'world', seed: curSeed, gm, time: P.time, host: { id: net.peer.id, name: acct ? acct.name : 'Hôte', skin: profile.skin } });
+    const e = flatEdits(); for (let i = 0; i < e.length; i += 4000) conn.send({ t: 'edits', e: e.slice(i, i + 4000) });
+    const others = []; net.players.forEach(p => others.push({ id: p.id, name: p.name, skin: p.skin })); conn.send({ t: 'ready', players: others });
+    netSendAll({ t: 'join', id: conn.peer, name, skin }, conn.peer); netAddPlayer(conn.peer, name, skin); toast(name + ' a rejoint la partie', true); sfx('unlock'); }
+  else if (net.joining) { const j = net.joining;
+    if (d.t === 'world') { j.seed = d.seed; j.gm = d.gm; j.time = d.time; j.host = d.host; }
+    else if (d.t === 'edits' && Array.isArray(d.e)) j.e.push(...d.e);
+    else if (d.t === 'ready') { j.players = d.players || []; j.done(); } } }
+function netWire(conn) { conn.on('data', d => netOnData(conn, d)); conn.on('close', () => { net.conns.delete(conn.peer); if (net.role === 'host') { netSendAll({ t: 'left', id: conn.peer }, conn.peer); netDropPlayer(conn.peer); } else if (net.role === 'guest') { toast("L'hôte a quitté la partie", true); netLeave(); if (screen === 'play' || screen === 'pause') { saveNoop(); openMenu(); } } }); conn.on('error', () => {}); }
+const saveNoop = () => {};
+async function netCreateHost() { await loadPeerLib();
+  for (let k = 0; k < 6; k++) { let code = ''; for (let i = 0; i < 5; i++) code += NET_ALPHA[(Math.random() * NET_ALPHA.length) | 0];
+    const ok = await new Promise(res => { let peer; try { peer = new window.Peer(NET_PREFIX + code); } catch (e) { return res(false); } const to = setTimeout(() => { try { peer.destroy(); } catch (e) {} res(false); }, 10000);
+      peer.on('open', () => { clearTimeout(to); net.peer = peer; res(true); }); peer.on('error', () => { clearTimeout(to); try { peer.destroy(); } catch (e) {} res(false); }); });
+    if (ok) { net.role = 'host'; net.code = code; net.peer.on('connection', c => { net.conns.set(c.peer, c); netWire(c); }); net.peer.on('disconnected', () => { try { net.peer.reconnect(); } catch (e) {} }); return code; } }
+  throw new Error('salon'); }
+async function netJoin(code) { await loadPeerLib(); code = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const peer = await new Promise((res, rej) => { const p = new window.Peer(); const to = setTimeout(() => rej(new Error('serveur')), 10000); p.on('open', () => { clearTimeout(to); res(p); }); p.on('error', () => { clearTimeout(to); rej(new Error('serveur')); }); });
+  net.peer = peer; const conn = peer.connect(NET_PREFIX + code, { reliable: true });
+  const join = await new Promise((res, rej) => { const j = { e: [], done: () => { clearTimeout(to); res(j); } }; net.joining = j; const to = setTimeout(() => rej(new Error('salon')), 15000);
+    conn.on('open', () => { net.conns.set(conn.peer, conn); netWire(conn); conn.send({ t: 'hi', name: acct ? acct.name : 'Joueur', skin: profile.skin }); }); conn.on('error', () => { clearTimeout(to); rej(new Error('salon')); }); peer.on('error', () => { clearTimeout(to); rej(new Error('salon')); }); });
+  net.joining = null; net.role = 'guest'; net.code = code; return join; }
+function netTick(dt) { if (!net.role) return; net.sendT += dt; if (net.sendT > .1) { net.sendT = 0; const d = { t: 'p', id: net.peer ? net.peer.id : '', x: +P.x.toFixed(2), y: +P.y.toFixed(2), z: +P.z.toFixed(2), yaw: +P.yaw.toFixed(2), pitch: +P.pitch.toFixed(2), sp: +Math.hypot(P.vx, P.vz).toFixed(1) }; netSendAll(d); }
+  if (net.role === 'host') { net.timeT += dt; if (net.timeT > 5) { net.timeT = 0; netSendAll({ t: 'time', v: P.time }); } }
+  net.players.forEach(p => { const k = Math.min(1, dt * 12); p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; p.z += (p.tz - p.z) * k; const c = p.ch; c.g.position.set(p.x, p.y, p.z); c.g.rotation.y = p.yaw + Math.PI; p.wt += dt * 9 * Math.min(1, p.sp / 4); const sw = Math.sin(p.wt) * Math.min(1, p.sp / 4) * .8;
+    c.legL.rotation.x = sw; c.legR.rotation.x = -sw; c.armL.rotation.x = -sw * .8; c.armR.rotation.x = sw * .8; c.head.rotation.x = -p.pitch * .6; c.g.visible = p.seen; }); }
+// ----- interface
+$('btnOnline').addEventListener('click', () => { $('online').hidden = false; netMsg(''); $('onCode').value = ''; });
+$('onClose').addEventListener('click', () => { $('online').hidden = true; });
+const onBusy = b => { $('onHost').disabled = $('onJoin').disabled = b; };
+$('onHost').addEventListener('click', async () => { onBusy(true); netMsg('Création du salon…');
+  try { await netCreateHost(); } catch (e) { netMsg("Impossible de créer le salon (connexion ?). Réessaie.", true); onBusy(false); return; }
+  $('online').hidden = true; onBusy(false); tryLandscape(); await startGame(!!store.get(saveKey(gm))); netUI(); toast('Salon ouvert. Code : ' + net.code, true); });
+$('onJoin').addEventListener('click', async () => { const code = $('onCode').value.trim(); if (code.replace(/[^A-Za-z0-9]/g, '').length < 5) { netMsg('Entre le code à 5 caractères.', true); return; } onBusy(true); netMsg('Connexion au salon…');
+  let join; try { join = await netJoin(code); } catch (e) { netLeave(); netMsg(e.message === 'salon' ? 'Salon introuvable. Vérifie le code (et que l\'hôte est en ligne).' : 'Connexion impossible. Réessaie.', true); onBusy(false); return; }
+  $('online').hidden = true; onBusy(false); tryLandscape(); await startGame(false, join); join.players.concat(join.host ? [join.host] : []).forEach(p => netAddPlayer(p.id, p.name, p.skin)); netUI(); toast('Tu as rejoint le salon ' + net.code, true); });
+$('netChip').addEventListener('click', () => { try { navigator.clipboard.writeText(net.code).then(() => toast('Code copié : ' + net.code), () => toast('Code : ' + net.code)); } catch (e) { toast('Code : ' + net.code); } });
 
 // ---------- entrées
 function look(dx, dy, s) { P.yaw -= dx * s; P.pitch = clamp(P.pitch - dy * s, -1.55, 1.55); }
@@ -876,7 +949,7 @@ $('pSound').addEventListener('click', () => { soundOn = !soundOn; $('pSound').te
 const saveInfo = () => { const t = lastSave ? Math.max(0, Math.round((Date.now() - lastSave) / 1000)) : -1; $('saveInfo').textContent = t < 0 ? 'Pas encore sauvegardé pendant cette session. Sauvegarde automatique toutes les 20 s.' : 'Dernière sauvegarde : ' + (t < 5 ? 'à l\'instant' : t < 60 ? 'il y a ' + t + ' s' : 'il y a ' + Math.round(t / 60) + ' min') + '. Sauvegarde automatique toutes les 20 s.'; };
 $('pSave').addEventListener('click', () => { if (saveGame(true)) { toast('Partie sauvegardée'); sfx('pick'); } saveInfo(); });
 setInterval(() => { if (screen === 'pause') saveInfo(); }, 1000);
-$('pMenu').addEventListener('click', () => { saveGame(true); openMenu(); });
+$('pMenu').addEventListener('click', () => { saveGame(true); netLeave(); openMenu(); });
 $('btnRespawn').addEventListener('click', () => { respawn(); setScreen(isTouch ? 'play' : 'resume'); });
 $('btnWin').addEventListener('click', () => { setScreen(isTouch ? 'play' : 'resume'); });
 window.addEventListener('pagehide', () => saveGame()); document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); }); setInterval(() => { if (screen === 'play') saveGame(); }, 20000);
@@ -891,12 +964,12 @@ async function loadWorld(seed, e, center, rad) { rad = rad === undefined ? 2 : r
   set('Création du monde…', 0); await nextFrame(); if (e) for (let i = 0; i + 3 < e.length; i += 4) addEdit(e[i], e[i + 1], e[i + 2], e[i + 3]);
   spawnPt = findSpawn(); const cx = center ? center[0] : spawnPt[0], cz = center ? center[1] : spawnPt[2]; buildOffs();
   for (let k = 0; k < 600; k++) { stream(cx, cz, 26, rad); const [n, t] = meshedNear(cx, cz, rad); set('Sculpture du relief…', n / t); if (n >= t) break; await nextFrame(); } worldReady = true; }
-async function startGame(cont) {
-  initAudio(); setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
-  await loadWorld(sv ? sv.seed : (Math.random() * 1e9) | 0, sv ? sv.e : null, sv ? [sv.pos[0], sv.pos[2]] : null); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
+async function startGame(cont, join) {
+  initAudio(); if (join) gm = join.gm; setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
+  await loadWorld(sv ? sv.seed : join ? join.seed : (Math.random() * 1e9) | 0, sv ? sv.e : join ? join.e : null, sv ? [sv.pos[0], sv.pos[2]] : null); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
   if (sv) { sv.inv.forEach((s, i) => { inv[i] = s ? { id: s[0], n: s[1] } : null; }); P.armor = sv.armor || P.armor; P.sel = sv.sel || 0; [P.x, P.y, P.z, P.yaw, P.pitch] = sv.pos; P.hp = sv.hp; P.hunger = sv.hunger; P.time = sv.time; qi = sv.qi || 0; R = Object.assign(R, sv.R || {}); P.flying = !!sv.fly; }
   else { [P.x, P.y, P.z] = spawnPt; P.yaw = 0; P.pitch = 0; P.hp = 20; P.hunger = 20; P.sel = 0; P.time = .08; if (gm === 'creatif') [1, 2, 3, 8, 13, 17, 14, 6, 5].forEach((id, i) => { inv[i] = { id, n: 64 }; }); else if (gm === 'aventure') { inv[0] = { id: IT.APPLE, n: 3 }; setTimeout(() => toast('Les Cubelands ont perdu leur Balise. Retrouve-la.', true), 800); } }
-  P.fallPeak = P.y; rebuildChar(); hudDirty = true; setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
+  if (join) P.time = join.time; P.fallPeak = P.y; rebuildChar(); hudDirty = true; setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
 function openMenu() { setScreen('menu'); renderModes(); renderSkins(); $('acctTxt').textContent = acct ? (acct.provider === 'google' ? 'Google · ' : '') + acct.name : ''; const pc = $('acctPic'); pc.hidden = !(acct && acct.pic); if (acct && acct.pic) pc.src = acct.pic; }
 
 // ---------- rendu
@@ -917,7 +990,7 @@ function frame(now) {
   camera.rotation.order = 'YXZ'; camera.rotation.set(P.pitch, P.yaw, 0); camera.position.copy(eye);
   if (thirdPerson) { const d = dirVec(), r = raycast(eye.x, eye.y, eye.z, -d[0], -d[1], -d[2], 4.2), dist = r ? Math.max(.4, r.t - .25) : 4; camera.position.set(eye.x - d[0] * dist, eye.y - d[1] * dist, eye.z - d[2] * dist); }
   updateSky(P.time, camera.position); U.uPos.value.set(P.x, P.y + 1.2, P.z); $('uw').style.opacity = underwater ? 1 : 0; $('hurt').style.opacity = clamp(hurtFlash, 0, 1);
-  if (charObj) { const c = charObj; c.g.visible = thirdPerson; c.g.position.set(P.x, P.y, P.z); c.g.rotation.y = P.yaw + Math.PI; const sp = Math.min(1, Math.hypot(P.vx, P.vz) / 4); walkT += dt * 9 * sp; const sw = Math.sin(walkT) * sp * .8;
+  netTick(dt); if (charObj) { const c = charObj; c.g.visible = thirdPerson; c.g.position.set(P.x, P.y, P.z); c.g.rotation.y = P.yaw + Math.PI; const sp = Math.min(1, Math.hypot(P.vx, P.vz) / 4); walkT += dt * 9 * sp; const sw = Math.sin(walkT) * sp * .8;
     c.legL.rotation.x = sw; c.legR.rotation.x = -sw; c.armL.rotation.x = -sw * .8; c.armR.rotation.x = sw * .8 - (swing > 0 ? Math.sin(swing / .25 * Math.PI) * 1.4 : 0); c.head.rotation.x = -P.pitch * .6; c.setArmor(armorTiers()); }
   const hid = heldItem(); if (hid !== heldId) { heldId = hid; if (heldM) { heldRoot.remove(heldM); heldM = null; } if (hid) { heldM = itemMesh(hid, ITEMS[hid].kind === 'block' ? .3 : .55); heldRoot.add(heldM); } }
   if (heldM) { const sw = swing > 0 ? Math.sin(swing / .25 * Math.PI) : 0, bob = Math.sin(walkT) * .015; const blk = ITEMS[hid].kind === 'block'; heldM.position.set(.42 - sw * .1, -.36 + bob - sw * .08, -.7 - sw * .12); heldM.rotation.set(blk ? .2 - sw * .6 : -.2 - sw * .9, blk ? -.6 : .3, blk ? 0 : -.2); }
@@ -927,7 +1000,7 @@ function frame(now) {
   if (hudDirty) renderHud(); if (P.sel !== lastSel) { lastSel = P.sel; hudDirty = true; }
   if (!$('dbg').hidden) $('dbg').textContent = Math.round(fps) + ' fps\nxyz ' + P.x.toFixed(1) + ' ' + P.y.toFixed(1) + ' ' + P.z.toFixed(1) + '\nheure ' + P.time.toFixed(2) + ' · mobs ' + mobs.length + ' · objets ' + drops.length;
   renderer.render(scene, camera); }
-window.__cl = Object.assign(window.__cl || {}, { loginAs, logout, saveKey, getAccts, addCoins, openShop, closeShop, buy, sell, buySkin, renderShop, getProfile: () => profile, SKINS, countItem, biomeName, P, mobs, drops, K, T, inv, setScreen, updatePlayer, updMobs, spawnMob, breakBlock, raycast, craft, loadWorld, startGame, buildChar, drawSkin2D, iconURL, trySpawn, boxHit, addItem, tryUse, breakTime, getScreen: () => screen, setDay: v => { dayF = v; }, saveGame, updateInteract, updateWorld, setGm: m => { gm = m; }, getTarget: () => target, setSel: v => { P.sel = v; }, chunkCount: () => Array.from(chunkMap.values()).filter(c => c.meshed).length, dirtyN: () => dirtyQ.length, getInv: () => inv, getB, stream, chunkMap, genChunk, heightAt, findSpawn, buildChunkData, meshChunk, unloadFar, getChunk, getHM });
+window.__cl = Object.assign(window.__cl || {}, { net, netCreateHost, netJoin, netAddPlayer, netUI, netTick, setBlock, getB, loginAs, logout, saveKey, getAccts, addCoins, openShop, closeShop, buy, sell, buySkin, renderShop, getProfile: () => profile, SKINS, countItem, biomeName, P, mobs, drops, K, T, inv, setScreen, updatePlayer, updMobs, spawnMob, breakBlock, raycast, craft, loadWorld, startGame, buildChar, drawSkin2D, iconURL, trySpawn, boxHit, addItem, tryUse, breakTime, getScreen: () => screen, setDay: v => { dayF = v; }, saveGame, updateInteract, updateWorld, setGm: m => { gm = m; }, getTarget: () => target, setSel: v => { P.sel = v; }, chunkCount: () => Array.from(chunkMap.values()).filter(c => c.meshed).length, dirtyN: () => dirtyQ.length, getInv: () => inv, getB, stream, chunkMap, genChunk, heightAt, findSpawn, buildChunkData, meshChunk, unloadFar, getChunk, getHM });
 // ---------- démarrage
 (async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); requestAnimationFrame(frame); })();
 })();
