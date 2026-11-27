@@ -76,7 +76,6 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 #rot h2{margin:0;font:700 20px var(--disp);color:var(--amber)}#rot p{margin:0;color:var(--dim);max-width:30ch;line-height:1.5}
 .ph{width:46px;height:78px;border:4px solid var(--bone);border-radius:8px;position:relative;animation:turn 2.4s ease-in-out infinite}.ph:after{content:"";position:absolute;left:50%;bottom:6px;width:12px;height:3px;margin-left:-6px;background:var(--bone)}
 @keyframes turn{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
-@media (orientation:portrait){body.touch #rot{display:flex}}
 @media (orientation:landscape) and (max-height:480px){.logo{font-size:38px;text-shadow:3px 3px 0 #1f7a4d,5px 5px 0 rgba(0,0,0,.45)}.menu-in{gap:8px}.tag,.keys,.mode small,#skinInfo{display:none}.mode{padding:8px}.mode img{width:28px;height:28px}.card{padding:12px 14px 12px 18px}.skin{padding:3px 2px 4px}.skin canvas{max-width:40px}.skin small{display:none}.btn{padding:10px 16px;font-size:13px}.slot{width:38px;height:38px}#stat{bottom:58px}#itemname{bottom:90px}#toasts{top:8%}.ovl h2{font-size:30px}.invbox{gap:8px}.grid{grid-template-columns:repeat(9,38px)}.grid .slot{width:38px;height:38px}.armrow canvas{width:48px;height:84px}.crafts{max-height:60vh}}
 #saveInd{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:40;padding:6px 12px;border-radius:999px;background:rgba(13,19,34,.82);color:var(--moss);font:600 13px "Space Grotesk",system-ui,sans-serif;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}#saveInd.on{opacity:1;transform:none}
 #acct{align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));background:radial-gradient(120% 90% at 50% 0,#1b2a4a,var(--ink));overflow:auto;z-index:30}
@@ -151,6 +150,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 <script>
 (() => {
 'use strict';
+  window.addEventListener('error', ev => { const t = document.getElementById('ldTxt'); if (t && !window.__ok) t.textContent = 'Erreur au chargement. Recharge la page. (' + (ev.message || '') + ')'; });
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -407,7 +407,7 @@ function drawIcon(g, id) {
 function iconURL(id) { if (iconCache[id]) return iconCache[id]; const c = document.createElement('canvas'); c.width = c.height = 32; drawIcon(c.getContext('2d'), id); let u = ''; try { u = c.toDataURL(); } catch (e) {} return (iconCache[id] = u); }
 
 // ---------- THREE
-const canvas = $('gl'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+const canvas = $('gl'); let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (err) { const t = $('ldTxt'); if (t) t.textContent = 'Ton appareil ou navigateur ne gère pas le jeu 3D (WebGL). Essaie Safari ou Chrome à jour.'; throw err; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(72, 1, .06, 320); scene.add(camera);
 const ambient = new THREE.AmbientLight(0xffffff, .8), sun = new THREE.DirectionalLight(0xffffff, .6); sun.position.set(.4, 1, .3); scene.add(ambient, sun);
@@ -897,19 +897,23 @@ window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.code
 
 // ---------- chargement du monde
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
-async function loadWorld(seed, e, center, rad) { rad = rad === undefined ? 2 : rad;
+let LOADRAD = 2;
+async function loadWorld(seed, e, center, rad) { rad = rad === undefined ? LOADRAD : rad;
   worldReady = false; curSeed = seed; SEED = seed | 0; lamps.clear(); editsC.clear(); dirtyQ.length = 0; genJob = null; for (const c of Array.from(chunkMap.values())) unloadChunk(c); chunkMap.clear(); _ck = -1;
   for (let i = mobs.length - 1; i >= 0; i--) scene.remove(mobs[i].g); mobs.length = 0; for (const d of drops) scene.remove(d.m); drops.length = 0;
   const set = (t, p) => { $('ldTxt').textContent = t; $('ldBar').style.width = Math.round(p * 100) + '%'; };
   set('Création du monde…', 0); await nextFrame(); if (e) for (let i = 0; i + 3 < e.length; i += 4) addEdit(e[i], e[i + 1], e[i + 2], e[i + 3]);
   spawnPt = findSpawn(); const cx = center ? center[0] : spawnPt[0], cz = center ? center[1] : spawnPt[2]; buildOffs();
-  for (let k = 0; k < 600; k++) { stream(cx, cz, 26, rad); const [n, t] = meshedNear(cx, cz, rad); set('Sculpture du relief…', n / t); if (n >= t) break; await nextFrame(); } worldReady = true; }
+  const t0 = performance.now();
+  for (let k = 0; k < 500; k++) { stream(cx, cz, 26, rad); const [n, t] = meshedNear(cx, cz, rad), [n1, t1] = meshedNear(cx, cz, 1), el = performance.now() - t0;
+    set(el > 6000 ? 'Appareil lent, encore un instant…' : 'Sculpture du relief…', Math.max(n / t, Math.min(.95, el / 9000)));
+    if (n >= t || (n1 >= t1 && el > 2500) || (el > 12000 && getChunk(cx >> 4, cz >> 4))) break; await nextFrame(); } worldReady = true; }
 async function startGame(cont) {
   initAudio(); setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
   await loadWorld(sv ? sv.seed : (Math.random() * 1e9) | 0, sv ? sv.e : null, sv ? [sv.pos[0], sv.pos[2]] : null); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
   if (sv) { sv.inv.forEach((s, i) => { inv[i] = s ? { id: s[0], n: s[1] } : null; }); P.armor = sv.armor || P.armor; P.sel = sv.sel || 0; [P.x, P.y, P.z, P.yaw, P.pitch] = sv.pos; P.hp = sv.hp; P.hunger = sv.hunger; P.time = sv.time; qi = sv.qi || 0; R = Object.assign(R, sv.R || {}); P.flying = !!sv.fly; }
   else { [P.x, P.y, P.z] = spawnPt; P.yaw = 0; P.pitch = 0; P.hp = 20; P.hunger = 20; P.sel = 0; P.time = .08; if (gm === 'creatif') [1, 2, 3, 8, 13, 17, 14, 6, 5].forEach((id, i) => { inv[i] = { id, n: 64 }; }); else if (gm === 'aventure') { inv[0] = { id: IT.APPLE, n: 3 }; setTimeout(() => toast('Les Cubelands ont perdu leur Balise. Retrouve-la.', true), 800); } }
-  P.fallPeak = P.y; rebuildChar(); hudDirty = true; setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
+  if (isTouch && window.innerHeight > window.innerWidth) toast('Astuce : tourne ton téléphone en paysage pour mieux jouer.'); P.fallPeak = P.y; rebuildChar(); hudDirty = true; setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
 function openMenu() { setScreen('menu'); renderModes(); renderSkins(); $('acctTxt').textContent = acct ? (acct.provider === 'google' ? 'Google · ' : '') + acct.name : ''; const pc = $('acctPic'); pc.hidden = !(acct && acct.pic); if (acct && acct.pic) pc.src = acct.pic; }
 
 // ---------- rendu
@@ -918,10 +922,11 @@ const heldRoot = new THREE.Group(); camera.add(heldRoot); let heldId = -1, heldM
 const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.005, 1.005, 1.005)), new THREE.LineBasicMaterial({ color: 0x000000 })); hl.visible = false; scene.add(hl);
 const crackTex = [0, 1, 2, 3, 4].map(s => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); let q = 99 + s; const rn = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }; g.fillStyle = 'rgba(0,0,0,.65)'; for (let k = 0; k < 6 + s * 9; k++) { let x = rn() * 16 | 0, y = rn() * 16 | 0; for (let j = 0; j < 3 + s; j++) { g.fillRect(x, y, 1, 1); x = clamp(x + (rn() * 3 | 0) - 1, 0, 15); y = clamp(y + (rn() * 3 | 0) - 1, 0, 15); } } const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; });
 const crack = new THREE.Mesh(new THREE.BoxGeometry(1.01, 1.01, 1.01), new THREE.MeshBasicMaterial({ map: crackTex[0], transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); crack.visible = false; scene.add(crack);
-function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } window.addEventListener('resize', resize);
-let last = performance.now(), fps = 60, orbit = 0, walkT = 0, coordT = 0; let FOGF = 84; 
+function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 92 : 72; camera.updateProjectionMatrix(); } window.addEventListener('resize', resize);
+let lowT = 0, qLevel = 0; let last = performance.now(), fps = 60, orbit = 0, walkT = 0, coordT = 0; let FOGF = 84; 
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; fps = lerp(fps, 1 / Math.max(dt, .001), .05);
+  if (screen === 'play') { lowT = fps < 26 ? lowT + dt : Math.max(0, lowT - dt * .5); if (lowT > 3 && qLevel < 3) { qLevel++; lowT = 0; if (qLevel === 1) renderer.setPixelRatio(1); else if (qLevel === 2) { if (RDIST > 3) { RDIST--; FOGF = RDIST * 16 - 12; buildOffs(); } } else renderer.setPixelRatio(.75); resize(); toast('Qualité réduite pour plus de fluidité'); } }
   if (!worldReady) { renderer.render(scene, camera); return; }
   if (screen === 'menu' || screen === 'loading') { orbit += dt * .06; const a = orbit; camera.rotation.order = 'YXZ'; camera.position.set(spawnPt[0] + Math.cos(a) * 42, spawnPt[1] + 26, spawnPt[2] + Math.sin(a) * 42); camera.lookAt(spawnPt[0], spawnPt[1] + 2, spawnPt[2]); underwater = false; U.uNear.value = FOGF * .45; U.uFar.value = FOGF; stream(spawnPt[0], spawnPt[2], 6); updateSky(.2, camera.position); U.uPos.value.set(0, -999, 0); if (charObj) charObj.g.visible = false; hl.visible = crack.visible = false; heldRoot.visible = false; renderer.render(scene, camera); return; }
   heldRoot.visible = !thirdPerson;
@@ -942,7 +947,7 @@ function frame(now) {
   renderer.render(scene, camera); }
 window.__cl = Object.assign(window.__cl || {}, { growTree, TILECOL, BLOCKS, setBlock, getB, loginAs, logout, saveKey, getAccts, addCoins, openShop, closeShop, buy, sell, buySkin, renderShop, getProfile: () => profile, SKINS, countItem, biomeName, P, mobs, drops, K, T, inv, setScreen, updatePlayer, updMobs, spawnMob, breakBlock, raycast, craft, loadWorld, startGame, buildChar, drawSkin2D, iconURL, trySpawn, boxHit, addItem, tryUse, breakTime, getScreen: () => screen, setDay: v => { dayF = v; }, saveGame, updateInteract, updateWorld, setGm: m => { gm = m; }, getTarget: () => target, setSel: v => { P.sel = v; }, chunkCount: () => Array.from(chunkMap.values()).filter(c => c.meshed).length, dirtyN: () => dirtyQ.length, getInv: () => inv, getB, stream, chunkMap, genChunk, heightAt, findSpawn, buildChunkData, meshChunk, unloadFar, getChunk, getHM });
 // ---------- démarrage
-(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); requestAnimationFrame(frame); })();
+(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (per > 75) { LOADRAD = 1; renderer.setPixelRatio(1); resize(); } if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); window.__ok = true; requestAnimationFrame(frame); })();
 })();
 // installation comme appli (PWA) : uniquement sur un vrai site en https
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel=manifest]')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) {}
