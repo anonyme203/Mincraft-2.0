@@ -109,7 +109,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tInv" style="right:max(80px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">SAC</button>
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v28.0-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v28.2-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -131,7 +131,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.0-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.2-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
@@ -154,6 +154,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 <script>
 (() => {
 'use strict';
+  window.addEventListener('unhandledrejection', ev => { const t = document.getElementById('ldTxt'); const r = ev.reason; if (t && !window.__ok) t.textContent = 'Erreur au chargement : ' + ((r && r.message) || r) + ' ' + (((r && r.stack) || '').split('\n')[1] || '').slice(-60); });
   window.addEventListener('error', ev => { const t = document.getElementById('ldTxt'); if (t && !window.__ok) t.textContent = 'Erreur au chargement. Recharge la page. (' + (ev.message || '') + ')'; });
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -663,7 +664,28 @@ function toast(t, gold) { const d = document.createElement('div'); d.className =
 
 // ---------- audio
 let ac = null; function initAudio() { if (ac) { if (ac.state === 'suspended') ac.resume(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
+function tone(type, f0, f1, dur, vol, vib, delay) { const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  if (vib) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = vib; lg.gain.value = f0 * .06; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur); }
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.04, dur / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .05); }
+function noiseB(dur, vol, freq, delay) { const t = ac.currentTime + (delay || 0), len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol; s.buffer = b; s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); }
+// cris des créatures : kind = idle | hurt | die | atk
+function mobSfx(m, kind) { if (!ac || !soundOn) return; try { const d = Math.hypot(P.x - m.x, P.y - m.y, P.z - m.z); if (d > 26) return; const v = Math.max(.03, 1 - d / 26) * (m.type === 'wyrm' ? 1.6 : 1), ty = m.type, hurt = kind === 'hurt', die = kind === 'die', atk = kind === 'atk', k = hurt ? .8 : die ? 1.1 : 1, r = .9 + Math.random() * .2;
+  if (ty === 'rodeur') { tone('sawtooth', (atk ? 130 : 95) * r, 55, die ? .7 : .5, .12 * v * k, 7); noiseB(.25, .06 * v, 500); }
+  else if (ty === 'gluant') { tone('sine', 260 * r, 90, .35, .16 * v * k, 14); tone('sine', 180 * r, 70, .3, .1 * v, 0, .08); }
+  else if (ty === 'braiseur') { noiseB(.5, .14 * v * k, 1200); tone('sawtooth', 80 * r, 45, .55, .1 * v * k, 5); if (atk || die) noiseB(.3, .1 * v, 3000, .1); }
+  else if (ty === 'magmite') { tone('sine', 150 * r, 320, .12, .13 * v * k, 0); tone('sine', 220 * r, 400, .12, .1 * v, 0, .13); noiseB(.15, .06 * v, 900); }
+  else if (ty === 'veilleur') { tone('sine', 560 * r, 380, .9, .1 * v * k, 6); tone('triangle', 840 * r, 500, .8, .05 * v, 9, .05); }
+  else if (ty === 'wyrm') { tone('sawtooth', (atk ? 150 : 110) * r, 38, die ? 1.8 : 1.1, .16 * v, 6); noiseB(.9, .12 * v, 900); tone('square', 70, 30, 1, .08 * v); }
+  else if (ty === 'mouton') tone('sawtooth', 330 * r, 280, hurt || die ? .5 : .6, .08 * v, 22);
+  else if (ty === 'cochon') { tone('square', 190 * r, 120, .16, .07 * v, 0); tone('square', 170 * r, 110, .16, .07 * v, 0, .2); }
+  else if (ty === 'vache') tone('sine', 120 * r, 85, .9, .14 * v, 4);
+  else if (ty === 'poule') { for (let i = 0; i < 3; i++) tone('triangle', 900 * r, 700, .07, .06 * v, 0, i * .1); }
+  else if (ty === 'renard') tone('triangle', 700 * r, 1000, .18, .08 * v, 0);
+  else if (ty === 'lapin') { if (hurt || die) tone('sine', 1400, 900, .15, .06 * v, 0); }
+} catch (e) {} }
 function sfx(kind) { if (!ac || !soundOn) return; try { const t = ac.currentTime;
+  if (kind === 'portal') { tone('sine', 180, 900, 1, .12, 0); tone('triangle', 300, 1300, 1, .05, 0); return; } if (kind === 'lava') { noiseB(.35, .16, 1800); return; }
   if (kind === 'break' || kind === 'place' || kind === 'hit' || kind === 'hurt') { const len = ac.sampleRate * .16, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
     const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = { break: 900, place: 500, hit: 1400, hurt: 350 }[kind]; g.gain.value = kind === 'hurt' ? .35 : .22; s.buffer = b; s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t); }
   else { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; const f = { pick: 880, craft: 660, quest: 520, unlock: 440 }[kind] || 600; o.frequency.setValueAtTime(f, t); if (kind === 'quest' || kind === 'unlock' || kind === 'craft') o.frequency.setValueAtTime(f * 1.5, t + .09);
@@ -712,21 +734,21 @@ const mobs = [], MT = { rodeur: { hp: 14, hw: .3, h: 1.85, sp: 2.7, dmg: 3, host
 function dropAnimal(m) { const n = (a, b) => a + (Math.random() * (b - a + 1) | 0), d = (id, k) => { if (k > 0) dropItem(id, k, m.x, m.y + .5, m.z); };
   if (m.type === 'poisson') d(108, 1); else if (m.type === 'vache') d(IT.MEAT, n(2, 3)); else if (m.type === 'cochon') d(IT.MEAT, n(1, 3)); else if (m.type === 'mouton') d(IT.MEAT, n(1, 2)); else if (m.type === 'renard') { d(IT.MEAT, n(0, 1)); if (Math.random() < .3) d(IT.APPLE, 1); } else d(IT.MEAT, m.type === 'lapin' && Math.random() < .5 ? 0 : 1); }
 function spawnMob(type, x, y, z) { const T = MT[type], o = buildMob(type); o.g.position.set(x, y, z); scene.add(o.g); mobs.push(Object.assign(o, { x, y, z, vx: 0, vy: 0, vz: 0, hw: T.hw, h: T.h, hp: T.hp, T, yaw: Math.random() * TAU, atk: 0, hurt: 0, wt: 0, wd: 0, jt: 0, anim: 0, burn: 0 })); }
-function killMob(m, i) { addCoins(m.type === 'rodeur' ? 4 : m.type === 'gluant' ? 3 : (m.T.coin || 0)); scene.remove(m.g); mobs.splice(i, 1); burst(m.x, m.y + .6, m.z, [.9, .9, .9], 18, 5); if (dimLoot(m)) { } else if (m.type === 'rodeur') { dropItem(IT.COAL, 1 + (Math.random() * 2 | 0), m.x, m.y + .5, m.z); if (Math.random() < .2) dropItem(IT.IRON, 1, m.x, m.y + .5, m.z); if (Math.random() < .3) dropItem(IT.APPLE, 1, m.x, m.y + .5, m.z); }
+function killMob(m, i) { mobSfx(m, 'die'); addCoins(m.type === 'rodeur' ? 4 : m.type === 'gluant' ? 3 : (m.T.coin || 0)); scene.remove(m.g); mobs.splice(i, 1); burst(m.x, m.y + .6, m.z, [.9, .9, .9], 18, 5); if (dimLoot(m)) { } else if (m.type === 'rodeur') { dropItem(IT.COAL, 1 + (Math.random() * 2 | 0), m.x, m.y + .5, m.z); if (Math.random() < .2) dropItem(IT.IRON, 1, m.x, m.y + .5, m.z); if (Math.random() < .3) dropItem(IT.APPLE, 1, m.x, m.y + .5, m.z); }
   else if (m.type === 'gluant') { dropItem(IT.STICK, 1 + (Math.random() * 2 | 0), m.x, m.y + .5, m.z); if (Math.random() < .25) dropItem(17, 1, m.x, m.y + .5, m.z); } else dropAnimal(m);
   if (m.T.hostile && gm !== 'creatif') { R.kills++; profile.st.kills++; } }
-function damageMob(m, amt, kx, kz) { m.hp -= amt; m.hurt = .35; const l = Math.hypot(kx, kz) || 1; m.vx = kx / l * 6; m.vz = kz / l * 6; m.vy = 4.5; m.wt = 3; m.wd = Math.atan2(kx, kz); sfx('hit'); m.mats.forEach(mt => mt.emissive && mt.emissive.setRGB(.7, .1, .1)); }
+function damageMob(m, amt, kx, kz) { mobSfx(m, 'hurt'); m.hp -= amt; m.hurt = .35; const l = Math.hypot(kx, kz) || 1; m.vx = kx / l * 6; m.vz = kz / l * 6; m.vy = 4.5; m.wt = 3; m.wd = Math.atan2(kx, kz); sfx('hit'); m.mats.forEach(mt => mt.emissive && mt.emissive.setRGB(.7, .1, .1)); }
 function updMobs(dt) {
-  for (let i = mobs.length - 1; i >= 0; i--) { const m = mobs[i], dx = P.x - m.x, dz = P.z - m.z, dist = Math.hypot(dx, dz), T = m.T; m.atk -= dt; m.hurt -= dt; m.anim += dt;
+  for (let i = mobs.length - 1; i >= 0; i--) { const m = mobs[i], dx = P.x - m.x, dz = P.z - m.z, dist = Math.hypot(dx, dz), T = m.T; m.atk -= dt; m.hurt -= dt; m.anim += dt; m.sndT = (m.sndT === undefined ? 1 + Math.random() * 5 : m.sndT) - dt; if (m.sndT <= 0) { m.sndT = (T.hostile ? 3 : 6) + Math.random() * 6; if (dist < 22 && screen === 'play') mobSfx(m, 'idle'); }
     if (m.hurt <= 0 && m.mats.length) m.mats.forEach(mt => mt.emissive && mt.emissive.setRGB(0, 0, 0));
     if (m.type === 'wyrm') { updWyrm(m, dt, i); continue; }
     if (dist > 80 || (T.hostile && gm === 'creatif')) { scene.remove(m.g); mobs.splice(i, 1); continue; }
     if (T.hostile && !dim && dayF > .6 && m.y >= getHM(Math.floor(m.x), Math.floor(m.z)) - 1 && getB(Math.floor(m.x), Math.floor(m.y) + 2, Math.floor(m.z)) === 0 && gm !== 'creatif') { m.burn += dt; if (m.burn > .5) { m.burn = 0; m.hp -= 2; burst(m.x, m.y + 1, m.z, [1, .6, .2], 4, 2); } if (m.hp <= 0) { killMob(m, i); continue; } }
     let wx = 0, wz = 0, sp = 0;
     if (T.hostile && dist < 24 && screen === 'play') { wx = dx / (dist || 1); wz = dz / (dist || 1); sp = T.sp; m.yaw = Math.atan2(dx, dz);
-      if (m.type === 'rodeur' && dist < 1.2 && Math.abs(P.y - m.y) < 1.6 && m.atk <= 0) { m.atk = 1.2; hurtPlayer(T.dmg, wx, wz, 'Un rôdeur t\'a rattrapé.'); }
-      if (m.type === 'gluant' && dist < 1.1 && Math.abs(P.y - m.y) < 1.4 && m.atk <= 0) { m.atk = 1; hurtPlayer(T.dmg, wx, wz, 'Un gluant t\'a englouti.'); }
-      if (m.type !== 'rodeur' && m.type !== 'gluant' && T.dmg && dist < 1.1 + T.hw && Math.abs(P.y - m.y) < 1.5 && m.atk <= 0) { m.atk = 1.1; hurtPlayer(T.dmg, wx, wz, 'Une créature de ' + (dim === 2 ? 'ces confins' : 'ces braises') + ' t\'a eu.'); } }
+      if (m.type === 'rodeur' && dist < 1.2 && Math.abs(P.y - m.y) < 1.6 && m.atk <= 0) { m.atk = 1.2; mobSfx(m, 'atk'); hurtPlayer(T.dmg, wx, wz, 'Un rôdeur t\'a rattrapé.'); }
+      if (m.type === 'gluant' && dist < 1.1 && Math.abs(P.y - m.y) < 1.4 && m.atk <= 0) { m.atk = 1; mobSfx(m, 'atk'); hurtPlayer(T.dmg, wx, wz, 'Un gluant t\'a englouti.'); }
+      if (m.type !== 'rodeur' && m.type !== 'gluant' && T.dmg && dist < 1.1 + T.hw && Math.abs(P.y - m.y) < 1.5 && m.atk <= 0) { m.atk = 1.1; mobSfx(m, 'atk'); hurtPlayer(T.dmg, wx, wz, 'Une créature de ' + (dim === 2 ? 'ces confins' : 'ces braises') + ' t\'a eu.'); } }
     else { m.wt -= dt; if (m.wt <= 0) { m.wt = 2 + Math.random() * 4; m.wd = Math.random() < .35 ? NaN : Math.random() * TAU; } if (!Number.isNaN(m.wd)) { wx = Math.sin(m.wd); wz = Math.cos(m.wd); sp = T.sp * .55; m.yaw = m.wd; } }
     if (T.flee && dist < T.flee && screen === 'play' && m.hurt <= 0) { wx = -dx / (dist || 1); wz = -dz / (dist || 1); sp = T.sp * 2.4; m.yaw = Math.atan2(wx, wz); }
     if (m.hurt > 0) sp = 0;
@@ -820,7 +842,7 @@ let retPos = null, dimBusy = false, portalT = 0, portalArmed = true, wyrmDown = 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function clearProjs() { for (const p of projs) scene.remove(p.m); projs.length = 0; }
 async function goDim(n, death) {
-  if (dimBusy) return; dimBusy = true; const f = $('fade'); f.style.opacity = 1; await sleep(480);
+  if (dimBusy) return; dimBusy = true; sfx('portal'); const f = $('fade'); f.style.opacity = 1; await sleep(480);
   if (dim === 0 && n !== 0) retPos = [P.x, P.y, P.z];
   worldReady = false; lamps.clear(); dirtyQ.length = 0; genJob = null; for (const c of Array.from(chunkMap.values())) unloadChunk(c); chunkMap.clear(); _ck = -1;
   for (let i = mobs.length - 1; i >= 0; i--) scene.remove(mobs[i].g); mobs.length = 0; for (const d of drops) scene.remove(d.m); drops.length = 0; clearProjs(); wyrm = null; $('bossbar').hidden = true;
@@ -834,14 +856,14 @@ function updPortal(dt) {
   if (dimBusy) return;
   if (dim === 2 && P.y < -12) { hurtPlayer(5, 0, 0, 'Tu es tombé dans le vide.'); P.x = 8.5; P.y = DIMPY[2] + 1; P.z = 12.5; P.vx = P.vy = P.vz = 0; P.fallPeak = P.y; P.invul = 1.5; toast('Le vide t\'a recraché…'); return; }
   const fx = Math.floor(P.x), fz = Math.floor(P.z);
-  if (getB(fx, Math.floor(P.y + .3), fz) === 42 || getB(fx, Math.floor(P.y + 1.2), fz) === 42) { P.lavaT += dt; if (P.lavaT > .6) { P.lavaT = 0; P.invul = 0; hurtPlayer(3, 0, 0, 'Tu as fondu dans la lave.'); } } else P.lavaT = 0;
+  if (getB(fx, Math.floor(P.y + .3), fz) === 42 || getB(fx, Math.floor(P.y + 1.2), fz) === 42) { P.lavaT += dt; if (P.lavaT > .6) { P.lavaT = 0; P.invul = 0; sfx('lava'); hurtPlayer(3, 0, 0, 'Tu as fondu dans la lave.'); } } else P.lavaT = 0;
   const id = P.onGround ? getB(fx, Math.floor(P.y - .2), fz) : 0;
   if (id >= 47 && id <= 49) { if (portalArmed) { portalT += dt; $('fade').style.opacity = Math.min(.85, portalT / 1.6); if (portalT > 1.6) { portalArmed = false; portalT = 0; goDim(id === 47 ? 1 : id === 48 ? 2 : 0); } } }
   else { portalArmed = true; if (portalT > 0) { portalT = 0; $('fade').style.opacity = 0; } } }
 function spawnWyrm() { const o = buildMob('wyrm'), T = MT.wyrm; o.g.position.set(8.5, 61, 8.5); scene.add(o.g);
-  const m = Object.assign(o, { x: 8.5, y: 60, z: 8.5, vx: 0, vy: 0, vz: 0, hw: T.hw, h: T.h, hp: T.hp, T, yaw: 0, atk: 0, hurt: 0, wt: 0, wd: 0, jt: 0, anim: 0, burn: 0, st: 'circle', stT: 8, ang: 0, shootT: 3, maxhp: T.hp }); mobs.push(m); wyrm = m; $('bossbar').hidden = false; $('bossfill').style.width = '100%'; toast('Le Wyrm des Confins s\'éveille !', true); }
+  const m = Object.assign(o, { x: 8.5, y: 60, z: 8.5, vx: 0, vy: 0, vz: 0, hw: T.hw, h: T.h, hp: T.hp, T, yaw: 0, atk: 0, hurt: 0, wt: 0, wd: 0, jt: 0, anim: 0, burn: 0, st: 'circle', stT: 8, ang: 0, shootT: 3, maxhp: T.hp }); mobs.push(m); wyrm = m; $('bossbar').hidden = false; $('bossfill').style.width = '100%'; toast('Le Wyrm des Confins s\'éveille !', true); mobSfx(m, 'atk'); }
 function shootBall(m) { const sx = m.x + Math.sin(m.yaw) * 2.8, sy = m.y + 1.4, sz = m.z + Math.cos(m.yaw) * 2.8, dx = P.x - sx, dy = P.y + 1 - sy, dz = P.z - sz, d = Math.hypot(dx, dy, dz) || 1;
-  const mesh = new THREE.Mesh(bgeo(.55, .55, .55), new THREE.MeshBasicMaterial({ color: 0xffc24a })); mesh.position.set(sx, sy, sz); scene.add(mesh); projs.push({ m: mesh, x: sx, y: sy, z: sz, vx: dx / d * 15, vy: dy / d * 15, vz: dz / d * 15, life: 6 }); sfx('hit'); }
+  const mesh = new THREE.Mesh(bgeo(.55, .55, .55), new THREE.MeshBasicMaterial({ color: 0xffc24a })); mesh.position.set(sx, sy, sz); scene.add(mesh); projs.push({ m: mesh, x: sx, y: sy, z: sz, vx: dx / d * 15, vy: dy / d * 15, vz: dz / d * 15, life: 6 }); mobSfx(m, 'atk'); }
 function updProj(dt) { for (let i = projs.length - 1; i >= 0; i--) { const p = projs[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.life -= dt; p.m.position.set(p.x, p.y, p.z); p.m.rotation.y += dt * 6;
   let end = p.life <= 0 || isSolid(getB(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)));
   if (!end && screen === 'play' && Math.hypot(P.x - p.x, P.y + .9 - p.y, P.z - p.z) < 1.1) { const l = Math.hypot(p.vx, p.vz) || 1; hurtPlayer(4, p.vx / l, p.vz / l, 'Une boule de feu du Wyrm t\'a touché.'); end = true; }
@@ -851,7 +873,7 @@ function updWyrm(m, dt, i) {
   if (m.hp <= 0) { wyrmDeath(m, i); return; }
   const rage = m.hp < m.maxhp * .5, sp = rage ? 1.35 : 1, px = P.x, py = P.y + .9, pz = P.z; m.stT -= dt; let tx, ty, tz, spd;
   if (m.st === 'circle') { m.ang += dt * .45 * sp; tx = 8.5 + Math.cos(m.ang) * 22; tz = 8.5 + Math.sin(m.ang) * 22; ty = 62 + Math.sin(m.ang * 2) * 3; spd = 9 * sp; m.shootT -= dt;
-    if (m.shootT <= 0 && screen === 'play') { m.shootT = rage ? 2 : 3.4; shootBall(m); } if (m.stT <= 0 && screen === 'play') { m.st = 'dive'; m.stT = 3.2; } }
+    if (m.shootT <= 0 && screen === 'play') { m.shootT = rage ? 2 : 3.4; shootBall(m); } if (m.stT <= 0 && screen === 'play') { m.st = 'dive'; m.stT = 3.2; mobSfx(m, 'idle'); } }
   else if (m.st === 'dive') { tx = px; ty = py + .3; tz = pz; spd = 15 * sp; const d = Math.hypot(px - m.x, py - m.y, pz - m.z);
     if (d < 3 && m.atk <= 0) { m.atk = 1.2; const l = Math.hypot(px - m.x, pz - m.z) || 1; hurtPlayer(rage ? 7 : 5, (px - m.x) / l, (pz - m.z) / l, 'Le Wyrm des Confins t\'a emporté.'); m.st = 'recover'; m.stT = 2.8; } else if (m.stT <= 0) { m.st = 'recover'; m.stT = 2.5; } }
   else { tx = px + Math.cos(m.ang) * 6; tz = pz + Math.sin(m.ang) * 6; ty = py + 4; spd = 6; if (m.stT <= 0) { m.st = 'circle'; m.stT = 9 / sp; } }
@@ -859,7 +881,7 @@ function updWyrm(m, dt, i) {
   m.x += dx * k; m.y += dy * k; m.z += dz * k; if (Math.hypot(dx, dz) > .5) m.yaw = Math.atan2(dx, dz);
   m.g.position.set(m.x, m.y + 1, m.z); m.g.rotation.y = m.yaw; const fl = Math.sin(m.anim * 6) * .55; if (m.wl) { m.wl.rotation.z = fl; m.wr.rotation.z = -fl; }
   $('bossfill').style.width = Math.max(0, m.hp / m.maxhp * 100) + '%'; }
-function wyrmDeath(m, i) { wyrmDown = true; wyrm = null; $('bossbar').hidden = true; clearProjs();
+function wyrmDeath(m, i) { mobSfx(m, 'die'); wyrmDown = true; wyrm = null; $('bossbar').hidden = true; clearProjs();
   for (let k = 0; k < 30; k++) burst(m.x + (Math.random() - .5) * 3, m.y + 1 + Math.random() * 2, m.z + (Math.random() - .5) * 3, k % 2 ? [.2, .95, .85] : [.95, .8, .3], 8, 7);
   scene.remove(m.g); mobs.splice(i, 1); addCoins(250); dropItem(125, 8, P.x, P.y + 1.5, P.z); dropItem(126, 1, P.x, P.y + 1.5, P.z); dropItem(104, 6, P.x, P.y + 1.5, P.z); profile.st.wyrm = (profile.st.wyrm || 0) + 1; R.kills++; toast('Wyrm des Confins vaincu ! +250 pièces', true); saveGame(false); }
 function dimLoot(m) { const d = (id, k) => dropItem(id, k, m.x, m.y + .5, m.z), r = Math.random;
@@ -1063,7 +1085,7 @@ function frame(now) {
   renderer.render(scene, camera); }
 window.__cl = Object.assign(window.__cl || {}, { goDim, getDim: () => dim, getRet: () => retPos, spawnWyrm, getWyrm: () => wyrm, mobs, projs, updPortal, updWyrm, trySpawnDim, saveGame, getWD: () => wyrmDown, editsAll, growTree, TILECOL, BLOCKS, setBlock, getB, loginAs, logout, saveKey, getAccts, addCoins, openShop, closeShop, buy, sell, buySkin, renderShop, getProfile: () => profile, SKINS, countItem, biomeName, P, mobs, drops, K, T, inv, setScreen, updatePlayer, updMobs, spawnMob, breakBlock, raycast, craft, loadWorld, startGame, buildChar, drawSkin2D, iconURL, trySpawn, boxHit, addItem, tryUse, breakTime, getScreen: () => screen, setDay: v => { dayF = v; }, saveGame, updateInteract, updateWorld, setGm: m => { gm = m; }, getTarget: () => target, setSel: v => { P.sel = v; }, chunkCount: () => Array.from(chunkMap.values()).filter(c => c.meshed).length, dirtyN: () => dirtyQ.length, getInv: () => inv, getB, stream, chunkMap, genChunk, heightAt, findSpawn, buildChunkData, meshChunk, unloadFar, getChunk, getHM });
 // ---------- démarrage
-(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (per > 75) { LOADRAD = 1; renderer.setPixelRatio(1); resize(); } if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); window.__ok = true; requestAnimationFrame(frame); })();
+(async () => { RDIST = isTouch ? 5 : 6; FOGF = RDIST * 16 - 12; buildOffs(); resize(); rebuildChar(); renderModes(); renderSkins(); setScreen('loading'); const t0 = performance.now(); await loadWorld((Math.random() * 1e9) | 0, null, null, 1); const per = (performance.now() - t0) / 9; /* ms par chunk : mesure la vitesse de l'appareil */ const want = per > 150 ? 3 : per > 75 ? 4 : RDIST; if (per > 75) { LOADRAD = 1; renderer.setPixelRatio(1); resize(); } if (want < RDIST) { RDIST = want; FOGF = RDIST * 16 - 12; buildOffs(); } if (acct) { loadProfile(); rebuildChar(); checkUnlocks(); openMenu(); } else openAcct(); window.__ok = true; requestAnimationFrame(frame); })().catch(e => { try { $('ldTxt').textContent = 'Erreur : ' + e.message + ' ' + ((e.stack || '').split('\n')[1] || '').slice(-70); } catch (_) {} });
 })();
 // installation comme appli (PWA) : uniquement sur un vrai site en https
 try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && document.querySelector('link[rel=manifest]')) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); } catch (e) {}
