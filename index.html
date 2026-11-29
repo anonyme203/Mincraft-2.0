@@ -6,7 +6,7 @@
 /* Jeu plein écran : monde 3D en fond, menus en panneaux sombres à coins coupés, accents mousse et ambre. */
 :root{color-scheme:dark;--ink:#0d1322;--panel:rgba(13,19,34,.9);--moss:#7fe0a0;--amber:#ffb43b;--coral:#ff6b5e;--sky:#8fd3ff;--bone:#f2eee3;--dim:rgba(242,238,227,.62);--line:rgba(242,238,227,.18);--disp:'Silkscreen','Courier New',monospace;--body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
 html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);overflow:hidden;-webkit-user-select:none;user-select:none}
-#app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ink)}
+#app{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:var(--ink)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 [hidden]{display:none!important}
 .screen{position:absolute;inset:0;display:flex}
@@ -111,7 +111,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v28.5-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v28.6-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -133,7 +133,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.5-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.6-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
@@ -979,7 +979,8 @@ const UIIDS = ['joy', 'tJump', 'tBreak', 'tPlace', 'tInv', 'tView', 'tPause'], U
 let uiPos = {}; try { uiPos = JSON.parse(store.get('cubelands.ui') || '{}') || {}; } catch (e) { uiPos = {}; }
 function uiDef(id, W, H) { const t = 6 + (window.matchMedia && matchMedia('(display-mode: standalone)').matches ? 0 : 0);
   return { joy: [100, H - 130], tJump: [W - 100, H - 200], tBreak: [W - 160, H - 75], tPlace: [W - 62, H - 105], tInv: [W - 50, 90], tView: [W - 122, 90], tPause: [44, 44] }[id]; }
-function applyUI() { const W = window.innerWidth, H = window.innerHeight;
+const uiWH = () => { const r = $('touch').getBoundingClientRect(); return [Math.round(r.width) || window.innerWidth, Math.round(r.height) || window.innerHeight]; };
+function applyUI() { const [W, H] = uiWH();
   for (const id of UIIDS) { const el = $(id); if (!el) continue; const s = UISZ[id], p = uiPos[id] ? [uiPos[id][0] * W, uiPos[id][1] * H] : uiDef(id, W, H); const cx = Math.max(s / 2 + 4, Math.min(W - s / 2 - 4, p[0])), cy = Math.max(s / 2 + 4, Math.min(H - s / 2 - 4, p[1]));
     el.style.left = Math.round(cx - s / 2) + 'px'; el.style.top = Math.round(cy - s / 2) + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto'; } }
 window.addEventListener('resize', applyUI); window.addEventListener('orientationchange', () => setTimeout(applyUI, 250)); applyUI();
@@ -987,7 +988,7 @@ window.addEventListener('resize', applyUI); window.addEventListener('orientation
   const setEdit = on => { for (const id of UIIDS) { const el = $(id); if (el) el.classList.toggle('edit', on); } };
   root.addEventListener('pointerdown', e => { if (screen !== 'uiedit') return; const el = e.target.closest && e.target.closest('.tb,#joy'); if (!el) return; e.preventDefault(); e.stopPropagation(); const r = el.getBoundingClientRect(); drag = { el, id: e.pointerId, ox: e.clientX - (r.left + r.width / 2), oy: e.clientY - (r.top + r.height / 2) }; try { el.setPointerCapture(e.pointerId); } catch (_) {} }, true);
   root.addEventListener('click', e => { if (screen === 'uiedit') { e.stopPropagation(); e.preventDefault(); } }, true);
-  document.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const W = window.innerWidth, H = window.innerHeight, s = UISZ[drag.el.id], cx = Math.max(s / 2 + 4, Math.min(W - s / 2 - 4, e.clientX - drag.ox)), cy = Math.max(s / 2 + 4, Math.min(H - s / 2 - 4, e.clientY - drag.oy));
+  document.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const [W, H] = uiWH(), s = UISZ[drag.el.id], cx = Math.max(s / 2 + 4, Math.min(W - s / 2 - 4, e.clientX - drag.ox)), cy = Math.max(s / 2 + 4, Math.min(H - s / 2 - 4, e.clientY - drag.oy));
     drag.el.style.left = Math.round(cx - s / 2) + 'px'; drag.el.style.top = Math.round(cy - s / 2) + 'px'; uiPos[drag.el.id] = [cx / W, cy / H]; }, true);
   const end = e => { if (drag && e.pointerId === drag.id) { drag = null; store.set('cubelands.ui', JSON.stringify(uiPos)); } }; document.addEventListener('pointerup', end, true); document.addEventListener('pointercancel', end, true);
   window.uiEditOn = on => { setEdit(on); if (on) applyUI(); };
@@ -1082,7 +1083,8 @@ const heldRoot = new THREE.Group(); camera.add(heldRoot); let heldId = -1, heldM
 const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.005, 1.005, 1.005)), new THREE.LineBasicMaterial({ color: 0x000000 })); hl.visible = false; scene.add(hl);
 const crackTex = [0, 1, 2, 3, 4].map(s => { const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d'); let q = 99 + s; const rn = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; }; g.fillStyle = 'rgba(0,0,0,.65)'; for (let k = 0; k < 6 + s * 9; k++) { let x = rn() * 16 | 0, y = rn() * 16 | 0; for (let j = 0; j < 3 + s; j++) { g.fillRect(x, y, 1, 1); x = clamp(x + (rn() * 3 | 0) - 1, 0, 15); y = clamp(y + (rn() * 3 | 0) - 1, 0, 15); } } const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; });
 const crack = new THREE.Mesh(new THREE.BoxGeometry(1.01, 1.01, 1.01), new THREE.MeshBasicMaterial({ map: crackTex[0], transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); crack.visible = false; scene.add(crack);
-function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 92 : 72; camera.updateProjectionMatrix(); } window.addEventListener('resize', resize);
+const vsize = () => { const r = canvas.getBoundingClientRect(); return [Math.round(r.width) || window.innerWidth, Math.round(r.height) || window.innerHeight]; };
+function resize() { const [w, h] = vsize(); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 92 : 72; camera.updateProjectionMatrix(); } window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => { setTimeout(resize, 150); setTimeout(resize, 600); }); window.addEventListener('pageshow', () => { resize(); setTimeout(resize, 400); }); if (window.visualViewport) window.visualViewport.addEventListener('resize', resize); setTimeout(resize, 300); setTimeout(resize, 1200); setTimeout(resize, 3000);
 let lowT = 0, qLevel = 0; let last = performance.now(), fps = 60, orbit = 0, walkT = 0, coordT = 0; let FOGF = 84; 
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; fps = lerp(fps, 1 / Math.max(dt, .001), .05);
