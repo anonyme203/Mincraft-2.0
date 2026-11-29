@@ -8,6 +8,7 @@
 html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-family:var(--body);overflow:hidden;-webkit-user-select:none;user-select:none}
 #app{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ink)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
 .screen{position:absolute;inset:0;display:flex}
 .fx{position:absolute;inset:0;pointer-events:none}
 #uw{background:rgba(30,90,200,.35);opacity:0}#hurt{background:radial-gradient(ellipse at center,transparent 40%,rgba(255,40,40,.65));opacity:0;transition:opacity .35s}
@@ -109,7 +110,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tInv" style="right:max(80px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">SAC</button>
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v28.3-b</div>
+<section id="menu" class="screen" hidden><div class="ver">v28.4-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -131,7 +132,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.3-b</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v28.4-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
