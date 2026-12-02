@@ -116,7 +116,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v31.0-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v32.0-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v31.0-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.0-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
@@ -148,6 +148,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <label>Créatures <input type="range" min="0" max="100" data-v="mob"><b></b></label>
  <label>Ambiance (vent, grottes, dimensions) <input type="range" min="0" max="100" data-v="amb"><b></b></label>
  <label>Météo (pluie, tonnerre) <input type="range" min="0" max="100" data-v="wx"><b></b></label>
+ <p class="hint" id="packInfo"></p>
  <h3>Graphismes</h3>
  <label>Distance d'affichage <input type="range" min="3" max="9" step="1" id="sRd"><b id="sRdV"></b></label>
  <label>Champ de vision <input type="range" min="60" max="110" step="1" id="sFov"><b id="sFovV"></b></label>
@@ -337,10 +338,10 @@ function findSpawn() { for (let r = 0; r < 800; r += 5) for (let a = 0; a < 18; 
 function biomeName(x, z) { if (dim) return dim === 1 ? 'Les Braises' : 'Les Confins'; const h = heightAt(x, z), bi = _b; return bi === 10 ? (h < SEA ? 'Océan' : 'Rivage') : bi === 11 ? 'Océan gelé' : BIOMES[bi]; }
 // ---------- maillage
 const FACES = [
-  { n: [1, 0, 0], v: [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], s: .8, k: 1, A: 1, B: 2 }, { n: [-1, 0, 0], v: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]], s: .8, k: 1, A: 1, B: 2 },
-  { n: [0, 1, 0], v: [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]], s: 1, k: 0, A: 0, B: 2 }, { n: [0, -1, 0], v: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], s: .5, k: 2, A: 0, B: 2 },
+  { n: [1, 0, 0], v: [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], s: .88, k: 1, A: 1, B: 2 }, { n: [-1, 0, 0], v: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]], s: .8, k: 1, A: 1, B: 2 },
+  { n: [0, 1, 0], v: [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]], s: 1, k: 0, A: 0, B: 2 }, { n: [0, -1, 0], v: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], s: .68, k: 2, A: 0, B: 2 },
   { n: [0, 0, 1], v: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], s: .7, k: 1, A: 0, B: 1 }, { n: [0, 0, -1], v: [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]], s: .7, k: 1, A: 0, B: 1 }];
-const UVC = [[0, 0], [1, 0], [1, 1], [0, 1]], AOF = [.5, .7, .85, 1], EAX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const UVC = [[0, 0], [1, 0], [1, 1], [0, 1]], AOF = [.72, .84, .93, 1], EAX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const opq = (x, y, z) => OPQ[getB(x, y, z)];
 function buildChunkData(cx, cz) {
   const c = getChunk(cx, cz), O = { p: [], u: [], l: [], i: [] }, Wt = { p: [], u: [], l: [], i: [] }, x0 = cx * CS, z0 = cz * CS, near = [];
@@ -350,7 +351,7 @@ function buildChunkData(cx, cz) {
     const id = c.b[((y << 4) + lz) * 16 + lx]; if (id === 0) continue; const x = x0 + lx, z = z0 + lz, isW = id === 15, T = BLOCKS[id].t;
     for (let f = 0; f < 6; f++) { const F = FACES[f], nx = x + F.n[0], ny = y + F.n[1], nz = z + F.n[2], nb = getB(nx, ny, nz);
       if (isW) { if (nb !== 0) continue; } else if (OPQ[id]) { if (!TRANSP[nb]) continue; } else { if (nb === id || !TRANSP[nb]) continue; }
-      const tile = T[F.k]; let sky = 1; if (!dim && ny >= 0) { const hm = getHM(nx, nz); if (hm >= 0 && ny <= hm) sky = Math.max(.1, 1 - .22 * (hm - ny + 1)); }
+      const tile = T[F.k]; let sky = 1; if (!dim && ny >= 0) { const hm = getHM(nx, nz); if (hm >= 0 && ny <= hm) sky = Math.max(.3, 1 - .15 * (hm - ny + 1)); }
       let bl = 0; for (const L of near) { const dx = L[0] - nx, dy = L[1] - ny, dz = L[2] - nz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d < 9) { const v = 1 - d / 9; bl = Math.max(bl, v * v * 1.15); } }
       bl = (id === 42 || id === 44 || id === 46 || (id >= 47 && id <= 49)) ? 1 : Math.min(1, bl); const tgt = isW ? Wt : O, base = tgt.p.length / 3, ao = [0, 0, 0, 0], u0 = (tile % 16) / 16, v1 = 1 - ((tile / 16) | 0) / 16;
       for (let k = 0; k < 4; k++) { const cc = F.v[k]; let py = y + cc[1]; if (isW && cc[1] === 1 && getB(x, y + 1, z) !== 15) py -= .12;
@@ -565,7 +566,7 @@ const ambient = new THREE.AmbientLight(0xffffff, .8), sun = new THREE.Directiona
 const atex = new THREE.CanvasTexture(atlas); atex.magFilter = atex.minFilter = THREE.NearestFilter; atex.generateMipmaps = false;
 const U = { uTex: { value: atex }, uDay: { value: 1 }, uFog: { value: new THREE.Color(0x9fd0ff) }, uNear: { value: 40 }, uFar: { value: 100 }, uPos: { value: new THREE.Vector3() } };
 const VS = 'attribute vec3 aL;varying vec2 vUv;varying vec3 vL;varying float vD;varying vec3 vW;void main(){vUv=uv;vL=aL;vW=position;vec4 mv=modelViewMatrix*vec4(position,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}';
-const FS = 'uniform sampler2D uTex;uniform float uDay;uniform vec3 uFog;uniform float uNear,uFar,uAlpha;uniform vec3 uPos;varying vec2 vUv;varying vec3 vL;varying float vD;varying vec3 vW;void main(){vec4 t=texture2D(uTex,vUv);if(t.a<.5)discard;float sky=vL.y*uDay;float head=max(0.,1.-length(vW-uPos)/7.)*.22;float bl=max(vL.z,head);float lt=max(max(sky,bl),.07);vec3 c=t.rgb*vL.x*lt;float w=step(sky+.001,bl)*bl;c*=mix(vec3(1.),vec3(1.18,.9,.62),w);float f=clamp((vD-uNear)/(uFar-uNear),0.,1.);gl_FragColor=vec4(mix(c,uFog,f),uAlpha);}';
+const FS = 'uniform sampler2D uTex;uniform float uDay;uniform vec3 uFog;uniform float uNear,uFar,uAlpha;uniform vec3 uPos;varying vec2 vUv;varying vec3 vL;varying float vD;varying vec3 vW;void main(){vec4 t=texture2D(uTex,vUv);if(t.a<.5)discard;float sky=vL.y*uDay;float head=max(0.,1.-length(vW-uPos)/7.)*.22;float bl=max(vL.z,head);float lt=max(max(sky,bl),.2);vec3 c=t.rgb*vL.x*lt;float w=step(sky+.001,bl)*bl;c*=mix(vec3(1.),vec3(1.18,.9,.62),w);float f=clamp((vD-uNear)/(uFar-uNear),0.,1.);gl_FragColor=vec4(mix(c,uFog,f),uAlpha);}';
 const matO = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: Object.assign({ uAlpha: { value: 1 } }, U) });
 const matW = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: Object.assign({ uAlpha: { value: .72 } }, U) });
 const dirtyQ = []; let RDIST = 6; const OFFS = [];
@@ -610,12 +611,12 @@ function updateSky(time, camPos) {
   const s = Math.sin(time * TAU), d = clamp((s + .18) / .5, 0, 1), dusk = clamp(1 - Math.abs(s) / .3, 0, 1) * (s > -.2 ? 1 : 0);
   dayF = d; cTop.copy(NTOP).lerp(DTOP, d); cHor.copy(NHOR).lerp(DHOR, d); cHor.lerp(SHOR, dusk * .75);
   if (underwater) { cTop.copy(WTOP).multiplyScalar(.4 + d * .6); cHor.copy(WHOR).multiplyScalar(.4 + d * .6); }
-  skyMat.uniforms.top.value.copy(cTop); skyMat.uniforms.hor.value.copy(cHor); U.uFog.value.copy(cHor); U.uDay.value = .12 + d * .88;
+  skyMat.uniforms.top.value.copy(cTop); skyMat.uniforms.hor.value.copy(cHor); U.uFog.value.copy(cHor); U.uDay.value = .26 + d * .74;
   scene.fog = scene.fog || new THREE.Fog(0xffffff, 40, 100); scene.fog.color.copy(cHor); scene.fog.near = U.uNear.value; scene.fog.far = U.uFar.value;
   skyMesh.position.copy(camPos); const a = time * TAU, dx = Math.cos(a), dy = Math.sin(a);
   sunM.position.set(camPos.x + dx * 220, camPos.y + dy * 220, camPos.z + 30); sunM.lookAt(camPos); moonM.position.set(camPos.x - dx * 220, camPos.y - dy * 220, camPos.z - 30); moonM.lookAt(camPos);
   starM.position.copy(camPos); starM.material.opacity = clamp(1 - d * 1.6, 0, 1); cloudM.position.set(camPos.x, 70 + DEEP, camPos.z); cloudM.material.color.setScalar(.35 + d * .65); cloudTex.offset.x += .00002;
-  ambient.intensity = .35 + d * .55; sun.intensity = .1 + d * .6;
+  ambient.intensity = .55 + d * .45; sun.intensity = .1 + d * .6;
   if (wx.k > .01 && !dim) { const k = wx.k, g = .25 + .75 * d; wcol.setRGB(.5 * g, .53 * g, .58 * g); cTop.lerp(wcol, k * .75); cHor.lerp(wcol, k * .7); skyMat.uniforms.top.value.copy(cTop); skyMat.uniforms.hor.value.copy(cHor); U.uFog.value.copy(cHor); scene.fog.color.copy(cHor);
     U.uDay.value *= 1 - .3 * k; ambient.intensity *= 1 - .25 * k; sun.intensity *= 1 - .6 * k; starM.material.opacity *= 1 - k; cloudM.material.color.multiplyScalar(1 - .35 * k); if (!underwater) { U.uNear.value *= 1 - .45 * k; U.uFar.value *= 1 - .4 * k; scene.fog.near = U.uNear.value; scene.fog.far = U.uFar.value; } }
   if (wx.flash > 0 && !dim) { U.uDay.value = Math.min(1.5, U.uDay.value + wx.flash * .8); cHor.lerp(wwhite, wx.flash * .5); cTop.lerp(wwhite, wx.flash * .35); skyMat.uniforms.top.value.copy(cTop); skyMat.uniforms.hor.value.copy(cHor); }
@@ -779,8 +780,8 @@ function toast(t, gold) { const d = document.createElement('div'); d.className =
 let ac = null, BUS = {}, curBus = 'fx';
 const VOL = { master: .8, fx: 1, mob: 1, amb: 1, wx: 1 }; try { Object.assign(VOL, JSON.parse(localStorage.getItem('cubelands.vol') || '{}')); } catch (e) {}
 function applyVol() { if (!ac || !BUS.master) return; const t = ac.currentTime; BUS.master.gain.setTargetAtTime(soundOn ? VOL.master : 0, t, .03); ['fx', 'mob', 'amb', 'wx'].forEach(k => BUS[k].gain.setTargetAtTime(VOL[k], t, .03)); }
-function initAudio() { if (ac) { if (ac.state === 'suspended') ac.resume(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); BUS.master = ac.createGain(); BUS.master.connect(ac.destination); ['fx', 'mob', 'amb', 'wx'].forEach(k => { BUS[k] = ac.createGain(); BUS[k].connect(BUS.master); }); applyVol(); } catch (e) { ac = null; } }
-const OUT = () => BUS[curBus] || ac.destination;
+function initAudio() { if (ac) { if (ac.state === 'suspended') ac.resume(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); BUS.master = ac.createGain(); BUS.master.connect(ac.destination); ['fx', 'mob', 'amb', 'wx'].forEach(k => { BUS[k] = ac.createGain(); BUS[k].connect(BUS.master); }); applyVol(); loadPack(); } catch (e) { ac = null; } }
+const OUT = () => typeof curBus === 'string' ? (BUS[curBus] || ac.destination) : curBus;
 function onBus(b, fn) { const p = curBus; curBus = b; try { fn(); } finally { curBus = p; } }
 function tone(type, f0, f1, dur, vol, vib, delay) { const t = ac.currentTime + (delay || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
   if (vib) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = vib; lg.gain.value = f0 * .06; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur); }
@@ -788,18 +789,21 @@ function tone(type, f0, f1, dur, vol, vib, delay) { const t = ac.currentTime + (
 function noiseB(dur, vol, freq, delay) { const t = ac.currentTime + (delay || 0), len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol; s.buffer = b; s.connect(f); f.connect(g); g.connect(OUT()); s.start(t); }
 // cris des créatures : kind = idle | hurt | die | atk
-function mobSfx(m, kind) { onBus('mob', () => mobSfx0(m, kind)); }
+function mobSfx(m, kind) { if (!ac || !soundOn) return; const dx = m.x - P.x, dz = m.z - P.z, d = Math.hypot(dx, P.y - m.y, dz); if (d > 28) return; if (!gate('m:' + m.type + ':' + kind, 300, 2) || !gate('m:' + m.type, 900, 3)) return;
+  onBus('mob', () => { if (PACK.ready && playPack(['mob.' + m.type + '.' + kind], { pos: { x: m.x, y: m.y + (m.T.h || 1) * .7, z: m.z }, vol: m.type === 'wyrm' ? 1.5 : 1 })) return;
+    if (ac.createStereoPanner && d > .5) { const sp = ac.createStereoPanner(); sp.pan.value = clamp((dx * Math.cos(P.yaw) - dz * Math.sin(P.yaw)) / d * .9, -.9, .9); sp.connect(BUS.mob); onBus(sp, () => mobSfx0(m, kind)); } else mobSfx0(m, kind); }); }
 function mobSfx0(m, kind) { if (!ac || !soundOn) return; try { const d = Math.hypot(P.x - m.x, P.y - m.y, P.z - m.z); if (d > 26) return; const v = Math.max(.03, 1 - d / 26) * (m.type === 'wyrm' ? 1.6 : 1), ty = m.type, hurt = kind === 'hurt', die = kind === 'die', atk = kind === 'atk', k = hurt ? .8 : die ? 1.1 : 1, r = .9 + Math.random() * .2;
   if (kind === 'graze') { for (let i = 0; i < 4; i++) nz(.08, .1 * v, 'bandpass', 1100 + Math.random() * 500, 700, 1.3, i * .35); return; }
   if (kind === 'lay') { tone('triangle', 800 * r, 600, .08, .06 * v); tone('triangle', 900 * r, 700, .08, .06 * v, 0, .12); nz(.05, .08 * v, 'highpass', 3000, 3000, .5, .25); return; }
   const vr = (Math.random() * 3) | 0;
   if (ty === 'loup') { if (atk) { nz(.25, .12 * v, 'bandpass', 500, 300, 2); tone('sawtooth', 190 * r, 120, .3, .1 * v, 14); } else if (hurt) tone('sine', 900 * r, 500, .22, .1 * v, 0); else if (die) tone('sine', 700 * r, 220, .8, .1 * v, 4); else if (vr === 0) nz(.5, .08 * v, 'bandpass', 600, 400, 2); else if (vr === 1) tone('sawtooth', 150 * r, 110, .5, .06 * v, 18); else { for (let i = 0; i < 3; i++) nz(.07, .06 * v, 'lowpass', 900, 500, 1, i * .13); } }
   else if (ty === 'chat') { if (atk || hurt) { nz(.4, .1 * v, 'highpass', 4000, 2500, .6); tone('sawtooth', 800 * r, 500, .3, .05 * v); } else if (die) tone('sine', 900 * r, 300, .5, .08 * v, 6); else if (vr === 0) { tone('triangle', 700 * r, 1000, .15, .08 * v); tone('triangle', 1000 * r, 650, .3, .08 * v, 0, .15); } else if (vr === 1) tone('triangle', 900 * r, 700, .25, .07 * v, 8); else tone('sawtooth', 60 * r, 70, .9, .05 * v, 25); }
-  else if (ty === 'villageois') { const b = 150 * r; if (hurt) { tone('sawtooth', b * 1.8, b, .2, .08 * v, 0); tone('square', b * 1.4, b * .8, .2, .04 * v); } else if (die) tone('sawtooth', b * 1.5, b * .5, .7, .08 * v, 6); else if (vr === 0) { tone('sawtooth', b, b * 1.3, .18, .07 * v); tone('sawtooth', b * 1.3, b * .9, .22, .07 * v, 0, .2); } else if (vr === 1) tone('sawtooth', b * 1.2, b * .8, .35, .07 * v, 5); else { tone('sawtooth', b, b * 1.5, .14, .06 * v); tone('sawtooth', b * 1.5, b * 1.1, .14, .06 * v, 0, .16); tone('sawtooth', b * 1.1, b * .8, .2, .06 * v, 0, .34); } nz(.06, .03 * v, 'bandpass', 800, 800, 2); }
+  else if (ty === 'villageois') { const b = 128 * r, nas = (d0, d1, du, vol, dl) => { tone('sawtooth', d0, d1, du, vol * v, 6, dl); tone('triangle', d0 * 2, d1 * 2, du, vol * .6 * v, 6, dl); nz(du, vol * .5 * v, 'bandpass', 1050, 900, 4, dl); };
+    if (hurt) { nas(b * 1.9, b * 1.1, .22, .1); } else if (die) { nas(b * 1.5, b * .55, .8, .1); } else if (vr === 0) { nas(b, b * 1.25, .16, .09); nas(b * 1.25, b * .85, .26, .09, .2); } else if (vr === 1) { nas(b * 1.1, b * .8, .42, .09); } else { nas(b, b * 1.35, .14, .08); nas(b * 1.35, b * 1.1, .14, .08, .17); nas(b * 1.1, b * .75, .24, .08, .34); } }
   else if (ty === 'osseux') { const n = atk ? 2 : hurt ? 3 : die ? 6 : 1 + (vr === 2 ? 1 : 0); for (let i = 0; i < n; i++) { nz(.04, .18 * v, 'bandpass', 2500 + Math.random() * 1200, 1800, 3, i * (die ? .05 : .08)); tone('square', 1600 * r, 900, .03, .04 * v, 0, i * (die ? .05 : .08)); } if (atk) { nz(.12, .16 * v, 'highpass', 1500, 4000, .7, .05); } }
   else if (ty === 'boumbou') { if (atk) { nz(.25, .65 * v, 'bandpass', 900, 200, .5); nz(1.2, .5 * v, 'lowpass', 400, 60, .7); tone('sine', 90, 30, .6, .3 * v); } else if (hurt || die) nz(1.3, .16 * v, 'highpass', 3500, 1200, .6); else if (vr === 0) nz(.35, .05 * v, 'highpass', 4000, 3000, .6); return; }
   else if (ty === 'rampeur') { if (atk || hurt) { nz(.3, .12 * v, 'highpass', 3500, 2200, .8); tone('sawtooth', 400 * r, 250, .2, .06 * v, 30); } else if (die) { nz(.5, .1 * v, 'highpass', 3000, 1500, .6); tone('sawtooth', 300, 80, .5, .06 * v); } else for (let i = 0; i < 3 + vr; i++) nz(.04, .06 * v, 'highpass', 3500, 3500, .8, i * .07); }
-  else if (ty === 'rodeur') { tone('sawtooth', (atk ? 130 : 95) * r, 55, die ? .7 : .5, .12 * v * k, 7); noiseB(.25, .06 * v, 500); }
+  else if (ty === 'rodeur') { const b = (atk ? 120 : 82 + vr * 9) * r; tone('sawtooth', b * 1.25, b * .7, die ? .9 : .7, .1 * v * k, 5); tone('square', b * .62, b * .4, die ? .9 : .7, .05 * v * k, 3); nz(die ? .8 : .6, .1 * v, 'bandpass', 450 + vr * 80, 260, 2.2); if (!hurt) tone('sawtooth', b * 1.6, b * .9, .35, .04 * v, 9, .25); }
   else if (ty === 'gluant') { tone('sine', 260 * r, 90, .35, .16 * v * k, 14); tone('sine', 180 * r, 70, .3, .1 * v, 0, .08); }
   else if (ty === 'braiseur') { noiseB(.5, .14 * v * k, 1200); tone('sawtooth', 80 * r, 45, .55, .1 * v * k, 5); if (atk || die) noiseB(.3, .1 * v, 3000, .1); }
   else if (ty === 'magmite') { tone('sine', 150 * r, 320, .12, .13 * v * k, 0); tone('sine', 220 * r, 400, .12, .1 * v, 0, .13); noiseB(.15, .06 * v, 900); }
@@ -1124,13 +1128,41 @@ function nz(dur, vol, ft, f0, f1, q, delay) { const t = ac.currentTime + (delay 
 function matSound(m, k, kind) { const r = .9 + Math.random() * .2, v = k, pl = kind === 'place' ? .8 : 1;
   if (m === 'stone') { nz(.2, .3 * v, 'bandpass', 2300 * r * pl, 900, .8); nz(.14, .22 * v, 'lowpass', 520 * pl, 200); tone('square', 190 * r * pl, 70, .06, .05 * v); }
   else if (m === 'dirt') { nz(.2, .3 * v, 'lowpass', 1100 * r * pl, 380, .7); nz(.07, .12 * v, 'highpass', 2600, 2600, .5, .02); }
-  else if (m === 'wood') { nz(.16, .32 * v, 'bandpass', 720 * r * pl, 340, 2.4); tone('triangle', 250 * r * pl, 120, .1, .13 * v); }
+  else if (m === 'wood') { nz(.03, .34 * v, 'highpass', 1800 * r, 1400, .7); nz(.12, .3 * v, 'bandpass', 520 * r * pl, 260, 3.2); tone('triangle', 190 * r * pl, 95, .12, .16 * v); if (kind !== 'place') { nz(.05, .2 * v, 'bandpass', 1500 * r, 900, 2, .05); nz(.04, .16 * v, 'bandpass', 1100 * r, 700, 2, .11); } }
   else if (m === 'sand') { nz(.28, .22 * v, 'highpass', 2800 * r, 1700, .5); nz(.1, .1 * v, 'lowpass', 900, 500); }
   else if (m === 'glass') { for (let i = 0; i < (kind === 'place' ? 2 : 6); i++) tone('sine', 2200 + Math.random() * 3800, 1500, .14, .06 * v, 0, i * .02 + Math.random() * .05); nz(.16, .22 * v, 'highpass', 5200, 3000, .6); }
   else if (m === 'leaf') nz(.2, .15 * v, 'highpass', 3400 * r, 1800, .6);
   else nz(.2, .22 * v, 'lowpass', 2600 * r, 900, .6); }
-function sfx(kind, id, extra) { onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
-function sfx0(kind, id, extra) { if (!ac || !soundOn) return; try { const r = .9 + Math.random() * .2;
+
+// ---------- bibliothèque audio : pack de sons remplaçable, 3D, variantes, anti-superposition
+// Chaque événement du jeu a un nom (ex. block.wood.break, mob.villageois.idle). Si un fichier est déclaré pour cet événement dans
+// sounds/pack.json, il est joué (au hasard parmi plusieurs variantes) ; sinon le son intégré, fabriqué par le code, sert de secours.
+const PACK = { ev: null, buf: new Map(), busy: new Set(), last: {}, vol: 1, ready: false, n: 0, base: 'sounds/' }, GATE = {};
+const packFiles = ev => { const e = PACK.ev && PACK.ev[ev]; return !e ? [] : Array.isArray(e) ? e : (e.files || []); };
+function gate(key, ms, maxN) { const t = performance.now(), a = GATE[key] || (GATE[key] = []); while (a.length && t - a[0] > ms) a.shift(); if (a.length >= (maxN || 1)) return false; a.push(t); return true; }
+function fetchBuf(f) { if (PACK.buf.has(f) || PACK.busy.has(f) || !ac) return Promise.resolve(); PACK.busy.add(f);
+  return fetch(PACK.base + f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, ko) => ac.decodeAudioData(ab, ok, ko))).then(b => { PACK.buf.set(f, b); }).catch(() => { PACK.buf.set(f, null); }).then(() => { PACK.busy.delete(f); }); }
+function packInfo() { const el = document.getElementById('packInfo'); if (el) el.textContent = PACK.ready ? 'Pack de sons personnalisé : ' + PACK.n + ' fichier(s) déclaré(s). Les événements sans fichier utilisent les sons intégrés.' : 'Aucun pack de sons : les sons intégrés sont utilisés. Pour utiliser tes propres sons libres de droits, voir sounds/LISEZMOI.txt.'; }
+async function loadPack() { if (PACK.loaded) return; PACK.loaded = true; try { const r = await fetch(PACK.base + 'pack.json'); if (r.ok) { const j = await r.json(); PACK.ev = j.events || {}; PACK.vol = j.volume || 1; const all = new Set(); Object.keys(PACK.ev).forEach(k => packFiles(k).forEach(f => all.add(f))); PACK.n = all.size; PACK.ready = all.size > 0;
+      if (PACK.ready) { const list = [...all]; let i = 0; const step = () => { if (i >= list.length) return; fetchBuf(list[i++]).then(() => setTimeout(step, 80)); }; setTimeout(step, 1500); } } } catch (e) {} packInfo(); }
+function setPos3(p, q) { if (p.positionX) { p.positionX.value = q.x; p.positionY.value = q.y; p.positionZ.value = q.z; } else if (p.setPosition) p.setPosition(q.x, q.y, q.z); }
+function updListener() { if (!ac || !ac.listener) return; const L = ac.listener, cy = Math.cos(P.yaw), sy = Math.sin(P.yaw), cp = Math.cos(P.pitch), sp = Math.sin(P.pitch), fx = -sy * cp, fy = sp, fz = -cy * cp;
+  if (L.positionX) { L.positionX.value = P.x; L.positionY.value = P.y + 1.6; L.positionZ.value = P.z; L.forwardX.value = fx; L.forwardY.value = fy; L.forwardZ.value = fz; L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0; } else if (L.setPosition) { L.setPosition(P.x, P.y + 1.6, P.z); L.setOrientation(fx, fy, fz, 0, 1, 0); } }
+function playPack(cands, o) { if (!PACK.ready || !ac || !cands) return false; o = o || {};
+  for (const ev of cands) { const fl = packFiles(ev); if (!fl.length) continue; let i = (Math.random() * fl.length) | 0; if (fl.length > 1 && i === PACK.last[ev]) i = (i + 1) % fl.length; PACK.last[ev] = i; const f = fl[i], b = PACK.buf.get(f);
+    if (b === undefined) { fetchBuf(f); return false; } if (!b) continue; const ent = PACK.ev[ev] || {}, pr = ent.pitch || [.94, 1.06];
+    const src = ac.createBufferSource(); src.buffer = b; src.playbackRate.value = (o.rate || 1) * (pr[0] + Math.random() * (pr[1] - pr[0])); const g = ac.createGain(); g.gain.value = (o.vol === undefined ? 1 : o.vol) * (ent.vol || 1) * PACK.vol; src.connect(g);
+    if (o.pos) { const p = ac.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'linear'; p.refDistance = 2; p.maxDistance = o.max || 28; p.rolloffFactor = 1; setPos3(p, o.pos); g.connect(p); p.connect(OUT()); } else g.connect(OUT());
+    src.start(); return true; } return false; }
+const KMAP = { jump: 'player.jump', land: 'player.land', swim: 'player.swim', dive: 'player.dive', eat: 'player.eat', drink: 'player.drink', hurt: 'player.hurt', hit: 'player.hit', pick: 'item.pickup', craft: 'item.craft', shear: 'item.shear', xp: 'ui.xp', level: 'ui.level', quest: 'ui.quest', unlock: 'ui.unlock',
+  chest: 'block.chest.open', chestc: 'block.chest.close', smelt: 'block.furnace.smelt', furnace: 'block.furnace.open', thunder: 'weather.thunder', splash: 'water.splash', boom: 'mob.boumbou.explode', fire: 'spell.fire', heal: 'spell.heal', blink: 'spell.blink', portal: 'world.portal', lava: 'lava.pop', egg: 'mob.poule.lay', fuse: 'mob.boumbou.fuse' };
+function matFine(id) { if (id === 1 || id === 31 || id === 32) return 'grass'; if (id === 26) return 'ice'; if (id === 18) return 'snow'; if (id === 51) return 'wool'; if (id === 9 || id === 10 || id === 11 || id === 12 || (id >= 34 && id <= 37) || id === 44 || id === 46) return 'ore'; if ((id >= 38 && id <= 41) || id === 19) return 'metal'; if (id === 7 || id === 20 || id === 29 || id === 30) return 'leaf'; return null; }
+function evFor(kind, id, extra) { if (kind === 'break' || kind === 'place' || kind === 'step') { const c = [], f = matFine(id); if (f) c.push('block.' + f + '.' + kind); c.push('block.' + matOf(id) + '.' + kind); return c; }
+  if (kind === 'door') return [extra ? 'block.door.open' : 'block.door.close']; if (kind === 'trap') return [extra ? 'block.trapdoor.open' : 'block.trapdoor.close']; if (kind === 'button') return [extra ? 'block.button.on' : 'block.button.off'];
+  return KMAP[kind] ? [KMAP[kind]] : null; }
+const ambEv = (ev, fb, vol) => { if (!gate('a:' + ev, 1500, 1)) return; if (!playPack([ev], { vol: vol || 1 })) onBus('amb', fb); };
+function sfx(kind, id, extra) { if (!ac || !soundOn) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
+function sfx0(kind, id, extra) { if (!ac || !soundOn) return; try { const r = .9 + Math.random() * .2; if (PACK.ready) { const ev = evFor(kind, id, extra); if (ev && playPack(ev, { vol: kind === 'step' ? (extra ? .9 : .6) : kind === 'place' ? .8 : 1 })) return; }
   if (kind === 'break') matSound(matOf(id), 1, 'break'); else if (kind === 'place') matSound(matOf(id), .7, 'place');
   else if (kind === 'step') { const m = matOf(id), v = (.05 + Math.random() * .02) * (extra ? 1.5 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') nz(.12, v * 2, 'highpass', 2600, 1800, .5); else if (m === 'leaf' || m === 'snow') nz(.1, v * 1.8, 'highpass', 2200, 1400, .5); else nz(.06, v * 2, 'highpass', 3000, 2000, .8); }
   else if (kind === 'jump') { nz(.08, .07, 'lowpass', 900 * r, 400, .8); }
@@ -1189,21 +1221,23 @@ function updWeather(dt) {
     if (rainAudio && rainAudio.g) { const roof = getHM(Math.floor(P.x), Math.floor(P.z)) > P.y + 2, v = soundOn && !dim && !wx.snow ? wx.k * (roof ? .35 : 1) * .16 : 0; rainAudio.g.gain.setTargetAtTime(v, ac.currentTime, .4); rainAudio.lp.frequency.setTargetAtTime(roof ? 1400 : 6000, ac.currentTime, .3); } } }
 // pas, éclaboussures
 let stepAcc = 0, lastPX = 0, lastPZ = 0, lastWater = false;
-let swimT = 0, wasIn = false, ambT = 3, ambCave = 0, ambDay = 0, AMB = null;
+let waterT = 0, swimT = 0, wasIn = false, ambT = 3, ambCave = 0, ambDay = 0, AMB = null;
 function mkLoop(kind) { const len = ac.sampleRate * 4, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; l = kind === 'brown' ? (l + .02 * w) / 1.02 : l * .6 + w * .4; d[i] = kind === 'brown' ? l * 3.5 : l; } const s = ac.createBufferSource(); s.buffer = b; s.loop = true; return s; }
 function initAmb() { try { const mk = (kind, ft, fq, q) => { const s = mkLoop(kind), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = ft; f.frequency.value = fq; f.Q.value = q || 1; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(BUS.amb); s.start(); return { g, f }; };
     const A = { wind: mk('brown', 'bandpass', 500, .6), rumble: mk('brown', 'lowpass', 110, .7), fire: mk('brown', 'bandpass', 260, .8), void: mk('pink', 'bandpass', 1400, 6), cave: mk('brown', 'lowpass', 160, 1) };
     const o1 = ac.createOscillator(), o2 = ac.createOscillator(), og = ac.createGain(); o1.type = o2.type = 'sine'; o1.frequency.value = 196; o2.frequency.value = 294.5; og.gain.value = 0; o1.connect(og); o2.connect(og); og.connect(BUS.amb); o1.start(); o2.start(); A.pad = { g: og, f: o1 }; AMB = A; } catch (e) { AMB = { off: 1 }; } }
-function ambTick(dt) { if (!ac || !soundOn || screen !== 'play') return; if (!AMB) initAmb(); if (!AMB || AMB.off) return; const t = ac.currentTime, set = (n, v, f) => { AMB[n].g.gain.setTargetAtTime(v, t, .8); if (f) AMB[n].f.frequency.setTargetAtTime(f, t, .8); };
+function ambTick(dt) { updListener(); if (!ac || !soundOn || screen !== 'play') return; if (!AMB) initAmb(); if (!AMB || AMB.off) return; const t = ac.currentTime, set = (n, v, f) => { AMB[n].g.gain.setTargetAtTime(v, t, .8); if (f) AMB[n].f.frequency.setTargetAtTime(f, t, .8); };
   const hm = getHM(Math.floor(P.x), Math.floor(P.z)), under = hm > P.y + 5, deep = under && P.y < SEA - 4, high = P.y > 60;
   if (dim === 1) { set('wind', 0); set('rumble', .5); set('fire', .22 + .08 * Math.sin(t * 3)); set('void', 0); set('pad', 0); set('cave', 0); }
   else if (dim === 2) { set('wind', .06, 300); set('rumble', 0); set('fire', 0); set('void', .05); set('pad', .016 + .008 * Math.sin(t * .4)); set('cave', 0); }
   else { const stormy = wx.k * (wx.mode === 'storm' ? 1 : .5), w = under ? 0 : Math.min(.22, .035 + (high ? .06 : 0) + stormy * .14); set('wind', w, 380 + stormy * 500 + (high ? 150 : 0)); set('rumble', 0); set('fire', 0); set('void', 0); set('pad', 0); set('cave', under ? (deep ? .32 : .18) : 0); }
+  waterT -= dt; if (waterT <= 0) { waterT = 2.2 + Math.random() * 2; let w = 0, l = 0; const px = Math.floor(P.x), py = Math.floor(P.y), pz = Math.floor(P.z); for (let i = 0; i < 24; i++) { const b = getB(px + ((Math.random() * 13) | 0) - 6, py + ((Math.random() * 7) | 0) - 3, pz + ((Math.random() * 13) | 0) - 6); if (b === 15) w++; else if (b === 42) l++; }
+    if (w >= 4 && !dim) ambEv('water.ambient', () => nz(1.3, .04 + Math.min(.08, w * .008), 'bandpass', 650, 1000, .6)); if (l >= 2) ambEv('lava.ambient', () => { tone('sine', 110 + Math.random() * 40, 55, .22, .07, 0); nz(.18, .05, 'lowpass', 520, 200, 1, .08); }); }
   ambT -= dt; if (ambT <= 0) { const day = P.time > .22 && P.time < .75;
-    if (!dim && under) { ambT = 4 + Math.random() * 9; const r = Math.random(); if (r < .55) onBus('amb', () => { const f = 1500 + Math.random() * 1200; tone('sine', f, f * .7, .08, .05, 0); tone('sine', f * 1.5, f, .06, .02, 0, .02); }); else if (r < .8) onBus('amb', () => nz(1.8, .14, 'lowpass', 220, 60, .8)); else onBus('amb', () => { tone('sine', 120, 70, 1.2, .05, 3); nz(1.2, .06, 'bandpass', 500, 250, 3); }); }
-    else if (!dim) { ambT = 3 + Math.random() * 7; if (wx.k < .3) { if (day) onBus('amb', () => { const f = 2400 + Math.random() * 1400, n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) tone('sine', f * (1 + i * .04), f * (1.2 - i * .03), .07, .035, 0, i * .09); }); else onBus('amb', () => { for (let i = 0; i < 4; i++) tone('sine', 4200, 4300, .05, .018, 0, i * .07); }); } }
-    else if (dim === 1) { ambT = 1.5 + Math.random() * 4; onBus('amb', () => { nz(.12, .12, 'highpass', 2500, 1500, .6); if (Math.random() < .3) nz(.7, .12, 'lowpass', 260, 90, .8); }); }
-    else if (dim === 2) { ambT = 5 + Math.random() * 9; onBus('amb', () => { const f = 200 + Math.random() * 140; tone('sine', f * 3, f * 2, 1.6, .035, 4); tone('triangle', f, f * .9, 2, .03, 3, .2); }); }
+    if (!dim && under) { ambT = 4 + Math.random() * 9; const r = Math.random(); if (r < .55) ambEv('cave.drip', () => { const f = 1500 + Math.random() * 1200; tone('sine', f, f * .7, .08, .05, 0); tone('sine', f * 1.5, f, .06, .02, 0, .02); }); else if (r < .8) ambEv('cave.rumble', () => nz(1.8, .14, 'lowpass', 220, 60, .8)); else ambEv('cave.ambient', () => { tone('sine', 120, 70, 1.2, .05, 3); nz(1.2, .06, 'bandpass', 500, 250, 3); }); }
+    else if (!dim) { ambT = 3 + Math.random() * 7; if (wx.k < .3) { if (day) ambEv('day.birds', () => { const f = 2400 + Math.random() * 1400, n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) tone('sine', f * (1 + i * .04), f * (1.2 - i * .03), .07, .035, 0, i * .09); }); else ambEv('night.crickets', () => { for (let i = 0; i < 4; i++) tone('sine', 4200, 4300, .05, .018, 0, i * .07); }); } }
+    else if (dim === 1) { ambT = 1.5 + Math.random() * 4; ambEv('nether.ambient', () => { nz(.12, .12, 'highpass', 2500, 1500, .6); if (Math.random() < .3) nz(.7, .12, 'lowpass', 260, 90, .8); }); }
+    else if (dim === 2) { ambT = 5 + Math.random() * 9; ambEv('end.ambient', () => { const f = 200 + Math.random() * 140; tone('sine', f * 3, f * 2, 1.6, .035, 4); tone('triangle', f, f * .9, 2, .03, 3, .2); }); }
     else ambT = 4; } }
 function updAmbience(dt) { updMagic(dt); const dx = P.x - lastPX, dz = P.z - lastPZ; lastPX = P.x; lastPZ = P.z; const mv = Math.hypot(dx, dz); ambTick(dt);
   if (mv > 3) stepAcc = 0; else if (P.onGround && !P.flying && !P.inWater && mv > .001) { stepAcc += mv; if (stepAcc > (P.sprinting ? 1.45 : 1.9)) { stepAcc = 0; sfx('step', getB(Math.floor(P.x), Math.floor(P.y - .2), Math.floor(P.z)), P.sprinting); } }
@@ -1374,7 +1408,7 @@ $('pSound').addEventListener('click', () => { soundOn = !soundOn; $('pSound').te
 const SET = { rd: null, fov: null, hi: false }; try { Object.assign(SET, JSON.parse(localStorage.getItem('cubelands.gfx') || '{}')); } catch (e) {}
 function saveSet() { store.set('cubelands.vol', JSON.stringify(VOL)); store.set('cubelands.gfx', JSON.stringify(SET)); }
 function applyGfx() { if (SET.rd) { RDIST = SET.rd; FOGF = RDIST * 16 - 12; buildOffs(); } if (SET.fov) resize(); try { renderer.setPixelRatio(SET.hi ? Math.min(2, window.devicePixelRatio || 1) : 1); } catch (e) {} }
-function syncSet() { document.querySelectorAll('#settings [data-v]').forEach(i => { i.value = Math.round(VOL[i.dataset.v] * 100); i.nextElementSibling.textContent = i.value + '%'; }); $('sRd').value = SET.rd || RDIST; $('sRdV').textContent = $('sRd').value; $('sFov').value = SET.fov || 80; $('sFovV').textContent = $('sFov').value + '°'; $('sHi').checked = !!SET.hi; }
+function syncSet() { packInfo(); document.querySelectorAll('#settings [data-v]').forEach(i => { i.value = Math.round(VOL[i.dataset.v] * 100); i.nextElementSibling.textContent = i.value + '%'; }); $('sRd').value = SET.rd || RDIST; $('sRdV').textContent = $('sRd').value; $('sFov').value = SET.fov || 80; $('sFovV').textContent = $('sFov').value + '°'; $('sHi').checked = !!SET.hi; }
 document.querySelectorAll('#settings [data-v]').forEach(i => i.addEventListener('input', () => { VOL[i.dataset.v] = i.value / 100; i.nextElementSibling.textContent = i.value + '%'; applyVol(); saveSet(); initAudio(); }));
 document.querySelectorAll('#settings [data-v]').forEach(i => i.addEventListener('change', () => { initAudio(); sfx(i.dataset.v === 'mob' ? 'hurt' : i.dataset.v === 'wx' ? 'thunder' : 'break', 1); }));
 $('sRd').addEventListener('input', () => { SET.rd = +$('sRd').value; $('sRdV').textContent = SET.rd; applyGfx(); saveSet(); });
