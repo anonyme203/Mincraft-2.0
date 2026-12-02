@@ -116,7 +116,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v32.0-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v32.1-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.0-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.1-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
@@ -1137,14 +1137,186 @@ function matSound(m, k, kind) { const r = .9 + Math.random() * .2, v = k, pl = k
 // ---------- bibliothèque audio : pack de sons remplaçable, 3D, variantes, anti-superposition
 // Chaque événement du jeu a un nom (ex. block.wood.break, mob.villageois.idle). Si un fichier est déclaré pour cet événement dans
 // sounds/pack.json, il est joué (au hasard parmi plusieurs variantes) ; sinon le son intégré, fabriqué par le code, sert de secours.
+// =====================================================================================================
+// SONS PERSONNALISÉS (mode d'emploi, tout est ici, pas besoin d'autre fichier)
+// Le jeu a ses propres sons intégrés. Pour les remplacer par des fichiers audio LIBRES DE DROITS (.ogg, .mp3, .wav) :
+//  1. Mets tes fichiers dans un dossier « sounds » de ton dépôt GitHub (en minuscules).
+//  2. Ci-dessous, écris les noms entre les crochets de l'événement voulu. Exemple : "block.wood.break": ["bois1.ogg", "bois2.ogg"],
+//     Plusieurs fichiers = variantes tirées au hasard. Un événement laissé vide [] garde le son intégré.
+//  3. Option : {"files": ["a.ogg"], "vol": 0.8, "pitch": [0.9, 1.1]} à la place de la liste.
+// Les sons officiels de Minecraft ne peuvent pas être utilisés (droits d'auteur). Sources libres : kenney.nl, opengameart.org, freesound.org (filtre CC0).
+// Noms : block.<matière>.break/place/step ; player.* ; item.* ; ui.* ; block.door/chest/... ; mob.<nom>.idle/hurt/die/atk ; ambiances cave.*, day.*, night.*...
+// =====================================================================================================
+const SOUND_PACK = { volume: 1, events: {
+  "block.stone.break": [],
+  "block.stone.place": [],
+  "block.stone.step": [],
+  "block.dirt.break": [],
+  "block.dirt.place": [],
+  "block.dirt.step": [],
+  "block.grass.break": [],
+  "block.grass.place": [],
+  "block.grass.step": [],
+  "block.wood.break": [],
+  "block.wood.place": [],
+  "block.wood.step": [],
+  "block.sand.break": [],
+  "block.sand.place": [],
+  "block.sand.step": [],
+  "block.glass.break": [],
+  "block.glass.place": [],
+  "block.glass.step": [],
+  "block.snow.break": [],
+  "block.snow.place": [],
+  "block.snow.step": [],
+  "block.ice.break": [],
+  "block.ice.place": [],
+  "block.ice.step": [],
+  "block.leaf.break": [],
+  "block.leaf.place": [],
+  "block.leaf.step": [],
+  "block.wool.break": [],
+  "block.wool.place": [],
+  "block.wool.step": [],
+  "block.ore.break": [],
+  "block.ore.place": [],
+  "block.ore.step": [],
+  "block.metal.break": [],
+  "block.metal.place": [],
+  "block.metal.step": [],
+  "player.jump": [],
+  "player.land": [],
+  "player.swim": [],
+  "player.dive": [],
+  "player.eat": [],
+  "player.drink": [],
+  "player.hurt": [],
+  "player.hit": [],
+  "item.pickup": [],
+  "item.craft": [],
+  "item.shear": [],
+  "ui.xp": [],
+  "ui.level": [],
+  "ui.quest": [],
+  "ui.unlock": [],
+  "block.chest.open": [],
+  "block.chest.close": [],
+  "block.door.open": [],
+  "block.door.close": [],
+  "block.trapdoor.open": [],
+  "block.trapdoor.close": [],
+  "block.button.on": [],
+  "block.button.off": [],
+  "block.furnace.open": [],
+  "block.furnace.smelt": [],
+  "weather.thunder": [],
+  "water.splash": [],
+  "spell.fire": [],
+  "spell.heal": [],
+  "spell.blink": [],
+  "world.portal": [],
+  "lava.pop": [],
+  "cave.drip": [],
+  "cave.rumble": [],
+  "cave.ambient": [],
+  "day.birds": [],
+  "night.crickets": [],
+  "nether.ambient": [],
+  "end.ambient": [],
+  "water.ambient": [],
+  "lava.ambient": [],
+  "mob.rodeur.idle": [],
+  "mob.rodeur.hurt": [],
+  "mob.rodeur.die": [],
+  "mob.rodeur.atk": [],
+  "mob.gluant.idle": [],
+  "mob.gluant.hurt": [],
+  "mob.gluant.die": [],
+  "mob.gluant.atk": [],
+  "mob.mouton.idle": [],
+  "mob.mouton.hurt": [],
+  "mob.mouton.die": [],
+  "mob.mouton.atk": [],
+  "mob.cochon.idle": [],
+  "mob.cochon.hurt": [],
+  "mob.cochon.die": [],
+  "mob.cochon.atk": [],
+  "mob.vache.idle": [],
+  "mob.vache.hurt": [],
+  "mob.vache.die": [],
+  "mob.vache.atk": [],
+  "mob.poule.idle": [],
+  "mob.poule.hurt": [],
+  "mob.poule.die": [],
+  "mob.poule.atk": [],
+  "mob.lapin.idle": [],
+  "mob.lapin.hurt": [],
+  "mob.lapin.die": [],
+  "mob.lapin.atk": [],
+  "mob.renard.idle": [],
+  "mob.renard.hurt": [],
+  "mob.renard.die": [],
+  "mob.renard.atk": [],
+  "mob.loup.idle": [],
+  "mob.loup.hurt": [],
+  "mob.loup.die": [],
+  "mob.loup.atk": [],
+  "mob.chat.idle": [],
+  "mob.chat.hurt": [],
+  "mob.chat.die": [],
+  "mob.chat.atk": [],
+  "mob.villageois.idle": [],
+  "mob.villageois.hurt": [],
+  "mob.villageois.die": [],
+  "mob.villageois.atk": [],
+  "mob.osseux.idle": [],
+  "mob.osseux.hurt": [],
+  "mob.osseux.die": [],
+  "mob.osseux.atk": [],
+  "mob.boumbou.idle": [],
+  "mob.boumbou.hurt": [],
+  "mob.boumbou.die": [],
+  "mob.boumbou.atk": [],
+  "mob.rampeur.idle": [],
+  "mob.rampeur.hurt": [],
+  "mob.rampeur.die": [],
+  "mob.rampeur.atk": [],
+  "mob.poisson.idle": [],
+  "mob.poisson.hurt": [],
+  "mob.poisson.die": [],
+  "mob.poisson.atk": [],
+  "mob.braiseur.idle": [],
+  "mob.braiseur.hurt": [],
+  "mob.braiseur.die": [],
+  "mob.braiseur.atk": [],
+  "mob.magmite.idle": [],
+  "mob.magmite.hurt": [],
+  "mob.magmite.die": [],
+  "mob.magmite.atk": [],
+  "mob.veilleur.idle": [],
+  "mob.veilleur.hurt": [],
+  "mob.veilleur.die": [],
+  "mob.veilleur.atk": [],
+  "mob.wyrm.idle": [],
+  "mob.wyrm.hurt": [],
+  "mob.wyrm.die": [],
+  "mob.wyrm.atk": [],
+  "mob.mouton.graze": [],
+  "mob.poule.lay": [],
+  "mob.boumbou.explode": [],
+  "mob.boumbou.fuse": [],
+} };
 const PACK = { ev: null, buf: new Map(), busy: new Set(), last: {}, vol: 1, ready: false, n: 0, base: 'sounds/' }, GATE = {};
 const packFiles = ev => { const e = PACK.ev && PACK.ev[ev]; return !e ? [] : Array.isArray(e) ? e : (e.files || []); };
 function gate(key, ms, maxN) { const t = performance.now(), a = GATE[key] || (GATE[key] = []); while (a.length && t - a[0] > ms) a.shift(); if (a.length >= (maxN || 1)) return false; a.push(t); return true; }
 function fetchBuf(f) { if (PACK.buf.has(f) || PACK.busy.has(f) || !ac) return Promise.resolve(); PACK.busy.add(f);
   return fetch(PACK.base + f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(ab => new Promise((ok, ko) => ac.decodeAudioData(ab, ok, ko))).then(b => { PACK.buf.set(f, b); }).catch(() => { PACK.buf.set(f, null); }).then(() => { PACK.busy.delete(f); }); }
-function packInfo() { const el = document.getElementById('packInfo'); if (el) el.textContent = PACK.ready ? 'Pack de sons personnalisé : ' + PACK.n + ' fichier(s) déclaré(s). Les événements sans fichier utilisent les sons intégrés.' : 'Aucun pack de sons : les sons intégrés sont utilisés. Pour utiliser tes propres sons libres de droits, voir sounds/LISEZMOI.txt.'; }
-async function loadPack() { if (PACK.loaded) return; PACK.loaded = true; try { const r = await fetch(PACK.base + 'pack.json'); if (r.ok) { const j = await r.json(); PACK.ev = j.events || {}; PACK.vol = j.volume || 1; const all = new Set(); Object.keys(PACK.ev).forEach(k => packFiles(k).forEach(f => all.add(f))); PACK.n = all.size; PACK.ready = all.size > 0;
-      if (PACK.ready) { const list = [...all]; let i = 0; const step = () => { if (i >= list.length) return; fetchBuf(list[i++]).then(() => setTimeout(step, 80)); }; setTimeout(step, 1500); } } } catch (e) {} packInfo(); }
+function packInfo() { const el = document.getElementById('packInfo'); if (el) el.textContent = PACK.ready ? 'Pack de sons personnalisé : ' + PACK.n + ' fichier(s) déclaré(s). Les événements sans fichier utilisent les sons intégrés.' : 'Aucun pack de sons : les sons intégrés sont utilisés. Pour utiliser tes propres sons libres de droits, voir le mode d\'emploi dans index.html (SONS PERSONNALISÉS).'; }
+const packFiles2 = e => !e ? [] : Array.isArray(e) ? e : (e.files || []);
+async function loadPack() { if (PACK.loaded) return; PACK.loaded = true; PACK.ev = Object.assign({}, SOUND_PACK.events); PACK.vol = SOUND_PACK.volume || 1;
+  try { const r = await fetch(PACK.base + 'pack.json'); if (r.ok) { const j = await r.json(); Object.keys(j.events || {}).forEach(k => { if (packFiles2(j.events[k]).length) PACK.ev[k] = j.events[k]; }); if (j.volume) PACK.vol = j.volume; } } catch (e) {}
+  const all = new Set(); Object.keys(PACK.ev).forEach(k => packFiles(k).forEach(f => all.add(f))); PACK.n = all.size; PACK.ready = all.size > 0;
+  if (PACK.ready) { const list = [...all]; let i = 0; const step = () => { if (i >= list.length) return; fetchBuf(list[i++]).then(() => setTimeout(step, 80)); }; setTimeout(step, 1500); } packInfo(); }
 function setPos3(p, q) { if (p.positionX) { p.positionX.value = q.x; p.positionY.value = q.y; p.positionZ.value = q.z; } else if (p.setPosition) p.setPosition(q.x, q.y, q.z); }
 function updListener() { if (!ac || !ac.listener) return; const L = ac.listener, cy = Math.cos(P.yaw), sy = Math.sin(P.yaw), cp = Math.cos(P.pitch), sp = Math.sin(P.pitch), fx = -sy * cp, fy = sp, fz = -cy * cp;
   if (L.positionX) { L.positionX.value = P.x; L.positionY.value = P.y + 1.6; L.positionZ.value = P.z; L.forwardX.value = fx; L.forwardY.value = fy; L.forwardZ.value = fz; L.upX.value = 0; L.upY.value = 1; L.upZ.value = 0; } else if (L.setPosition) { L.setPosition(P.x, P.y + 1.6, P.z); L.setOrientation(fx, fy, fz, 0, 1, 0); } }
