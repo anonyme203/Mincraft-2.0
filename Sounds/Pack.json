@@ -1,0 +1,64 @@
+Je veux que tu développes un système audio extrêmement complet pour mon jeu en 3D inspiré de Minecraft.
+
+IMPORTANT : je ne veux absolument pas de sons génériques générés par IA ou de bruitages approximatifs.
+
+OBJECTIF :
+Obtenir les sons authentiques de Minecraft, avec une correspondance aussi fidèle que possible au jeu original.
+
+1. SYSTÈME DES ENTITÉS
+    Chaque créature doit avoir tous ses sons spécifiques :
+
+* Villageois : conversations, réactions, échanges.
+* Zombies : grognements et réactions.
+* Squelettes, creepers, araignées, endermen.
+* Vaches, cochons, moutons, poules.
+* Renards, lapins, loups, chats, chevaux.
+* Abeilles et toutes les autres créatures.
+
+2. SYSTÈME DES BLOCS
+    Chaque bloc doit posséder ses propres sons :
+
+* Pierre, roche, terre, herbe.
+* Bois, planches, troncs.
+* Sable, gravier.
+* Verre, glace, neige.
+* Minerais et blocs précieux.
+* Feuilles et végétation.
+* Eau et lave.
+
+Chaque bloc doit avoir des sons adaptés lorsqu’on le casse, le pose, marche dessus ou le frappe.
+
+3. SONS DU JOUEUR
+
+* Marche et course selon le matériau.
+* Sauts et atterrissages.
+* Natation et plongée.
+* Casse et pose de blocs.
+* Utilisation des objets.
+* Ouverture des coffres et portes.
+
+4. ENVIRONNEMENT
+
+* Pluie et orages.
+* Tonnerre.
+* Ambiances des grottes.
+* Sons de l’eau.
+* Sons du feu.
+* Ambiance du jour et de la nuit.
+
+5. FIDÉLITÉ
+    Je veux retrouver les sons caractéristiques du Minecraft original, pas simplement des sons ressemblants.
+
+Utilise uniquement des ressources audio dont l’utilisation est autorisée. Si les sons officiels ne peuvent pas être intégrés légalement, prévois un système permettant de les remplacer par des ressources autorisées.
+
+6. PROGRAMMATION
+
+* Crée une bibliothèque audio organisée.
+* Associe chaque son à son événement.
+* Prévois plusieurs variantes pour éviter les répétitions.
+* Respecte les distances et les volumes.
+* Les sons doivent être spatialisés en 3D.
+* Optimise le chargement pour éviter les ralentissements.
+* Évite que plusieurs sons identiques se superposent constamment.
+
+Ne mets pas seulement quelques bruitages pour faire semblant : je veux un véritable système audio complet, cohérent et fonctionnel.
