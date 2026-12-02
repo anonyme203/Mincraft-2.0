@@ -116,7 +116,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v32.1-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v32.2-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.1-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.2-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
@@ -1129,9 +1129,9 @@ function matSound(m, k, kind) { const r = .9 + Math.random() * .2, v = k, pl = k
   if (m === 'stone') { nz(.2, .3 * v, 'bandpass', 2300 * r * pl, 900, .8); nz(.14, .22 * v, 'lowpass', 520 * pl, 200); tone('square', 190 * r * pl, 70, .06, .05 * v); }
   else if (m === 'dirt') { nz(.2, .3 * v, 'lowpass', 1100 * r * pl, 380, .7); nz(.07, .12 * v, 'highpass', 2600, 2600, .5, .02); }
   else if (m === 'wood') { nz(.03, .34 * v, 'highpass', 1800 * r, 1400, .7); nz(.12, .3 * v, 'bandpass', 520 * r * pl, 260, 3.2); tone('triangle', 190 * r * pl, 95, .12, .16 * v); if (kind !== 'place') { nz(.05, .2 * v, 'bandpass', 1500 * r, 900, 2, .05); nz(.04, .16 * v, 'bandpass', 1100 * r, 700, 2, .11); } }
-  else if (m === 'sand') { nz(.28, .22 * v, 'highpass', 2800 * r, 1700, .5); nz(.1, .1 * v, 'lowpass', 900, 500); }
+  else if (m === 'sand') { nz(.28, .24 * v, 'bandpass', 1500 * r, 800, .7); nz(.14, .16 * v, 'lowpass', 700, 350, .8); }
   else if (m === 'glass') { for (let i = 0; i < (kind === 'place' ? 2 : 6); i++) tone('sine', 2200 + Math.random() * 3800, 1500, .14, .06 * v, 0, i * .02 + Math.random() * .05); nz(.16, .22 * v, 'highpass', 5200, 3000, .6); }
-  else if (m === 'leaf') nz(.2, .15 * v, 'highpass', 3400 * r, 1800, .6);
+  else if (m === 'leaf') { nz(.2, .2 * v, 'bandpass', 2000 * r, 1100, .8); nz(.16, .14 * v, 'lowpass', 800, 400, .7); }
   else nz(.2, .22 * v, 'lowpass', 2600 * r, 900, .6); }
 
 // ---------- bibliothèque audio : pack de sons remplaçable, 3D, variantes, anti-superposition
@@ -1336,7 +1336,7 @@ const ambEv = (ev, fb, vol) => { if (!gate('a:' + ev, 1500, 1)) return; if (!pla
 function sfx(kind, id, extra) { if (!ac || !soundOn) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
 function sfx0(kind, id, extra) { if (!ac || !soundOn) return; try { const r = .9 + Math.random() * .2; if (PACK.ready) { const ev = evFor(kind, id, extra); if (ev && playPack(ev, { vol: kind === 'step' ? (extra ? .9 : .6) : kind === 'place' ? .8 : 1 })) return; }
   if (kind === 'break') matSound(matOf(id), 1, 'break'); else if (kind === 'place') matSound(matOf(id), .7, 'place');
-  else if (kind === 'step') { const m = matOf(id), v = (.05 + Math.random() * .02) * (extra ? 1.5 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') nz(.12, v * 2, 'highpass', 2600, 1800, .5); else if (m === 'leaf' || m === 'snow') nz(.1, v * 1.8, 'highpass', 2200, 1400, .5); else nz(.06, v * 2, 'highpass', 3000, 2000, .8); }
+  else if (kind === 'step') { const m = matOf(id), v = (.04 + Math.random() * .015) * (extra ? 1.3 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') { nz(.12, v * 1.9, 'bandpass', 1300 * r, 800, .8); nz(.1, v * 1.2, 'lowpass', 600, 300, .7, .01); } else if (m === 'snow') { nz(.05, v * 1.5, 'bandpass', 2000 * r, 1100, 1.3); nz(.05, v * 1.3, 'bandpass', 1400 * r, 800, 1.5, .05); nz(.1, v * 1.4, 'lowpass', 520, 260, .8, .02); } else if (m === 'leaf') { nz(.1, v * 1.6, 'bandpass', 1700 * r, 900, .9); nz(.08, v * 1.2, 'lowpass', 700, 350, .7); } else { nz(.07, v * 2, 'bandpass', 1500 * r, 800, 1); nz(.07, v * 1.4, 'lowpass', 500, 250, .8); } }
   else if (kind === 'jump') { nz(.08, .07, 'lowpass', 900 * r, 400, .8); }
   else if (kind === 'land') { matSound(matOf(id), Math.min(1, .3 + (extra || 0) * .12), 'break'); }
   else if (kind === 'swim') { nz(.28, .12, 'bandpass', 900 * r, 1800, .7); nz(.2, .06, 'highpass', 2500, 3500, .5, .06); }
@@ -1412,7 +1412,7 @@ function ambTick(dt) { updListener(); if (!ac || !soundOn || screen !== 'play') 
     else if (dim === 2) { ambT = 5 + Math.random() * 9; ambEv('end.ambient', () => { const f = 200 + Math.random() * 140; tone('sine', f * 3, f * 2, 1.6, .035, 4); tone('triangle', f, f * .9, 2, .03, 3, .2); }); }
     else ambT = 4; } }
 function updAmbience(dt) { updMagic(dt); const dx = P.x - lastPX, dz = P.z - lastPZ; lastPX = P.x; lastPZ = P.z; const mv = Math.hypot(dx, dz); ambTick(dt);
-  if (mv > 3) stepAcc = 0; else if (P.onGround && !P.flying && !P.inWater && mv > .001) { stepAcc += mv; if (stepAcc > (P.sprinting ? 1.45 : 1.9)) { stepAcc = 0; sfx('step', getB(Math.floor(P.x), Math.floor(P.y - .2), Math.floor(P.z)), P.sprinting); } }
+  if (mv > 3) stepAcc = 0; else if (P.onGround && !P.flying && !P.inWater && mv > .001) { stepAcc += mv; if (stepAcc > (P.sprinting ? 1.9 : 2.2)) { stepAcc = 0; sfx('step', getB(Math.floor(P.x), Math.floor(P.y - .2), Math.floor(P.z)), P.sprinting); } }
   if (P.inWater && !P.flying && mv > .002) { swimT -= dt; if (swimT <= 0) { swimT = .55; sfx('swim'); } } else swimT = 0;
   const eyeW = getB(Math.floor(P.x), Math.floor(P.y + 1.62), Math.floor(P.z)) === 15; if (eyeW && !wasIn) sfx('dive'); wasIn = eyeW;
   if (P.inWater && !lastWater && !dim) sfx('splash'); lastWater = P.inWater; }
