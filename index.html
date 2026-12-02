@@ -116,7 +116,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v32.2-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v32.3-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -138,7 +138,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.2-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.3-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
 <div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
@@ -779,7 +779,7 @@ function toast(t, gold) { const d = document.createElement('div'); d.className =
 // ---------- audio
 let ac = null, BUS = {}, curBus = 'fx';
 const VOL = { master: .8, fx: 1, mob: 1, amb: 1, wx: 1 }; try { Object.assign(VOL, JSON.parse(localStorage.getItem('cubelands.vol') || '{}')); } catch (e) {}
-function applyVol() { if (!ac || !BUS.master) return; const t = ac.currentTime; BUS.master.gain.setTargetAtTime(soundOn ? VOL.master : 0, t, .03); ['fx', 'mob', 'amb', 'wx'].forEach(k => BUS[k].gain.setTargetAtTime(VOL[k], t, .03)); }
+function applyVol() { if (!ac || !BUS.master) return; const t = ac.currentTime; BUS.master.gain.setTargetAtTime(soundOn ? VOL.master : 0, t, .03); ['fx', 'mob', 'amb', 'wx'].forEach(k => BUS[k].gain.setTargetAtTime(k === 'amb' || k === 'wx' ? 0 : VOL[k], t, .03)); }
 function initAudio() { if (ac) { if (ac.state === 'suspended') ac.resume(); return; } try { ac = new (window.AudioContext || window.webkitAudioContext)(); BUS.master = ac.createGain(); BUS.master.connect(ac.destination); ['fx', 'mob', 'amb', 'wx'].forEach(k => { BUS[k] = ac.createGain(); BUS[k].connect(BUS.master); }); applyVol(); loadPack(); } catch (e) { ac = null; } }
 const OUT = () => typeof curBus === 'string' ? (BUS[curBus] || ac.destination) : curBus;
 function onBus(b, fn) { const p = curBus; curBus = b; try { fn(); } finally { curBus = p; } }
@@ -789,10 +789,10 @@ function tone(type, f0, f1, dur, vol, vib, delay) { const t = ac.currentTime + (
 function noiseB(dur, vol, freq, delay) { const t = ac.currentTime + (delay || 0), len = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol; s.buffer = b; s.connect(f); f.connect(g); g.connect(OUT()); s.start(t); }
 // cris des créatures : kind = idle | hurt | die | atk
-function mobSfx(m, kind) { if (!ac || !soundOn) return; const dx = m.x - P.x, dz = m.z - P.z, d = Math.hypot(dx, P.y - m.y, dz); if (d > 28) return; if (!gate('m:' + m.type + ':' + kind, 300, 2) || !gate('m:' + m.type, 900, 3)) return;
+function mobSfx(m, kind) { if (!ac || !soundOn || m.type !== 'villageois') return; const dx = m.x - P.x, dz = m.z - P.z, d = Math.hypot(dx, P.y - m.y, dz); if (d > 28) return; if (!gate('m:' + m.type + ':' + kind, 300, 2) || !gate('m:' + m.type, 900, 3)) return;
   onBus('mob', () => { if (PACK.ready && playPack(['mob.' + m.type + '.' + kind], { pos: { x: m.x, y: m.y + (m.T.h || 1) * .7, z: m.z }, vol: m.type === 'wyrm' ? 1.5 : 1 })) return;
     if (ac.createStereoPanner && d > .5) { const sp = ac.createStereoPanner(); sp.pan.value = clamp((dx * Math.cos(P.yaw) - dz * Math.sin(P.yaw)) / d * .9, -.9, .9); sp.connect(BUS.mob); onBus(sp, () => mobSfx0(m, kind)); } else mobSfx0(m, kind); }); }
-function mobSfx0(m, kind) { if (!ac || !soundOn) return; try { const d = Math.hypot(P.x - m.x, P.y - m.y, P.z - m.z); if (d > 26) return; const v = Math.max(.03, 1 - d / 26) * (m.type === 'wyrm' ? 1.6 : 1), ty = m.type, hurt = kind === 'hurt', die = kind === 'die', atk = kind === 'atk', k = hurt ? .8 : die ? 1.1 : 1, r = .9 + Math.random() * .2;
+function mobSfx0(m, kind) { if (!ac || !soundOn || m.type !== 'villageois') return; try { const d = Math.hypot(P.x - m.x, P.y - m.y, P.z - m.z); if (d > 26) return; const v = Math.max(.03, 1 - d / 26) * (m.type === 'wyrm' ? 1.6 : 1), ty = m.type, hurt = kind === 'hurt', die = kind === 'die', atk = kind === 'atk', k = hurt ? .8 : die ? 1.1 : 1, r = .9 + Math.random() * .2;
   if (kind === 'graze') { for (let i = 0; i < 4; i++) nz(.08, .1 * v, 'bandpass', 1100 + Math.random() * 500, 700, 1.3, i * .35); return; }
   if (kind === 'lay') { tone('triangle', 800 * r, 600, .08, .06 * v); tone('triangle', 900 * r, 700, .08, .06 * v, 0, .12); nz(.05, .08 * v, 'highpass', 3000, 3000, .5, .25); return; }
   const vr = (Math.random() * 3) | 0;
@@ -1333,7 +1333,7 @@ function evFor(kind, id, extra) { if (kind === 'break' || kind === 'place' || ki
   if (kind === 'door') return [extra ? 'block.door.open' : 'block.door.close']; if (kind === 'trap') return [extra ? 'block.trapdoor.open' : 'block.trapdoor.close']; if (kind === 'button') return [extra ? 'block.button.on' : 'block.button.off'];
   return KMAP[kind] ? [KMAP[kind]] : null; }
 const ambEv = (ev, fb, vol) => { if (!gate('a:' + ev, 1500, 1)) return; if (!playPack([ev], { vol: vol || 1 })) onBus('amb', fb); };
-function sfx(kind, id, extra) { if (!ac || !soundOn) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
+function sfx(kind, id, extra) { if (!ac || !soundOn || (kind !== 'break' && kind !== 'place')) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
 function sfx0(kind, id, extra) { if (!ac || !soundOn) return; try { const r = .9 + Math.random() * .2; if (PACK.ready) { const ev = evFor(kind, id, extra); if (ev && playPack(ev, { vol: kind === 'step' ? (extra ? .9 : .6) : kind === 'place' ? .8 : 1 })) return; }
   if (kind === 'break') matSound(matOf(id), 1, 'break'); else if (kind === 'place') matSound(matOf(id), .7, 'place');
   else if (kind === 'step') { const m = matOf(id), v = (.04 + Math.random() * .015) * (extra ? 1.3 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') { nz(.12, v * 1.9, 'bandpass', 1300 * r, 800, .8); nz(.1, v * 1.2, 'lowpass', 600, 300, .7, .01); } else if (m === 'snow') { nz(.05, v * 1.5, 'bandpass', 2000 * r, 1100, 1.3); nz(.05, v * 1.3, 'bandpass', 1400 * r, 800, 1.5, .05); nz(.1, v * 1.4, 'lowpass', 520, 260, .8, .02); } else if (m === 'leaf') { nz(.1, v * 1.6, 'bandpass', 1700 * r, 900, .9); nz(.08, v * 1.2, 'lowpass', 700, 350, .7); } else { nz(.07, v * 2, 'bandpass', 1500 * r, 800, 1); nz(.07, v * 1.4, 'lowpass', 500, 250, .8); } }
@@ -1390,7 +1390,7 @@ function updWeather(dt) {
   // son de la pluie (boucle continue)
   if (ac && soundOn !== undefined) { if (!rainAudio) { try { const len = ac.sampleRate * 3, b = ac.createBuffer(1, len, ac.sampleRate), dd = b.getChannelData(0); let l = 0; for (let i = 0; i < len; i++) { l = l * .6 + (Math.random() * 2 - 1) * .4; dd[i] = l; }
         const s = ac.createBufferSource(), lp = ac.createBiquadFilter(), hp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; s.loop = true; lp.type = 'lowpass'; lp.frequency.value = 6000; hp.type = 'highpass'; hp.frequency.value = 500; g.gain.value = 0; s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(BUS.wx || ac.destination); s.start(); rainAudio = { g, lp }; } catch (e) { rainAudio = { g: null }; } }
-    if (rainAudio && rainAudio.g) { const roof = getHM(Math.floor(P.x), Math.floor(P.z)) > P.y + 2, v = soundOn && !dim && !wx.snow ? wx.k * (roof ? .35 : 1) * .16 : 0; rainAudio.g.gain.setTargetAtTime(v, ac.currentTime, .4); rainAudio.lp.frequency.setTargetAtTime(roof ? 1400 : 6000, ac.currentTime, .3); } } }
+    if (rainAudio && rainAudio.g) { const roof = getHM(Math.floor(P.x), Math.floor(P.z)) > P.y + 2, v = 0 && !wx.snow ? wx.k * (roof ? .35 : 1) * .16 : 0; rainAudio.g.gain.setTargetAtTime(v, ac.currentTime, .4); rainAudio.lp.frequency.setTargetAtTime(roof ? 1400 : 6000, ac.currentTime, .3); } } }
 // pas, éclaboussures
 let stepAcc = 0, lastPX = 0, lastPZ = 0, lastWater = false;
 let waterT = 0, swimT = 0, wasIn = false, ambT = 3, ambCave = 0, ambDay = 0, AMB = null;
@@ -1398,7 +1398,7 @@ function mkLoop(kind) { const len = ac.sampleRate * 4, b = ac.createBuffer(1, le
 function initAmb() { try { const mk = (kind, ft, fq, q) => { const s = mkLoop(kind), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = ft; f.frequency.value = fq; f.Q.value = q || 1; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(BUS.amb); s.start(); return { g, f }; };
     const A = { wind: mk('brown', 'bandpass', 500, .6), rumble: mk('brown', 'lowpass', 110, .7), fire: mk('brown', 'bandpass', 260, .8), void: mk('pink', 'bandpass', 1400, 6), cave: mk('brown', 'lowpass', 160, 1) };
     const o1 = ac.createOscillator(), o2 = ac.createOscillator(), og = ac.createGain(); o1.type = o2.type = 'sine'; o1.frequency.value = 196; o2.frequency.value = 294.5; og.gain.value = 0; o1.connect(og); o2.connect(og); og.connect(BUS.amb); o1.start(); o2.start(); A.pad = { g: og, f: o1 }; AMB = A; } catch (e) { AMB = { off: 1 }; } }
-function ambTick(dt) { updListener(); if (!ac || !soundOn || screen !== 'play') return; if (!AMB) initAmb(); if (!AMB || AMB.off) return; const t = ac.currentTime, set = (n, v, f) => { AMB[n].g.gain.setTargetAtTime(v, t, .8); if (f) AMB[n].f.frequency.setTargetAtTime(f, t, .8); };
+function ambTick(dt) { updListener(); return; if (!ac || !soundOn || screen !== 'play') return; if (!AMB) initAmb(); if (!AMB || AMB.off) return; const t = ac.currentTime, set = (n, v, f) => { AMB[n].g.gain.setTargetAtTime(v, t, .8); if (f) AMB[n].f.frequency.setTargetAtTime(f, t, .8); };
   const hm = getHM(Math.floor(P.x), Math.floor(P.z)), under = hm > P.y + 5, deep = under && P.y < SEA - 4, high = P.y > 60;
   if (dim === 1) { set('wind', 0); set('rumble', .5); set('fire', .22 + .08 * Math.sin(t * 3)); set('void', 0); set('pad', 0); set('cave', 0); }
   else if (dim === 2) { set('wind', .06, 300); set('rumble', 0); set('fire', 0); set('void', .05); set('pad', .016 + .008 * Math.sin(t * .4)); set('cave', 0); }
