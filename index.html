@@ -116,13 +116,13 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v32.3-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v33.0-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
   <div class="acctbar" id="acctBar"><img id="acctPic" alt="" hidden><b id="acctTxt"></b><button class="btn alt" id="btnAcct" type="button">Changer de compte</button></div>
   <div class="modes" id="modes"></div>
-  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button></div>
+  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button><button class="btn alt" id="btnMp" type="button">Multijoueur</button></div>
   <p class="keys"><kbd>ZQSD</kbd> / <kbd>WASD</kbd> bouger · <kbd>Espace</kbd> sauter · <kbd>Maj</kbd> courir · <kbd>E</kbd> sac et fabrication · <kbd>V</kbd> vue 3D · <kbd>1-9</kbd> barre d'objets · <kbd>F3</kbd> infos · Créatif : double-saut pour voler, <kbd>R</kbd> pour voler très vite. <kbd>Clic droit</kbd> sur un coffre, un four, un établi, une porte, une trappe ou un bouton pour l'utiliser ; sur un villageois pour vendre tes ressources ; avec de la viande sur un loup (ou du poisson sur un chat) pour l'apprivoiser.</p>
  </div>
  <aside class="chars card"><h2>Personnages</h2><div id="skinGrid"></div><p id="skinInfo"></p></aside>
@@ -138,9 +138,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v32.3-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v33.0-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
-<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
+<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pMic" type="button">Micro : non</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="mpCode" style="font:700 26px var(--disp);letter-spacing:.2em;color:#ffd36b"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
  <h3>Son</h3>
  <label>Volume général <input type="range" min="0" max="100" data-v="master"><b></b></label>
@@ -154,6 +154,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <label>Champ de vision <input type="range" min="60" max="110" step="1" id="sFov"><b id="sFovV"></b></label>
  <label class="chk"><input type="checkbox" id="sHi"> Haute résolution (plus beau, plus lourd)</label>
 </div><button class="btn" id="sBack" type="button">Retour</button></div>
+<div id="mp" class="screen ovl" hidden><h2>Multijoueur</h2><p>Joue avec tes amis dans le même monde, avec la voix. Il faut internet.</p><div class="row" style="justify-content:center"><button class="btn" id="mpHost" type="button">Créer une salle</button></div><div class="row" style="justify-content:center"><input id="mpIn" maxlength="8" placeholder="CODE" autocapitalize="characters" style="font:700 22px var(--disp);width:9ch;text-align:center;padding:10px;border-radius:10px;border:2px solid #888;text-transform:uppercase"><button class="btn alt" id="mpJoin" type="button">Rejoindre</button></div><p id="mpMsg"></p><button class="btn alt" id="mpBack" type="button">Retour</button></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
 <div id="win" class="screen ovl" hidden><h2>Victoire !</h2><p>La Balise brille de nouveau sur les Cubelands. Un nouveau personnage t'attend dans le menu.</p><button class="btn" id="btnWin" type="button">Continuer l'exploration</button></div>
 <section id="inv" class="screen" hidden><button class="btn alt" id="invBack" type="button">← Retour</button><div class="invbox">
@@ -172,6 +173,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 <div id="rot"><div class="ph"></div><h2>Tourne ton téléphone</h2><p>Cubelands se joue en mode paysage, à l'horizontale.</p></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 (() => {
 'use strict';
@@ -588,7 +590,7 @@ function stream(px, pz, budget, rad) { const t0 = performance.now(), pcx = Math.
 function unloadFar(px, pz) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; for (const c of Array.from(chunkMap.values())) if (Math.max(Math.abs(c.cx - pcx), Math.abs(c.cz - pcz)) > RDIST + 3) unloadChunk(c); }
 function meshedNear(px, pz, rad) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; let n = 0, t = 0; for (let dz = -rad; dz <= rad; dz++) for (let dx = -rad; dx <= rad; dx++) { if (dx * dx + dz * dz > rad * rad) continue; t++; const c = getChunk(pcx + dx, pcz + dz); if (c && c.meshed) n++; } return [n, t]; }
 function setBlock(x, y, z, id, rec) { const c = getChunk(x >> 4, z >> 4); if (!c || y < 1 || y >= H) return; const lx = x & 15, lz = z & 15, li = ((y << 4) + lz) * 16 + lx, old = c.b[li]; if (old === id) return;
-  c.b[li] = id; if (rec !== false) addEdit(x, y, z, id); const lk = x + ',' + y + ',' + z; if (old === 17) lamps.delete(lk); if (id === 17) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
+  c.b[li] = id; if (rec !== false) addEdit(x, y, z, id); if (MP && MP.on && !MP.applying && dim === 0 && rec !== false) mpSend({ t: 'b', x, y, z, id }); const lk = x + ',' + y + ',' + z; if (old === 17) lamps.delete(lk); if (id === 17) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
   if (old === 17 || id === 17) markAround(x, z, 9); else { markDirty(c.cx, c.cz); if (lx === 0) markDirty(c.cx - 1, c.cz); if (lx === 15) markDirty(c.cx + 1, c.cz); if (lz === 0) markDirty(c.cx, c.cz - 1); if (lz === 15) markDirty(c.cx, c.cz + 1); } }
 
 // ---------- ciel
@@ -757,7 +759,7 @@ const saveProfile = () => { if (acct) store.set(profKey(), JSON.stringify(profil
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[0];
 const saveKey = m => 'cubelands.save.v2.' + (acct ? acct.id + '.' : '') + m;
 let lastSave = 0;
-function saveGame(manual) { if (!worldReady || !acct || screen === 'menu' || screen === 'acct') return false; const e = flatEdits();
+function saveGame(manual) { if (!worldReady || !acct || (MP && MP.on && !MP.host) || screen === 'menu' || screen === 'acct') return false; const e = flatEdits();
   const ok = store.set(saveKey(gm), JSON.stringify({ dp: DEEP, seed: curSeed, e, inv: inv.map(s => s ? (s.d === undefined ? [s.id, s.n] : [s.id, s.n, s.d]) : 0), xp: P.xp, lvl: P.lvl, pets: mobs.filter(m => m.tame).map(m => m.type), ch: [...CH].map(([k, c]) => [k, c.o, c.s.map(t => t ? [t.id, t.n] : 0)]), fu: [...FU].map(([k, f]) => [k, f.i ? [f.i.id, f.i.n] : 0, f.f ? [f.f.id, f.f.n] : 0, f.o ? [f.o.id, f.o.n] : 0, f.burn, f.bm, f.prog]), armor: P.armor, sel: P.sel, pos: [P.x, P.y, P.z, P.yaw, P.pitch], dim, rp: retPos, d1: flatEdits(editsAll[1]), d2: flatEdits(editsAll[2]), wd: wyrmDown, hp: P.hp, hunger: P.hunger, time: P.time, qi, R, fly: P.flying })); saveProfile();
   if (ok) { lastSave = Date.now(); const s = $('saveInd'); if (s) { s.textContent = '✔ Partie sauvegardée'; s.className = 'on'; clearTimeout(saveGame.t); saveGame.t = setTimeout(() => { s.className = ''; }, 1600); } }
   else if (manual) toast('Sauvegarde impossible : stockage du navigateur plein ou bloqué.', false);
@@ -1333,10 +1335,10 @@ function evFor(kind, id, extra) { if (kind === 'break' || kind === 'place' || ki
   if (kind === 'door') return [extra ? 'block.door.open' : 'block.door.close']; if (kind === 'trap') return [extra ? 'block.trapdoor.open' : 'block.trapdoor.close']; if (kind === 'button') return [extra ? 'block.button.on' : 'block.button.off'];
   return KMAP[kind] ? [KMAP[kind]] : null; }
 const ambEv = (ev, fb, vol) => { if (!gate('a:' + ev, 1500, 1)) return; if (!playPack([ev], { vol: vol || 1 })) onBus('amb', fb); };
-function sfx(kind, id, extra) { if (!ac || !soundOn || (kind !== 'break' && kind !== 'place')) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
+function sfx(kind, id, extra) { if (!ac || !soundOn || (kind !== 'break' && kind !== 'place' && kind !== 'step')) return; if (!gate('s:' + kind + ':' + (kind === 'break' || kind === 'place' || kind === 'step' ? matOf(id) : ''), 90, 2)) return; onBus(kind === 'thunder' ? 'wx' : 'fx', () => sfx0(kind, id, extra)); }
 function sfx0(kind, id, extra) { if (!ac || !soundOn) return; try { const r = .9 + Math.random() * .2; if (PACK.ready) { const ev = evFor(kind, id, extra); if (ev && playPack(ev, { vol: kind === 'step' ? (extra ? .9 : .6) : kind === 'place' ? .8 : 1 })) return; }
   if (kind === 'break') matSound(matOf(id), 1, 'break'); else if (kind === 'place') matSound(matOf(id), .7, 'place');
-  else if (kind === 'step') { const m = matOf(id), v = (.04 + Math.random() * .015) * (extra ? 1.3 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') { nz(.12, v * 1.9, 'bandpass', 1300 * r, 800, .8); nz(.1, v * 1.2, 'lowpass', 600, 300, .7, .01); } else if (m === 'snow') { nz(.05, v * 1.5, 'bandpass', 2000 * r, 1100, 1.3); nz(.05, v * 1.3, 'bandpass', 1400 * r, 800, 1.5, .05); nz(.1, v * 1.4, 'lowpass', 520, 260, .8, .02); } else if (m === 'leaf') { nz(.1, v * 1.6, 'bandpass', 1700 * r, 900, .9); nz(.08, v * 1.2, 'lowpass', 700, 350, .7); } else { nz(.07, v * 2, 'bandpass', 1500 * r, 800, 1); nz(.07, v * 1.4, 'lowpass', 500, 250, .8); } }
+  else if (kind === 'step') { const m = matOf(id), v = (.04 + Math.random() * .015) * (extra ? 1.3 : 1); if (m === 'stone') nz(.07, v * 2.2, 'bandpass', 1500 * r, 700, 1.1); else if (m === 'dirt') nz(.09, v * 2.6, 'lowpass', 800 * r, 350, .8); else if (m === 'wood') { nz(.07, v * 2.2, 'bandpass', 600 * r, 350, 2); tone('triangle', 200 * r, 120, .05, v); } else if (m === 'sand') { nz(.12, v * 1.9, 'bandpass', 1300 * r, 800, .8); nz(.1, v * 1.2, 'lowpass', 600, 300, .7, .01); } else if (m === 'snow') { nz(.05, v * 1.5, 'bandpass', 2000 * r, 1100, 1.3); nz(.05, v * 1.3, 'bandpass', 1400 * r, 800, 1.5, .05); nz(.1, v * 1.4, 'lowpass', 520, 260, .8, .02); } else if (m === 'leaf') { nz(.1, v * 1.6, 'bandpass', 1700 * r, 900, .9); nz(.08, v * 1.2, 'lowpass', 700, 350, .7); } else if (m === 'grass') { nz(.1, v * 1.7, 'bandpass', 1100 * r, 600, .8); nz(.09, v * 1.8, 'lowpass', 450, 250, .8, .01); } else if (m === 'ice' || m === 'glass') { nz(.05, v * 1.6, 'bandpass', 2600 * r, 1800, 2.5); tone('sine', 1500 * r, 900, .06, v * .5); } else { nz(.07, v * 2, 'bandpass', 1500 * r, 800, 1); nz(.07, v * 1.4, 'lowpass', 500, 250, .8); } }
   else if (kind === 'jump') { nz(.08, .07, 'lowpass', 900 * r, 400, .8); }
   else if (kind === 'land') { matSound(matOf(id), Math.min(1, .3 + (extra || 0) * .12), 'break'); }
   else if (kind === 'swim') { nz(.28, .12, 'bandpass', 900 * r, 1800, .7); nz(.2, .06, 'highpass', 2500, 3500, .5, .06); }
@@ -1590,6 +1592,7 @@ $('contBack').addEventListener('click', closeCont); $('pSet').addEventListener('
 const saveInfo = () => { const t = lastSave ? Math.max(0, Math.round((Date.now() - lastSave) / 1000)) : -1; $('saveInfo').textContent = t < 0 ? 'Pas encore sauvegardé pendant cette session. Sauvegarde automatique toutes les 20 s.' : 'Dernière sauvegarde : ' + (t < 5 ? 'à l\'instant' : t < 60 ? 'il y a ' + t + ' s' : 'il y a ' + Math.round(t / 60) + ' min') + '. Sauvegarde automatique toutes les 20 s.'; };
 $('invBack').addEventListener('click', () => { if (screen === 'inv') closeInv(); }); $('pSave').addEventListener('click', () => { if (saveGame(true)) { toast('Partie sauvegardée'); sfx('pick'); } saveInfo(); });
 setInterval(() => { if (screen === 'pause') saveInfo(); }, 1000);
+$('btnMp').addEventListener('click', () => { $('mp').hidden = false; mpStatus(''); }); $('mpBack').addEventListener('click', () => { $('mp').hidden = true; mpLeave(); }); $('mpHost').addEventListener('click', mpHost); $('mpJoin').addEventListener('click', mpJoin); $('pMic').addEventListener('click', mpMic);
 $('pMenu').addEventListener('click', () => { saveGame(true); openMenu(); });
 $('btnRespawn').addEventListener('click', () => { respawn(); setScreen(isTouch ? 'play' : 'resume'); });
 $('btnWin').addEventListener('click', () => { setScreen(isTouch ? 'play' : 'resume'); });
@@ -1612,12 +1615,12 @@ async function loadWorld(seed, e, center, rad, sv) { rad = rad === undefined ? L
 async function startGame(cont) { try { await startGame0(cont); } catch (e) { try { $('ldTxt').textContent = 'Erreur : ' + e.message + ' ' + ((e.stack || '').split('\n')[1] || '').slice(-70); } catch (_) {} } }
 async function startGame0(cont) {
   initAudio(); setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
-  await loadWorld(sv ? sv.seed : (Math.random() * 1e9) | 0, sv ? sv.e : null, sv ? [sv.pos[0], sv.pos[2]] : null, undefined, sv); resetWeather(); retPos = (sv && sv.rp) || null; wyrmDown = !!(sv && sv.wd); wyrm = null; $('bossbar').hidden = true; $('ldTxt').textContent = 'Étape 2/4 : joueur…'; await nextFrame(); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
+  await loadWorld(sv ? sv.seed : MP && MP.fSeed != null ? MP.fSeed : (Math.random() * 1e9) | 0, sv ? sv.e : MP && MP.fE ? MP.fE : null, sv ? [sv.pos[0], sv.pos[2]] : null, undefined, sv); resetWeather(); retPos = (sv && sv.rp) || null; wyrmDown = !!(sv && sv.wd); wyrm = null; $('bossbar').hidden = true; $('ldTxt').textContent = 'Étape 2/4 : joueur…'; await nextFrame(); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
   CH.clear(); FU.clear(); P.xp = 0; P.lvl = 0; btnT.length = 0;
   if (sv) { sv.inv.forEach((s, i) => { inv[i] = s ? { id: s[0], n: s[1], d: s[2] == null ? undefined : s[2] } : null; }); P.xp = sv.xp || 0; P.lvl = sv.lvl || 0; (sv.pets || []).forEach(t => { if (MT[t]) { spawnMob(t, P.x + 1.5, P.y + .5, P.z + 1.5); const pm = mobs[mobs.length - 1]; pm.tame = 1; if (pm.collar) pm.collar.visible = true; } }); (sv.ch || []).forEach(([k, o, ss]) => CH.set(k, { o, s: ss.map(t => t ? { id: t[0], n: t[1] } : null) })); (sv.fu || []).forEach(([k, a, b, c, burn, bm, prog]) => FU.set(k, { i: a ? { id: a[0], n: a[1] } : null, f: b ? { id: b[0], n: b[1] } : null, o: c ? { id: c[0], n: c[1] } : null, burn: burn || 0, bm: bm || 1, prog: prog || 0 })); P.armor = sv.armor || P.armor; P.sel = sv.sel || 0; [P.x, P.y, P.z, P.yaw, P.pitch] = sv.pos; P.hp = sv.hp; P.hunger = sv.hunger; P.time = sv.time; qi = sv.qi || 0; R = Object.assign(R, sv.R || {}); P.flying = !!sv.fly; if (dim === 2 && !wyrmDown) spawnWyrm(); }
   else { [P.x, P.y, P.z] = spawnPt; P.yaw = 0; P.pitch = 0; P.hp = 20; P.hunger = 20; P.sel = 0; P.time = .08; if (gm === 'creatif') [1, 2, 3, 8, 13, 17, 14, 6, 5].forEach((id, i) => { inv[i] = { id, n: 64 }; }); else if (gm === 'aventure') { inv[0] = { id: IT.APPLE, n: 3 }; setTimeout(() => toast('Les Cubelands ont perdu leur Balise. Retrouve-la.', true), 800); } }
   if (isTouch && window.innerHeight > window.innerWidth) toast('Astuce : tourne ton téléphone en paysage pour mieux jouer.'); P.fallPeak = P.y; $('ldTxt').textContent = 'Étape 3/4 : personnage…'; await nextFrame(); rebuildChar(); hudDirty = true; $('ldTxt').textContent = 'Étape 4/4 : créatures…'; await nextFrame(); setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
-function openMenu() { setScreen('menu'); renderModes(); renderSkins(); $('acctTxt').textContent = acct ? (acct.provider === 'google' ? 'Google · ' : '') + acct.name : ''; const pc = $('acctPic'); pc.hidden = !(acct && acct.pic); if (acct && acct.pic) pc.src = acct.pic; }
+function openMenu() { mpLeave(); setScreen('menu'); renderModes(); renderSkins(); $('acctTxt').textContent = acct ? (acct.provider === 'google' ? 'Google · ' : '') + acct.name : ''; const pc = $('acctPic'); pc.hidden = !(acct && acct.pic); if (acct && acct.pic) pc.src = acct.pic; }
 
 // ---------- rendu
 let charObj = null; function rebuildChar() { if (charObj) scene.remove(charObj.g); charObj = buildChar(skinById(profile.skin)); charObj.g.visible = false; scene.add(charObj.g); }
@@ -1628,13 +1631,50 @@ const crack = new THREE.Mesh(new THREE.BoxGeometry(1.01, 1.01, 1.01), new THREE.
 const vsize = () => { const r = canvas.getBoundingClientRect(); return [Math.round(r.width) || window.innerWidth, Math.round(r.height) || window.innerHeight]; };
 function resize() { const [w, h] = vsize(); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = SET.fov ? (w < h ? SET.fov + 20 : SET.fov) : (w < h ? 92 : 72); camera.updateProjectionMatrix(); } window.addEventListener('resize', resize); window.addEventListener('orientationchange', () => { setTimeout(resize, 150); setTimeout(resize, 600); }); window.addEventListener('pageshow', () => { resize(); setTimeout(resize, 400); }); if (window.visualViewport) window.visualViewport.addEventListener('resize', resize); setTimeout(resize, 300); setTimeout(resize, 1200); setTimeout(resize, 3000);
 let lowT = 0, qLevel = 0; let last = performance.now(), fps = 60, orbit = 0, walkT = 0, coordT = 0; let FOGF = 84; 
+// ---------- multijoueur (WebRTC via PeerJS) + voix
+var MP = { on: false, host: false, peer: null, conns: new Map(), av: new Map(), code: '', stream: null, voice: new Map(), applying: false, t: 0, fSeed: null, fE: null };
+function mpStatus(t) { const e = $('mpMsg'); if (e) e.textContent = t; }
+function mpSend(m) { MP.conns.forEach(c => { try { if (c.open) c.send(m); } catch (e) {} }); }
+function mpName() { return (acct && acct.name) || 'Joueur'; }
+function mpTag(name) { const c = document.createElement('canvas'); c.width = 256; c.height = 48; const g = c.getContext('2d'); g.font = '700 28px sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 4, 256, 40); g.fillStyle = '#fff'; g.fillText(String(name).slice(0, 14), 128, 36); const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false })); sp.scale.set(1.3, .24, 1); sp.position.y = 2.15; sp.renderOrder = 9; return sp; }
+function mpAvatar(id, d) { let a = MP.av.get(id); if (a && d.sk && a.sk !== d.sk) { scene.remove(a.o.g); a = null; MP.av.delete(id); } if (!a) { const o = buildChar(skinById(d.sk)); o.g.add(mpTag(d.n || 'Joueur')); scene.add(o.g); a = { o, sk: d.sk, x: d.x, y: d.y, z: d.z, yaw: d.yaw, tx: d.x, ty: d.y, tz: d.z, tyaw: d.yaw, w: 0 }; MP.av.set(id, a); toast((d.n || 'Un joueur') + ' a rejoint la partie', true); } a.tx = d.x; a.ty = d.y; a.tz = d.z; a.tyaw = d.yaw; return a; }
+function mpDrop(id) { const a = MP.av.get(id); if (a) { scene.remove(a.o.g); MP.av.delete(id); toast('Un joueur est parti'); } const v = MP.voice.get(id); if (v) { try { v.pause(); v.srcObject = null; } catch (e) {} MP.voice.delete(id); } MP.conns.delete(id); }
+function mpVoiceIn(id, stream) { let v = MP.voice.get(id); if (!v) { v = new Audio(); v.autoplay = true; MP.voice.set(id, v); } v.srcObject = stream; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+function mpCall(id) { if (!MP.peer || !MP.stream) return; try { const c = MP.peer.call(id, MP.stream); c.on('stream', s => mpVoiceIn(id, s)); } catch (e) {} }
+function mpReg(conn) {
+  conn.on('data', d => { try { mpData(conn, d); } catch (e) {} });
+  conn.on('close', () => mpDrop(conn.peer)); conn.on('error', () => mpDrop(conn.peer));
+  const open = () => { MP.conns.set(conn.peer, conn); if (MP.host && !conn._hello) { conn._hello = 1; conn.send({ t: 'hello', seed: curSeed, e: flatEdits(), peers: [...MP.conns.keys()].filter(k => k !== conn.peer) }); } if (MP.stream) mpCall(conn.peer); };
+  if (conn.open) open(); else conn.on('open', open); }
+function mpData(conn, d) {
+  if (!d) return;
+  if (d.t === 'hello' && !MP.on) { MP.on = true; MP.fSeed = d.seed; MP.fE = d.e; (d.peers || []).forEach(id => { if (!MP.conns.has(id)) mpReg(MP.peer.connect(id)); }); $('mp').hidden = true; startGame(false); }
+  else if (d.t === 'p') mpAvatar(conn.peer, d);
+  else if (d.t === 'b' && worldReady && dim === 0) { MP.applying = true; try { setBlock(d.x, d.y, d.z, d.id); } finally { MP.applying = false; } }
+}
+function mpPeer(id, cb) {
+  if (typeof Peer === 'undefined') { mpStatus('Impossible de charger le module réseau (connexion internet requise).'); return null; }
+  const p = id ? new Peer(id) : new Peer(); MP.peer = p;
+  p.on('error', e => { mpStatus(e.type === 'unavailable-id' ? 'Ce code est déjà utilisé, réessaie.' : e.type === 'peer-unavailable' ? 'Salle introuvable : vérifie le code.' : 'Erreur réseau : ' + (e.type || e)); });
+  p.on('connection', c => mpReg(c));
+  p.on('call', c => { c.answer(MP.stream || undefined); c.on('stream', s => mpVoiceIn(c.peer, s)); });
+  p.on('open', () => cb(p)); return p; }
+function mpHost() { mpLeave(true); const code = Math.random().toString(36).slice(2, 7).toUpperCase(); MP.code = code; MP.host = true; mpStatus('Création de la salle…');
+  mpPeer('cubelands-' + code, () => { MP.on = true; mpStatus('Salle ' + code + ' ouverte. Donne ce code à tes amis.'); $('mpCode').textContent = code; $('mp').hidden = true; startGame(false); }); }
+function mpJoin() { const code = $('mpIn').value.trim().toUpperCase(); if (code.length < 4) { mpStatus('Entre le code de la salle.'); return; } mpLeave(true); MP.code = code; mpStatus('Connexion…');
+  mpPeer(null, () => { const c = MP.peer.connect('cubelands-' + code, { reliable: true }); mpReg(c); setTimeout(() => { if (!MP.on) mpStatus('Salle introuvable ou injoignable.'); }, 9000); }); }
+function mpLeave(keepUi) { MP.av.forEach(a => scene.remove(a.o.g)); MP.av.clear(); MP.voice.forEach(v => { try { v.pause(); v.srcObject = null; } catch (e) {} }); MP.voice.clear(); MP.conns.forEach(c => { try { c.close(); } catch (e) {} }); MP.conns.clear(); if (MP.peer) { try { MP.peer.destroy(); } catch (e) {} } MP.peer = null; MP.on = false; MP.host = false; MP.fSeed = null; MP.fE = null; if (MP.stream) { MP.stream.getTracks().forEach(t => t.stop()); MP.stream = null; } const b = $('pMic'); if (b) b.textContent = 'Micro : non'; $('mpCode').textContent = ''; if (!keepUi) mpStatus(''); }
+async function mpMic() { const b = $('pMic'); if (!MP.on) { toast('Le micro sert en multijoueur.'); return; } if (MP.stream) { MP.stream.getTracks().forEach(t => t.stop()); MP.stream = null; b.textContent = 'Micro : non'; return; }
+  try { MP.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); b.textContent = 'Micro : oui'; MP.conns.forEach((c, id) => mpCall(id)); toast('Micro activé : tes amis t\'entendent.', true); } catch (e) { toast('Micro refusé ou indisponible.'); } }
+function mpTick(dt) { if (!MP.on) return; MP.t += dt; if (MP.t > .1) { MP.t = 0; mpSend({ t: 'p', x: P.x, y: P.y, z: P.z, yaw: P.yaw, sk: profile.skin, n: mpName() }); }
+  MP.av.forEach((a, id) => { const k = Math.min(1, dt * 10), ox = a.x, oz = a.z; a.x += (a.tx - a.x) * k; a.y += (a.ty - a.y) * k; a.z += (a.tz - a.z) * k; let dy = a.tyaw - a.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); a.yaw += dy * k; const sp = Math.min(1, Math.hypot(a.x - ox, a.z - oz) / Math.max(dt, .001) / 4); a.w += dt * 9 * sp; const sw = Math.sin(a.w) * sp * .8, o = a.o; o.g.position.set(a.x, a.y, a.z); o.g.rotation.y = a.yaw + Math.PI; o.legL.rotation.x = sw; o.legR.rotation.x = -sw; o.armL.rotation.x = -sw; o.armR.rotation.x = sw; const v = MP.voice.get(id); if (v) { const d = Math.hypot(a.x - P.x, a.y - P.y, a.z - P.z); v.volume = Math.max(0, Math.min(1, d < 14 ? 1 : 1 - (d - 14) / 46)); } }); }
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; fps = lerp(fps, 1 / Math.max(dt, .001), .05);
   if (screen === 'play') { lowT = fps < 26 ? lowT + dt : Math.max(0, lowT - dt * .5); if (lowT > 3 && qLevel < 3) { qLevel++; lowT = 0; if (qLevel === 1) renderer.setPixelRatio(1); else if (qLevel === 2) { if (RDIST > 3) { RDIST--; FOGF = RDIST * 16 - 12; buildOffs(); } } else renderer.setPixelRatio(.75); resize(); toast('Qualité réduite pour plus de fluidité'); } }
   if (!worldReady) { renderer.render(scene, camera); return; }
   if (screen === 'menu' || screen === 'loading') { orbit += dt * .06; const a = orbit; camera.rotation.order = 'YXZ'; camera.position.set(spawnPt[0] + Math.cos(a) * 42, spawnPt[1] + 26, spawnPt[2] + Math.sin(a) * 42); camera.lookAt(spawnPt[0], spawnPt[1] + 2, spawnPt[2]); underwater = false; U.uNear.value = FOGF * .45; U.uFar.value = FOGF; stream(spawnPt[0], spawnPt[2], 6); updateSky(.2, camera.position); U.uPos.value.set(0, -999, 0); if (charObj) charObj.g.visible = false; hl.visible = crack.visible = false; heldRoot.visible = false; renderer.render(scene, camera); return; }
   heldRoot.visible = !thirdPerson;
-  if (screen === 'play') { updatePlayer(dt); updPortal(dt); updWeather(dt); updAmbience(dt); updateInteract(dt); updateWorld(dt); updMobs(dt); updProj(dt); updDrops(dt); updParticles(dt); }
+  if (screen === 'play') { updatePlayer(dt); updPortal(dt); updWeather(dt); updAmbience(dt); updateInteract(dt); updateWorld(dt); updMobs(dt); updProj(dt); updDrops(dt); updParticles(dt); mpTick(dt); }
   const eye = new THREE.Vector3(P.x, P.y + 1.62, P.z); underwater = getB(Math.floor(eye.x), Math.floor(eye.y), Math.floor(eye.z)) === 15; U.uNear.value = underwater ? .5 : FOGF * .45; U.uFar.value = underwater ? 22 : FOGF;
   camera.rotation.order = 'YXZ'; camera.rotation.set(P.pitch, P.yaw, 0); camera.position.copy(eye);
   if (thirdPerson) { const d = dirVec(), r = raycast(eye.x, eye.y, eye.z, -d[0], -d[1], -d[2], 4.2), dist = r ? Math.max(.4, r.t - .25) : 4; camera.position.set(eye.x - d[0] * dist, eye.y - d[1] * dist, eye.z - d[2] * dist); }
