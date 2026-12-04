@@ -116,7 +116,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v33.3-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v33.4-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
@@ -138,9 +138,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v33.3-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v33.4-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
-<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pMic" type="button">Micro : non</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="mpList" style="font-size:15px;opacity:.9"></p><p id="mpCode" style="font:700 26px var(--disp);letter-spacing:.2em;color:#ffd36b"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
+<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pOpen" type="button">Ouvrir aux amis</button><button class="btn alt" id="pMic" type="button">Micro : non</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="mpList" style="font-size:15px;opacity:.9"></p><p id="mpCode" style="font:700 26px var(--disp);letter-spacing:.2em;color:#ffd36b"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
  <h3>Son</h3>
  <label>Volume général <input type="range" min="0" max="100" data-v="master"><b></b></label>
@@ -202,7 +202,7 @@ const BLOCKS = {
   9: { n: 'Minerai de charbon', t: [10, 10, 10], h: 4, pick: 1, drop: 101 }, 10: { n: 'Minerai de fer', t: [11, 11, 11], h: 5, pick: 2 },
   11: { n: "Minerai d'or", t: [12, 12, 12], h: 5.5, pick: 3 }, 12: { n: 'Minerai de cristal', t: [13, 13, 13], h: 6, pick: 3, drop: 104 },
   13: { n: 'Verre', t: [14, 14, 14], h: .5, tr: 1 }, 14: { n: 'Brique', t: [15, 15, 15], h: 3.5, pick: 1 }, 15: { n: 'Eau', t: [16, 16, 16], h: 1e9, tr: 1 },
-  16: { n: 'Basalte', t: [18, 18, 18], h: 1e9, pick: 9 }, 17: { n: 'Lanterne', t: [17, 17, 17], h: .6 }, 18: { n: 'Neige', t: [19, 20, 2], h: .5 },
+  16: { n: 'Basalte', t: [18, 18, 18], h: 1e9, pick: 9 }, 17: { n: 'Lanterne', t: [17, 17, 17], h: .3, tr: 1 }, 18: { n: 'Neige', t: [19, 20, 2], h: .5 },
   19: { n: 'Balise', t: [21, 21, 21], h: 3, pick: 0 },
   20: { n: 'Feuilles de sapin', t: [22, 22, 22], h: .25, tr: 1, leaf: 1 }, 21: { n: 'Cactus', t: [23, 24, 23], h: .5 }, 22: { n: 'Grès', t: [25, 25, 25], h: 2.5, pick: 1 },
   23: { n: 'Argile rouge', t: [26, 26, 26], h: 2, pick: 1 }, 24: { n: 'Argile orange', t: [27, 27, 27], h: 2, pick: 1 }, 25: { n: 'Argile claire', t: [28, 28, 28], h: 2, pick: 1 },
@@ -223,6 +223,9 @@ const isStair = id => id >= 150 && id < 190;
 const STB = (() => { const FN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], base = [{ b: [0, 0, 0, 1, .5, .5], om: [[0, 0, 1]] }, { b: [0, 0, .5, 1, .5, 1], om: [[0, 0, -1], [0, 1, 0]] }, { b: [0, .5, .5, 1, 1, 1], om: [[0, -1, 0]] }], out = [];
   for (let o = 0; o < 8; o++) { const k = o & 3, up = o >> 2, P = (x, y, z) => { let rx = x - .5, rz = z - .5; for (let i = 0; i < k; i++) { const t = rx; rx = -rz; rz = t; } return [rx + .5, up ? 1 - y : y, rz + .5]; }, N = n => { let nx = n[0], nz = n[2]; for (let i = 0; i < k; i++) { const t = nx; nx = -nz; nz = t; } return [nx, up ? -n[1] : n[1], nz]; };
     out.push(base.map(q => { const a = P(q.b[0], q.b[1], q.b[2]), c = P(q.b[3], q.b[4], q.b[5]), om = new Set(q.om.map(n => { const r = N(n); return FN.findIndex(f => f[0] === Math.round(r[0]) && f[1] === Math.round(r[1]) && f[2] === Math.round(r[2])); })); return { b: [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.min(a[2], c[2]), Math.max(a[0], c[0]), Math.max(a[1], c[1]), Math.max(a[2], c[2])], om }; })); } return out; })();
+BLOCKS[190] = { n: 'Torche', t: [80, 80, 80], h: .05, tr: 1 }; BLOCKS[191] = { n: "Torche d'esprit", t: [81, 81, 81], h: .05, tr: 1 }; BLOCKS[192] = { n: "Lanterne d'esprit", t: [82, 82, 82], h: .3, tr: 1 };
+const isLamp = id => id === 17 || (id >= 190 && id <= 192);
+const DECO = {}; { const tb = [{ b: [.4375, 0, .4375, .5625, .6, .5625], om: new Set() }], lb = [{ b: [.3125, 0, .3125, .6875, .5, .6875], om: new Set() }, { b: [.4375, .5, .4375, .5625, .65, .5625], om: new Set([3]) }]; DECO[190] = DECO[191] = tb; DECO[17] = DECO[192] = lb; }
 const TRANSP = new Uint8Array(256), OPQ = new Uint8Array(256);
 for (const k in BLOCKS) { const i = +k; OPQ[i] = BLOCKS[i].tr ? 0 : 1; TRANSP[i] = BLOCKS[i].tr ? 1 : 0; } TRANSP[0] = 1;
 const ITEMS = {}; for (const k in BLOCKS) ITEMS[k] = { n: BLOCKS[k].n, kind: 'block', max: 64 };
@@ -233,7 +236,7 @@ for (let t = 0; t < 4; t++) { ITEMS[PICK(t)] = { n: 'Pioche en ' + TIERS[t], kin
 for (let t = 0; t < 4; t++) for (let s = 0; s < 4; s++) ITEMS[ARM(s, t)] = { n: ASLOTS[s] + ' en ' + ATIERS[t], kind: 'armor', slot: s, tier: t, def: ADEF[t][s], max: 1 };
 for (const k in ITEMS) if (!ITEMS[k].max) ITEMS[k].max = 64;
 const RECIPES = [['Base'],
-  [8, 4, [[6, 1]]], [100, 4, [[8, 2]]], [56, 1, [[8, 4]]], [57, 1, [[4, 8]]], [52, 1, [[8, 8]]], [59, 2, [[8, 6]]], [61, 2, [[8, 6]]], [63, 1, [[4, 1]]], [17, 2, [[101, 1], [100, 1]]], [13, 2, [[5, 2]]], [14, 2, [[4, 3]]], [3, 1, [[4, 1]]], [65, 1, [[127, 3], [8, 3]]], [150, 4, [[8, 6]]], [158, 4, [[4, 6]]], [166, 4, [[3, 6]]], [174, 4, [[14, 6]]], [182, 4, [[22, 6]]],
+  [8, 4, [[6, 1]]], [100, 4, [[8, 2]]], [56, 1, [[8, 4]]], [57, 1, [[4, 8]]], [52, 1, [[8, 8]]], [59, 2, [[8, 6]]], [61, 2, [[8, 6]]], [63, 1, [[4, 1]]], [17, 2, [[101, 1], [100, 1]]], [13, 2, [[5, 2]]], [14, 2, [[4, 3]]], [3, 1, [[4, 1]]], [65, 1, [[127, 3], [8, 3]]], [190, 4, [[101, 1], [100, 1]]], [191, 4, [[101, 1], [100, 1], [122, 1]]], [192, 1, [[17, 1], [122, 1]]], [150, 4, [[8, 6]]], [158, 4, [[4, 6]]], [166, 4, [[3, 6]]], [174, 4, [[14, 6]]], [182, 4, [[22, 6]]],
   [102, 1, [[10, 1], [101, 1]]], [103, 1, [[11, 1], [101, 1]]], [107, 1, [[106, 1], [100, 1]]], [109, 1, [[108, 1], [100, 1]]], [120, 1, [[34, 1], [101, 1]]], [38, 1, [[120, 4]]], [39, 1, [[121, 4]]], [40, 1, [[122, 4]]], [41, 1, [[123, 4]]], ['Outils'],
   [PICK(0), 1, [[8, 3], [100, 2]]], [SWORD(0), 1, [[8, 2], [100, 1]]], [PICK(1), 1, [[4, 3], [100, 2]]], [SWORD(1), 1, [[4, 2], [100, 1]]],
   [PICK(2), 1, [[102, 3], [100, 2]]], [SWORD(2), 1, [[102, 2], [100, 1]]], [PICK(3), 1, [[104, 3], [100, 2]]], [SWORD(3), 1, [[104, 2], [100, 1]]], [118, 1, [[123, 3], [121, 1], [100, 1]]], ['Armures']];
@@ -271,7 +274,7 @@ let dim = 0; const editsAll = [new Map(), new Map(), new Map()]; let editsC = ed
 const ckey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768), getChunk = (cx, cz) => chunkMap.get(ckey(cx, cz));
 function getB(x, y, z) { if (y < 0) return dim === 2 ? 0 : 16; if (y >= H) return 0; const k = ckey(x >> 4, z >> 4); if (k !== _ck) { _cc = chunkMap.get(k) || null; _ck = k; } if (!_cc) return 16; return _cc.b[((y << 4) + (z & 15)) * 16 + (x & 15)]; }
 function getHM(x, z) { const c = chunkMap.get(ckey(x >> 4, z >> 4)); return c ? c.hm[(z & 15) * 16 + (x & 15)] : -1; }
-const isSolid = b => b !== 0 && b !== 15 && b !== 42 && b !== 60 && b !== 62;
+const isSolid = b => b !== 0 && b !== 15 && b !== 42 && b !== 60 && b !== 62 && b !== 17 && !(b >= 190 && b <= 192);
 function recalcHMc(c, lx, lz) { let y = H - 1; const b = c.b; while (y > 0 && b[((y << 4) + lz) * 16 + lx] === 0) y--; c.hm[lz * 16 + lx] = y; }
 const BANDS = [23, 24, 25, 23, 23, 24, 25, 25, 24, 23], BIOMES = ['Plaines', 'Forêt', 'Désert', 'Badlands', 'Jungle', 'Taïga', 'Toundra', 'Marais', 'Verger rose', 'Montagnes', 'Rivage', 'Océan gelé'];
 let _b = 0;
@@ -333,7 +336,7 @@ function* genChunkG(cx, cz) {
   const put = (x, y, z, id, air) => { const lx = x - x0, lz = z - z0; if (lx < 0 || lx > 15 || lz < 0 || lz > 15 || y < 1 || y >= H) return; const i = ((y << 4) + lz) * 16 + lx; if (air && b[i] !== 0) return; b[i] = id; };
   for (let tz = z0 - 4; tz < z0 + 20; tz++) for (let tx = x0 - 4; tx < x0 + 20; tx++) { const tr = treeAt(tx, tz); if (tr) growTree(put, tx, tz, tr[0], tr[1]); }
   applyStructs(put, x0, z0);
-  const E = editsC.get(ckey(cx, cz)); if (E) E.forEach((id, li) => { b[li] = id; if (id === 17) { const x = x0 + (li & 15), y = li >> 8, z = z0 + ((li >> 4) & 15); lamps.set(x + ',' + y + ',' + z, [x, y, z]); } });
+  const E = editsC.get(ckey(cx, cz)); if (E) E.forEach((id, li) => { b[li] = id; if (isLamp(id)) { const x = x0 + (li & 15), y = li >> 8, z = z0 + ((li >> 4) & 15); lamps.set(x + ',' + y + ',' + z, [x, y, z]); } });
   for (let lz = 0; lz < 16; lz++) for (let lx = 0; lx < 16; lx++) recalcHMc(c, lx, lz);
   chunkMap.set(ckey(cx, cz), c); _ck = -1; return c;
 }
@@ -350,26 +353,26 @@ const FACES = [
   { n: [0, 0, 1], v: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], s: .82, k: 1, A: 0, B: 1 }, { n: [0, 0, -1], v: [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]], s: .82, k: 1, A: 0, B: 1 }];
 const UVC = [[0, 0], [1, 0], [1, 1], [0, 1]], AOF = [.8, .89, .95, 1], EAX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const opq = (x, y, z) => OPQ[getB(x, y, z)];
-function meshStair(O, x, y, z, id, near) { const T = BLOCKS[id].t, bs = STB[(id - 150) & 7];
+function meshStair(O, x, y, z, id, near) { const T = BLOCKS[id].t, bs = DECO[id] || STB[(id - 150) & 7];
   for (const q of bs) { const b = q.b; for (let f = 0; f < 6; f++) { if (q.om.has(f)) continue; const F = FACES[f], pc = f === 0 ? b[3] : f === 1 ? b[0] : f === 2 ? b[4] : f === 3 ? b[1] : f === 4 ? b[5] : b[2];
     let lx = x, ly = y + 1, lz = z; if (pc === 0 || pc === 1) { lx = x + F.n[0]; ly = y + F.n[1]; lz = z + F.n[2]; if (OPQ[getB(lx, ly, lz)]) continue; }
     let sky = 1; if (!dim && ly >= 0) { const hm = getHM(lx, lz); if (hm >= 0 && ly <= hm) sky = Math.max(.42, 1 - .13 * (hm - ly + 1)); }
-    let bl = 0; for (const L of near) { const dx = L[0] - lx, dy = L[1] - ly, dz = L[2] - lz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d < 9) { const v = 1 - d / 9; bl = Math.max(bl, v * v * 1.15); } } bl = Math.min(1, bl);
+    let bl = 0; for (const L of near) { const dx = L[0] - lx, dy = L[1] - ly, dz = L[2] - lz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d < 12) { const v = 1 - d / 12; bl = Math.max(bl, Math.min(1, v * 1.25)); } } bl = Math.min(1, bl); if (DECO[id]) bl = 1;
     const tile = T[F.k], base = O.p.length / 3, u0 = (tile % 16) / 16, v1 = 1 - ((tile / 16) | 0) / 16, ua = F.v[0][0] !== F.v[1][0] ? 0 : F.v[0][1] !== F.v[1][1] ? 1 : 2, va = F.v[1][0] !== F.v[2][0] ? 0 : F.v[1][1] !== F.v[2][1] ? 1 : 2;
     for (let k = 0; k < 4; k++) { const cc = F.v[k], px = cc[0] ? b[3] : b[0], py = cc[1] ? b[4] : b[1], pz = cc[2] ? b[5] : b[2], pp = [px, py, pz], u = Math.abs(pp[ua] - F.v[0][ua]), v = Math.abs(pp[va] - F.v[0][va]);
       O.p.push(x + px, y + py, z + pz); O.u.push(u0 + u / 16 * .998 + .0003, v1 - 1 / 16 + v / 16 * .998 + .0003); O.l.push(F.s, sky, bl); }
     O.i.push(base, base + 1, base + 2, base, base + 2, base + 3); } } }
 function buildChunkData(cx, cz) {
   const c = getChunk(cx, cz), O = { p: [], u: [], l: [], i: [] }, Wt = { p: [], u: [], l: [], i: [] }, x0 = cx * CS, z0 = cz * CS, near = [];
-  for (const L of lamps.values()) if (L[0] > x0 - 9 && L[0] < x0 + CS + 9 && L[2] > z0 - 9 && L[2] < z0 + CS + 9) near.push(L);
+  for (const L of lamps.values()) if (L[0] > x0 - 12 && L[0] < x0 + CS + 12 && L[2] > z0 - 12 && L[2] < z0 + CS + 12) near.push(L);
   let mh = SEA; for (let k = 0; k < 256; k++) if (c.hm[k] > mh) mh = c.hm[k]; mh = Math.min(H - 1, mh + 1);
   for (let y = 0; y <= mh; y++) for (let lz = 0; lz < 16; lz++) for (let lx = 0; lx < 16; lx++) {
     const id = c.b[((y << 4) + lz) * 16 + lx]; if (id === 0) continue; const x = x0 + lx, z = z0 + lz, isW = id === 15, T = BLOCKS[id].t;
-    if (id >= 150 && id < 190) { meshStair(O, x, y, z, id, near); continue; }
+    if ((id >= 150 && id < 190) || DECO[id]) { meshStair(O, x, y, z, id, near); continue; }
     for (let f = 0; f < 6; f++) { const F = FACES[f], nx = x + F.n[0], ny = y + F.n[1], nz = z + F.n[2], nb = getB(nx, ny, nz);
       if (isW) { if (nb !== 0) continue; } else if (OPQ[id]) { if (!TRANSP[nb]) continue; } else { if (nb === id || !TRANSP[nb]) continue; }
       const tile = T[F.k]; let sky = 1; if (!dim && ny >= 0) { const hm = getHM(nx, nz); if (hm >= 0 && ny <= hm) sky = Math.max(.42, 1 - .13 * (hm - ny + 1)); }
-      let bl = 0; for (const L of near) { const dx = L[0] - nx, dy = L[1] - ny, dz = L[2] - nz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d < 9) { const v = 1 - d / 9; bl = Math.max(bl, v * v * 1.15); } }
+      let bl = 0; for (const L of near) { const dx = L[0] - nx, dy = L[1] - ny, dz = L[2] - nz, d = Math.sqrt(dx * dx + dy * dy + dz * dz); if (d < 12) { const v = 1 - d / 12; bl = Math.max(bl, Math.min(1, v * 1.25)); } }
       bl = (id === 42 || id === 44 || id === 46 || (id >= 47 && id <= 49)) ? 1 : Math.min(1, bl); const tgt = isW ? Wt : O, base = tgt.p.length / 3, ao = [0, 0, 0, 0], u0 = (tile % 16) / 16, v1 = 1 - ((tile / 16) | 0) / 16;
       for (let k = 0; k < 4; k++) { const cc = F.v[k]; let py = y + cc[1]; if (isW && cc[1] === 1 && getB(x, y + 1, z) !== 15) py -= .12;
         if (!isW) { const sa = cc[F.A] ? 1 : -1, sb = cc[F.B] ? 1 : -1, ea = EAX[F.A], eb = EAX[F.B];
@@ -515,6 +518,8 @@ function buildAtlas2() {
     FILL(64, [40, 124, 134], 12); bord(64, '#e8f8ff'); FILL(65, [40, 124, 134], 12); bord(65, '#e8f8ff'); for (let i = 1; i < 15; i++) PX(65, i, 7, '#e8f8ff'); latch(65, '#ffd24a');
     FILL(66, [44, 26, 14], 8); bord(66, '#5a3a1a'); }
   FILL(78, [196, 52, 62], 14); for (let y = 1; y < 6; y++) for (let x = 2; x < 14; x++) PX(78, x, y, COL([240, 236, 228], 6)); FILL(79, [176, 132, 74], 12); for (let y = 0; y < 8; y++) for (let x = 0; x < 16; x++) PX(79, x, y, COL([196, 52, 62], (rr() - .5) * 14));
+  for (const [t, br, fl1, fl2] of [[80, '#7a5230', '#ff9a2a', '#ffe27a'], [81, '#5a4a6a', '#5fb8ff', '#e8f8ff']]) { for (let y = 9; y < 16; y++) for (let x = 7; x < 9; x++) PX(t, x, y, br); for (let y = 5; y < 9; y++) for (let x = 7; x < 9; x++) PX(t, x, y, y < 7 ? fl2 : fl1); }
+  FILL(82, [130, 205, 255], 10); for (let i = 0; i < 16; i++) { PX(82, i, 0, '#2a6a9a'); PX(82, i, 15, '#2a6a9a'); PX(82, 0, i, '#2a6a9a'); PX(82, 15, i, '#2a6a9a'); PX(82, i, 7, '#3a86c0'); PX(82, 7, i, '#3a86c0'); }
   { const bd = (t, c) => { for (let i = 0; i < 16; i++) { PX(t, i, 0, c); PX(t, i, 15, c); PX(t, 0, i, c); PX(t, 15, i, c); } }, wood = (t, v) => FILL(t, [176, 132, 74], v || 14);
     wood(67); for (let i = 0; i < 16; i++) { PX(67, i, 5, '#6a4420'); PX(67, i, 10, '#6a4420'); PX(67, 5, i, '#6a4420'); PX(67, 10, i, '#6a4420'); } bd(67, '#4a2e14');
     wood(68); bd(68, '#4a2e14'); for (let y = 3; y < 9; y++) { PX(68, 4, y, '#c9ccd2'); PX(68, 5, y, '#9aa0a8'); } for (let x = 8; x < 13; x++) { PX(68, x, 4, '#9aa0a8'); PX(68, x, 5, '#c9ccd2'); } for (let y = 9; y < 14; y++) PX(68, 11, y, '#6a4420');
@@ -549,6 +554,7 @@ function cubeIcon(g, id) { const T = BLOCKS[id].t; g.imageSmoothingEnabled = fal
   face(T[0], [.875, .4375, -.875, .4375, 16, 2], 0); face(T[1], [.875, .4375, 0, .875, 2, 9], .22); face(T[1], [.875, -.4375, 0, .875, 16, 16], .4); }
 function drawIcon(g, id) {
   g.clearRect(0, 0, 32, 32); const it = ITEMS[id]; if (!it) return; g.lineJoin = 'round'; g.lineCap = 'round';
+  if (DECO[id]) { const bl = id === 191 || id === 192; if (id === 17 || id === 192) { g.fillStyle = bl ? '#6fc2ee' : '#ffd36b'; g.fillRect(9, 11, 14, 16); g.strokeStyle = '#4a3a22'; g.lineWidth = 2; g.strokeRect(9, 11, 14, 16); g.beginPath(); g.moveTo(16, 11); g.lineTo(16, 5); g.stroke(); g.fillStyle = bl ? '#e8f8ff' : '#fff2b0'; g.fillRect(13, 15, 6, 8); } else { g.fillStyle = '#7a5230'; g.fillRect(14, 13, 4, 16); g.strokeStyle = '#14161c'; g.lineWidth = 1.2; g.strokeRect(14, 13, 4, 16); g.fillStyle = bl ? '#5fb8ff' : '#ff9a2a'; g.beginPath(); g.arc(16, 10, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = bl ? '#e8f8ff' : '#ffe27a'; g.beginPath(); g.arc(16, 10, 2.6, 0, Math.PI * 2); g.fill(); } return; }
   if (it.kind === 'block') { cubeIcon(g, id); return; }
   const poly = (pts, fill, st) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = st || '#14161c'; g.lineWidth = 1.6; g.stroke(); };
   const ln = (a, b, c, w) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = c; g.lineWidth = w; g.stroke(); };
@@ -606,8 +612,8 @@ function stream(px, pz, budget, rad) { const t0 = performance.now(), pcx = Math.
 function unloadFar(px, pz) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; for (const c of Array.from(chunkMap.values())) if (Math.max(Math.abs(c.cx - pcx), Math.abs(c.cz - pcz)) > RDIST + 3) unloadChunk(c); }
 function meshedNear(px, pz, rad) { const pcx = Math.floor(px) >> 4, pcz = Math.floor(pz) >> 4; let n = 0, t = 0; for (let dz = -rad; dz <= rad; dz++) for (let dx = -rad; dx <= rad; dx++) { if (dx * dx + dz * dz > rad * rad) continue; t++; const c = getChunk(pcx + dx, pcz + dz); if (c && c.meshed) n++; } return [n, t]; }
 function setBlock(x, y, z, id, rec) { const c = getChunk(x >> 4, z >> 4); if (!c || y < 1 || y >= H) return; const lx = x & 15, lz = z & 15, li = ((y << 4) + lz) * 16 + lx, old = c.b[li]; if (old === id) return;
-  c.b[li] = id; if (rec !== false) addEdit(x, y, z, id); if (MP && MP.on && !MP.applying && dim === 0 && rec !== false) mpSend({ t: 'b', x, y, z, id }); const lk = x + ',' + y + ',' + z; if (old === 17) lamps.delete(lk); if (id === 17) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
-  if (old === 17 || id === 17) markAround(x, z, 9); else { markDirty(c.cx, c.cz); if (lx === 0) markDirty(c.cx - 1, c.cz); if (lx === 15) markDirty(c.cx + 1, c.cz); if (lz === 0) markDirty(c.cx, c.cz - 1); if (lz === 15) markDirty(c.cx, c.cz + 1); } }
+  c.b[li] = id; if (rec !== false) addEdit(x, y, z, id); if (MP && MP.on && !MP.applying && dim === 0 && rec !== false) mpSend({ t: 'b', x, y, z, id }); const lk = x + ',' + y + ',' + z; if (isLamp(old)) lamps.delete(lk); if (isLamp(id)) lamps.set(lk, [x, y, z]); recalcHMc(c, lx, lz);
+  if (isLamp(old) || isLamp(id)) markAround(x, z, 12); else { markDirty(c.cx, c.cz); if (lx === 0) markDirty(c.cx - 1, c.cz); if (lx === 15) markDirty(c.cx + 1, c.cz); if (lz === 0) markDirty(c.cx, c.cz - 1); if (lz === 15) markDirty(c.cx, c.cz + 1); } }
 
 // ---------- ciel
 const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() } },
@@ -878,7 +884,7 @@ function blockCubeGeo(id) { if (cubeGeos[id]) return cubeGeos[id]; const O = { p
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(O.p), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(O.u), 2)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(O.c), 3)); g.setIndex(O.i); return (cubeGeos[id] = g); }
 const cubeMat = new THREE.MeshBasicMaterial({ map: atex, vertexColors: true, alphaTest: .5 });
 function iconTex(id) { if (spriteTex[id]) return spriteTex[id]; const c = document.createElement('canvas'); c.width = c.height = 32; drawIcon(c.getContext('2d'), id); const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return (spriteTex[id] = t); }
-function itemMesh(id, size) { if (ITEMS[id].kind === 'block') { const m = new THREE.Mesh(blockCubeGeo(id), cubeMat); m.scale.setScalar(size); return m; } const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: iconTex(id), transparent: true, alphaTest: .3, side: THREE.DoubleSide })); m.scale.setScalar(size * 1.5); return m; }
+function itemMesh(id, size) { if (ITEMS[id].kind === 'block' && !DECO[id]) { const m = new THREE.Mesh(blockCubeGeo(id), cubeMat); m.scale.setScalar(size); return m; } const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: iconTex(id), transparent: true, alphaTest: .3, side: THREE.DoubleSide })); m.scale.setScalar(size * 1.5); return m; }
 const drops = [];
 function dropItem(id, n, x, y, z, vx, vy, vz) { if (drops.length > 90) { const o = drops.shift(); scene.remove(o.m); } const m = itemMesh(id, .3); m.position.set(x, y, z); scene.add(m); drops.push({ id, n, x, y, z, vx: vx === undefined ? (Math.random() - .5) * 3 : vx, vy: vy === undefined ? 4 : vy, vz: vz === undefined ? (Math.random() - .5) * 3 : vz, age: 0, m, hw: .12, h: .25 }); }
 function updDrops(dt) { for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.age += dt; const dx = P.x - d.x, dy = P.y + .9 - d.y, dz = P.z - d.z, dist = Math.hypot(dx, dy, dz);
@@ -1030,7 +1036,7 @@ function tryUse() { if (target && screen === 'play') { const tb = getB(target.x,
   if (it.kind !== 'block' || !target || s.id === 15) return; const px = target.x + target.n[0], py = target.y + target.n[1], pz = target.z + target.n[2]; const cur = getB(px, py, pz); if (cur !== 0 && cur !== 15 && cur !== 42) return; if (py < 1 || py >= H) return;
   if (px < P.x + P.hw && px + 1 > P.x - P.hw && py < P.y + P.h && py + 1 > P.y && pz < P.z + P.hw && pz + 1 > P.z - P.hw) return;
   for (const m of mobs) if (px < m.x + m.hw && px + 1 > m.x - m.hw && py < m.y + m.h && py + 1 > m.y && pz < m.z + m.hw && pz + 1 > m.z - m.hw) return;
-  let pid = s.id; if (isStair(pid)) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), V = [[0, 1], [-1, 0], [0, -1], [1, 0]]; let bk = 0, bd = -9; V.forEach((v, i) => { const d = v[0] * fx + v[1] * fz; if (d > bd) { bd = d; bk = i; } }); const hy = P.y + 1.62 + dirVec()[1] * target.t - target.y, up = target.n[1] < 0 ? 1 : target.n[1] > 0 ? 0 : (hy > .5 ? 1 : 0); pid = 150 + (((pid - 150) >> 3) << 3) + bk + up * 4; }
+  if (DECO[s.id] && !isSolid(getB(px, py - 1, pz))) { toast('Pose ça sur un bloc.'); return; } let pid = s.id; if (isStair(pid)) { const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), V = [[0, 1], [-1, 0], [0, -1], [1, 0]]; let bk = 0, bd = -9; V.forEach((v, i) => { const d = v[0] * fx + v[1] * fz; if (d > bd) { bd = d; bk = i; } }); const hy = P.y + 1.62 + dirVec()[1] * target.t - target.y, up = target.n[1] < 0 ? 1 : target.n[1] > 0 ? 0 : (hy > .5 ? 1 : 0); pid = 150 + (((pid - 150) >> 3) << 3) + bk + up * 4; }
   setBlock(px, py, pz, pid); sfx('place', s.id); if (s.id === 52) chestRec(px, py, pz, 52, false); swing = .25; if (gm !== 'creatif') { s.n--; if (!s.n) inv[P.sel] = null; hudDirty = true; } if (s.id === 19 && gm !== 'creatif') { R.beacon++; toast('La Balise est posée !', 1); } }
 function checkQuests() { if (gm !== 'aventure') return; let ch = false; while (qi < QUESTS.length) { const q = QUESTS[qi], p = q[1](R); if (p[0] >= p[1]) { q[2].forEach(([id, n]) => { const left = addItem(id, n); if (left > 0) dropItem(id, left, P.x, P.y + 1, P.z); }); toast('Objectif accompli : ' + q[0], true); addCoins(15); sfx('quest'); qi++; P.hp = Math.min(20, P.hp + 4); ch = true; if (qi >= QUESTS.length) { profile.st.won = 1; checkUnlocks(); setScreen('win'); } } else break; } if (ch) hudDirty = true; }
 function checkUnlocks() { for (const s of SKINS) { if (!s.req || profile.unlocked[s.id]) continue; if (profile.st[s.req[0]] >= s.req[1]) { profile.unlocked[s.id] = 1; toast('Personnage débloqué : ' + s.n, true); sfx('unlock'); saveProfile(); if (screen === 'menu') renderSkins(); } } }
@@ -1161,7 +1167,7 @@ function matSound(m, k, kind) { const r = .9 + Math.random() * .2, v = k, pl = k
   else if (m === 'dirt') { nz(.2, .3 * v, 'lowpass', 1100 * r * pl, 380, .7); nz(.07, .12 * v, 'highpass', 2600, 2600, .5, .02); }
   else if (m === 'wood') { nz(.03, .34 * v, 'highpass', 1800 * r, 1400, .7); nz(.12, .3 * v, 'bandpass', 520 * r * pl, 260, 3.2); tone('triangle', 190 * r * pl, 95, .12, .16 * v); if (kind !== 'place') { nz(.05, .2 * v, 'bandpass', 1500 * r, 900, 2, .05); nz(.04, .16 * v, 'bandpass', 1100 * r, 700, 2, .11); } }
   else if (m === 'sand') { nz(.28, .24 * v, 'bandpass', 1500 * r, 800, .7); nz(.14, .16 * v, 'lowpass', 700, 350, .8); }
-  else if (m === 'glass') { for (let i = 0; i < (kind === 'place' ? 2 : 6); i++) tone('sine', 2200 + Math.random() * 3800, 1500, .14, .06 * v, 0, i * .02 + Math.random() * .05); nz(.16, .22 * v, 'highpass', 5200, 3000, .6); }
+  else if (m === 'glass') { if (kind === 'place') { for (let i = 0; i < 2; i++) tone('sine', 2200 + Math.random() * 3800, 1500, .14, .06 * v, 0, i * .02 + Math.random() * .05); nz(.1, .14 * v, 'highpass', 5200, 3000, .6); } else { nz(.03, .5 * v, 'highpass', 3000, 3000, .7); nz(.4, .2 * v, 'bandpass', 6500, 3200, 1.3, .01); for (let i = 0; i < 15; i++) tone('sine', 2600 + Math.random() * 5400, 1800 + Math.random() * 1600, .05 + Math.random() * .1, (.05 + Math.random() * .05) * v, 0, .012 + i * .022 + Math.random() * .03); } }
   else if (m === 'leaf') { nz(.2, .2 * v, 'bandpass', 2000 * r, 1100, .8); nz(.16, .14 * v, 'lowpass', 800, 400, .7); }
   else nz(.2, .22 * v, 'lowpass', 2600 * r, 900, .6); }
 
@@ -1621,7 +1627,7 @@ $('contBack').addEventListener('click', closeCont); $('pSet').addEventListener('
 const saveInfo = () => { const t = lastSave ? Math.max(0, Math.round((Date.now() - lastSave) / 1000)) : -1; $('saveInfo').textContent = t < 0 ? 'Pas encore sauvegardé pendant cette session. Sauvegarde automatique toutes les 20 s.' : 'Dernière sauvegarde : ' + (t < 5 ? 'à l\'instant' : t < 60 ? 'il y a ' + t + ' s' : 'il y a ' + Math.round(t / 60) + ' min') + '. Sauvegarde automatique toutes les 20 s.'; };
 $('invBack').addEventListener('click', () => { if (screen === 'inv') closeInv(); }); $('pSave').addEventListener('click', () => { if (saveGame(true)) { toast('Partie sauvegardée'); sfx('pick'); } saveInfo(); });
 setInterval(() => { if (screen === 'pause') saveInfo(); }, 1000);
-$('btnMp').addEventListener('click', () => { $('mp').hidden = false; mpStatus(''); }); $('mpBack').addEventListener('click', () => { $('mp').hidden = true; mpLeave(); }); $('mpHost').addEventListener('click', mpHost); $('mpJoin').addEventListener('click', mpJoin); $('pMic').addEventListener('click', mpMic);
+$('btnMp').addEventListener('click', () => { $('mp').hidden = false; mpStatus(''); }); $('mpBack').addEventListener('click', () => { $('mp').hidden = true; mpLeave(); }); $('mpHost').addEventListener('click', mpHost); $('mpJoin').addEventListener('click', mpJoin); $('pMic').addEventListener('click', mpMic); $('pOpen').addEventListener('click', mpOpen);
 $('pMenu').addEventListener('click', () => { saveGame(true); openMenu(); });
 $('btnRespawn').addEventListener('click', () => { respawn(); setScreen(isTouch ? 'play' : 'resume'); });
 $('btnWin').addEventListener('click', () => { setScreen(isTouch ? 'play' : 'resume'); });
@@ -1647,7 +1653,7 @@ async function startGame0(cont) {
   await loadWorld(sv ? sv.seed : MP && MP.fSeed != null ? MP.fSeed : (Math.random() * 1e9) | 0, sv ? sv.e : MP && MP.fE ? MP.fE : null, sv ? [sv.pos[0], sv.pos[2]] : null, undefined, sv); resetWeather(); retPos = (sv && sv.rp) || null; wyrmDown = !!(sv && sv.wd); wyrm = null; $('bossbar').hidden = true; $('ldTxt').textContent = 'Étape 2/4 : joueur…'; await nextFrame(); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
   CH.clear(); FU.clear(); P.xp = 0; P.lvl = 0; btnT.length = 0;
   if (sv) { sv.inv.forEach((s, i) => { inv[i] = s ? { id: s[0], n: s[1], d: s[2] == null ? undefined : s[2] } : null; }); P.xp = sv.xp || 0; P.lvl = sv.lvl || 0; (sv.pets || []).forEach(t => { if (MT[t]) { spawnMob(t, P.x + 1.5, P.y + .5, P.z + 1.5); const pm = mobs[mobs.length - 1]; pm.tame = 1; if (pm.collar) pm.collar.visible = true; } }); (sv.ch || []).forEach(([k, o, ss]) => CH.set(k, { o, s: ss.map(t => t ? { id: t[0], n: t[1] } : null) })); (sv.fu || []).forEach(([k, a, b, c, burn, bm, prog]) => FU.set(k, { i: a ? { id: a[0], n: a[1] } : null, f: b ? { id: b[0], n: b[1] } : null, o: c ? { id: c[0], n: c[1] } : null, burn: burn || 0, bm: bm || 1, prog: prog || 0 })); P.armor = sv.armor || P.armor; P.sel = sv.sel || 0; [P.x, P.y, P.z, P.yaw, P.pitch] = sv.pos; P.hp = sv.hp; P.hunger = sv.hunger; P.time = sv.time; qi = sv.qi || 0; R = Object.assign(R, sv.R || {}); P.flying = !!sv.fly; if (dim === 2 && !wyrmDown) spawnWyrm(); }
-  else { [P.x, P.y, P.z] = spawnPt; P.yaw = 0; P.pitch = 0; P.hp = 20; P.hunger = 20; P.sel = 0; P.time = .08; if (gm === 'creatif') [1, 2, 3, 8, 13, 17, 14, 6, 5, 150, 158, 166, 174, 182].forEach((id, i) => { inv[i] = { id, n: 64 }; }); else if (gm === 'aventure') { inv[0] = { id: IT.APPLE, n: 3 }; setTimeout(() => toast('Les Cubelands ont perdu leur Balise. Retrouve-la.', true), 800); } }
+  else { [P.x, P.y, P.z] = spawnPt; P.yaw = 0; P.pitch = 0; P.hp = 20; P.hunger = 20; P.sel = 0; P.time = .08; if (gm === 'creatif') [1, 2, 3, 8, 13, 17, 14, 6, 5, 150, 158, 166, 174, 182, 190, 191, 192].forEach((id, i) => { inv[i] = { id, n: 64 }; }); else if (gm === 'aventure') { inv[0] = { id: IT.APPLE, n: 3 }; setTimeout(() => toast('Les Cubelands ont perdu leur Balise. Retrouve-la.', true), 800); } }
   if (isTouch && window.innerHeight > window.innerWidth) toast('Astuce : tourne ton téléphone en paysage pour mieux jouer.'); P.fallPeak = P.y; $('ldTxt').textContent = 'Étape 3/4 : personnage…'; await nextFrame(); rebuildChar(); hudDirty = true; $('ldTxt').textContent = 'Étape 4/4 : créatures…'; await nextFrame(); setScreen(isTouch ? 'play' : 'resume'); showName(); for (let k = 0; k < 60; k++) trySpawn(true); }
 function openMenu() { mpLeave(); setScreen('menu'); renderModes(); renderSkins(); $('acctTxt').textContent = acct ? (acct.provider === 'google' ? 'Google · ' : '') + acct.name : ''; const pc = $('acctPic'); pc.hidden = !(acct && acct.pic); if (acct && acct.pic) pc.src = acct.pic; }
 
@@ -1684,7 +1690,7 @@ function mpData(conn, d) {
 function mpPeer(id, cb) {
   if (typeof Peer === 'undefined') { mpStatus('Impossible de charger le module réseau (connexion internet requise).'); return null; }
   const p = id ? new Peer(id) : new Peer(); MP.peer = p;
-  p.on('error', e => { mpStatus(e.type === 'unavailable-id' ? 'Ce code est déjà utilisé, réessaie.' : e.type === 'peer-unavailable' ? 'Salle introuvable : vérifie le code.' : 'Erreur réseau : ' + (e.type || e)); });
+  p.on('error', e => { if (MP.host && !MP.on) { MP.host = false; toast('Impossible d\'ouvrir la salle.'); } mpStatus(e.type === 'unavailable-id' ? 'Ce code est déjà utilisé, réessaie.' : e.type === 'peer-unavailable' ? 'Salle introuvable : vérifie le code.' : 'Erreur réseau : ' + (e.type || e)); });
   p.on('connection', c => mpReg(c));
   p.on('call', c => { c.answer(MP.stream || undefined); c.on('stream', s => mpVoiceIn(c.peer, s)); });
   p.on('open', () => cb(p)); return p; }
@@ -1692,6 +1698,8 @@ function mpHost() { mpLeave(true); const code = Math.random().toString(36).slice
   mpPeer('cubelands-' + code, () => { MP.on = true; mpStatus('Salle ' + code + ' ouverte. Donne ce code à tes amis.'); $('mpCode').textContent = code; $('mp').hidden = true; startGame(false); }); }
 function mpJoin() { const code = $('mpIn').value.trim().toUpperCase(); if (code.length < 4) { mpStatus('Entre le code de la salle.'); return; } mpLeave(true); MP.code = code; mpStatus('Connexion…');
   mpPeer(null, () => { const c = MP.peer.connect('cubelands-' + code, { reliable: true }); mpReg(c); setTimeout(() => { if (!MP.on) mpStatus('Salle introuvable ou injoignable.'); }, 9000); }); }
+function mpOpen() { if (MP.on) { toast('Salle déjà ouverte : code ' + MP.code, true); return; } const code = Math.random().toString(36).slice(2, 7).toUpperCase(); toast('Ouverture de la salle…');
+  MP.code = code; MP.host = true; const p = mpPeer('cubelands-' + code, () => { MP.on = true; $('mpCode').textContent = code; toast('Salle ouverte : code ' + code, true); }); if (!p) { MP.host = false; toast('Réseau indisponible.'); } }
 function mpLeave(keepUi) { MP.av.forEach(a => scene.remove(a.o.g)); MP.av.clear(); MP.voice.forEach(v => { try { v.pause(); v.srcObject = null; } catch (e) {} }); MP.voice.clear(); MP.conns.forEach(c => { try { c.close(); } catch (e) {} }); MP.conns.clear(); if (MP.peer) { try { MP.peer.destroy(); } catch (e) {} } MP.peer = null; MP.on = false; MP.host = false; MP.fSeed = null; MP.fE = null; if (MP.stream) { MP.stream.getTracks().forEach(t => t.stop()); MP.stream = null; } const b = $('pMic'); if (b) b.textContent = 'Micro : non'; $('mpCode').textContent = ''; if (!keepUi) mpStatus(''); }
 async function mpMic() { const b = $('pMic'); if (!MP.on) { toast('Le micro sert en multijoueur.'); return; } if (MP.stream) { MP.stream.getTracks().forEach(t => t.stop()); MP.stream = null; b.textContent = 'Micro : non'; return; }
   try { MP.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); b.textContent = 'Micro : oui'; MP.conns.forEach((c, id) => mpCall(id)); toast('Micro activé : tes amis t\'entendent.', true); } catch (e) { toast('Micro refusé ou indisponible.'); } }
