@@ -16,7 +16,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
 .btn:hover,.btn:focus-visible{background:var(--amber);outline:none}.btn.alt{background:rgba(242,238,227,.16);color:var(--bone)}.btn.alt:hover,.btn.alt:focus-visible{background:rgba(143,211,255,.3)}
 .btn[disabled]{opacity:.4;cursor:default}
 .card{background:var(--panel);box-shadow:inset 3px 0 0 var(--moss);padding:22px 24px 20px 28px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.wrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:rgba(255,255,255,.08);padding:8px 10px;border-radius:12px}.wrow .btn{padding:8px 12px;font-size:14px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 /* menu */
 #menu{background:linear-gradient(90deg,rgba(8,12,24,.9) 0,rgba(8,12,24,.55) 55%,rgba(8,12,24,.15));overflow:auto;gap:24px;padding:24px max(16px,env(safe-area-inset-left,0px));flex-wrap:wrap;align-content:center;justify-content:center}
 .menu-in{flex:1 1 440px;max-width:560px;display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -116,13 +116,13 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <button class="tb" id="tView" style="right:max(132px,env(safe-area-inset-right,0px));top:70px;width:46px;height:46px" type="button">VUE</button>
  <button class="tb" id="tPause" style="left:max(12px,env(safe-area-inset-left,0px));top:12px;width:40px;height:40px" type="button">II</button></div>
 <div id="uibar" hidden><b>Glisse les boutons où tu veux</b><button class="btn" id="uiDone" type="button">Terminé</button><button class="btn alt" id="uiReset" type="button">Remettre par défaut</button></div>
-<section id="menu" class="screen" hidden><div class="ver">v33.4-a</div>
+<section id="menu" class="screen" hidden><div class="ver">v33.5-a</div>
  <div class="menu-in">
   <h1 class="logo">CUBE<span>LANDS</span></h1>
   <p class="tag">Un monde de blocs infini à explorer, miner, bâtir et défendre. Douze biomes, trois modes, neuf personnages à débloquer, douze armures.</p>
   <div class="acctbar" id="acctBar"><img id="acctPic" alt="" hidden><b id="acctTxt"></b><button class="btn alt" id="btnAcct" type="button">Changer de compte</button></div>
   <div class="modes" id="modes"></div>
-  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button><button class="btn alt" id="btnMp" type="button">Multijoueur</button></div>
+  <div class="row"><button class="btn" id="btnPlay" type="button">Jouer</button><button class="btn alt" id="btnNew" type="button">Nouveau monde</button><button class="btn alt" id="btnWorlds" type="button">Mes mondes</button><button class="btn alt" id="btnMp" type="button">Multijoueur</button></div>
   <p class="keys"><kbd>ZQSD</kbd> / <kbd>WASD</kbd> bouger · <kbd>Espace</kbd> sauter · <kbd>Maj</kbd> courir · <kbd>E</kbd> sac et fabrication · <kbd>V</kbd> vue 3D · <kbd>1-9</kbd> barre d'objets · <kbd>F3</kbd> infos · Créatif : double-saut pour voler, <kbd>R</kbd> pour voler très vite. <kbd>Clic droit</kbd> sur un coffre, un four, un établi, une porte, une trappe ou un bouton pour l'utiliser ; sur un villageois pour vendre tes ressources ; avec de la viande sur un loup (ou du poisson sur un chat) pour l'apprivoiser.</p>
  </div>
  <aside class="chars card"><h2>Personnages</h2><div id="skinGrid"></div><p id="skinInfo"></p></aside>
@@ -138,9 +138,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <p class="note" id="acctErr"></p>
  <div id="acctList"></div>
 </div></section>
-<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v33.4-a</div></div>
+<div id="loading" class="screen"><div id="ldTxt">Chargement</div><div class="ld-bar"><i id="ldBar"></i></div><div class="ver">v33.5-a</div></div>
 <div id="resume" class="screen ovl" hidden><h2>Prêt ?</h2><p>Clique pour capturer la souris et jouer. Échap pour mettre en pause.</p><button class="btn" id="btnResume" type="button">Jouer</button></div>
-<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pOpen" type="button">Ouvrir aux amis</button><button class="btn alt" id="pMic" type="button">Micro : non</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="mpList" style="font-size:15px;opacity:.9"></p><p id="mpCode" style="font:700 26px var(--disp);letter-spacing:.2em;color:#ffd36b"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
+<div id="pause" class="screen ovl" hidden><h2>Pause</h2><div class="row" style="justify-content:center"><button class="btn" id="pResume" type="button">Reprendre</button><button class="btn" id="pShop" type="button">Boutique</button><button class="btn" id="pSave" type="button">Sauvegarder la partie</button><button class="btn alt" id="pRename" type="button">Renommer le monde</button><button class="btn alt" id="pOpen" type="button">Ouvrir aux amis</button><button class="btn alt" id="pMic" type="button">Micro : non</button><button class="btn alt" id="pSound" type="button">Son : oui</button><button class="btn alt" id="pSet" type="button">Réglages</button><button class="btn alt" id="pUi" type="button">Placer les boutons</button><button class="btn alt" id="pMenu" type="button">Sauvegarder et quitter</button></div><p id="mpList" style="font-size:15px;opacity:.9"></p><p id="mpCode" style="font:700 26px var(--disp);letter-spacing:.2em;color:#ffd36b"></p><p id="saveInfo" style="margin-top:14px;opacity:.75;font-size:14px"></p></div>
 <div id="settings" class="screen ovl" hidden><h2>Réglages</h2><div class="card set-in">
  <h3>Son</h3>
  <label>Volume général <input type="range" min="0" max="100" data-v="master"><b></b></label>
@@ -155,6 +155,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--bone);font-fami
  <label class="chk"><input type="checkbox" id="sHi"> Haute résolution (plus beau, plus lourd)</label>
 </div><button class="btn" id="sBack" type="button">Retour</button></div>
 <div id="mp" class="screen ovl" hidden><h2>Multijoueur</h2><p>Joue avec tes amis dans le même monde, avec la voix. Il faut internet.</p><div class="row" style="justify-content:center"><button class="btn" id="mpHost" type="button">Créer une salle</button></div><div class="row" style="justify-content:center"><input id="mpIn" maxlength="8" placeholder="CODE" autocapitalize="characters" style="font:700 22px var(--disp);width:9ch;text-align:center;padding:10px;border-radius:10px;border:2px solid #888;text-transform:uppercase"><button class="btn alt" id="mpJoin" type="button">Rejoindre</button></div><p id="mpMsg"></p><button class="btn alt" id="mpBack" type="button">Retour</button></div>
+<div id="worlds" class="screen ovl" hidden><h2>Mes mondes</h2><div id="wList" style="width:min(92vw,560px);max-height:58vh;overflow:auto;display:flex;flex-direction:column;gap:8px;text-align:left"></div><button class="btn alt" id="wBack" type="button">Retour</button></div>
 <div id="dead" class="screen ovl" hidden><h2>Tu es K.O.</h2><p id="deadTxt"></p><button class="btn" id="btnRespawn" type="button">Réapparaître</button></div>
 <div id="win" class="screen ovl" hidden><h2>Victoire !</h2><p>La Balise brille de nouveau sur les Cubelands. Un nouveau personnage t'attend dans le menu.</p><button class="btn" id="btnWin" type="button">Continuer l'exploration</button></div>
 <section id="inv" class="screen" hidden><button class="btn alt" id="invBack" type="button">← Retour</button><div class="invbox">
@@ -782,10 +783,18 @@ function loadProfile() { profile = { coins: 0, skin: 'explorer', unlocked: { exp
 const saveProfile = () => { if (acct) store.set(profKey(), JSON.stringify(profile)); };
 const skinById = id => SKINS.find(s => s.id === id) || SKINS[0];
 const saveKey = m => 'cubelands.save.v2.' + (acct ? acct.id + '.' : '') + m;
-let lastSave = 0;
+let lastSave = 0, curWorld = null, saveFailT = 0;
+const wIdxKey = () => 'cubelands.worlds.v1.' + (acct ? acct.id : 'guest'), wKey = id => 'cubelands.w.' + (acct ? acct.id : 'guest') + '.' + id;
+function wList() { try { const l = JSON.parse(store.get(wIdxKey()) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function wSaveList(l) { return store.set(wIdxKey(), JSON.stringify(l)); }
+function wMigrate() { if (!acct) return; GMODES.forEach(m => { const d = store.get(saveKey(m)); if (!d) return; const id = 'old' + m, l = wList(); if (!l.some(w => w.id === id)) { l.push({ id, name: 'Partie ' + MODES[m].n, gm: m, t: Date.now() - 1000 }); wSaveList(l); } if (store.set(wKey(id), d)) store.del(saveKey(m)); }); }
+function wNew(g) { const l = wList(); let n = 1; l.forEach(w => { const k = /^Monde (\d+)$/.exec(w.name); if (k) n = Math.max(n, +k[1] + 1); }); const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 4); l.unshift({ id, name: 'Monde ' + n, gm: g, t: Date.now() }); wSaveList(l); return id; }
+function wTouch() { if (!curWorld) return; const l = wList(), w = l.find(x => x.id === curWorld); if (w) { w.t = Date.now(); w.gm = gm; wSaveList(l); } }
+function wName() { const w = wList().find(x => x.id === curWorld); return w ? w.name : ''; }
 function saveGame(manual) { if (!worldReady || !acct || (MP && MP.on && !MP.host) || screen === 'menu' || screen === 'acct') return false; const e = flatEdits();
-  const ok = store.set(saveKey(gm), JSON.stringify({ dp: DEEP, seed: curSeed, e, inv: inv.map(s => s ? (s.d === undefined ? [s.id, s.n] : [s.id, s.n, s.d]) : 0), xp: P.xp, lvl: P.lvl, pets: mobs.filter(m => m.tame).map(m => m.type), ch: [...CH].map(([k, c]) => [k, c.o, c.s.map(t => t ? [t.id, t.n] : 0)]), fu: [...FU].map(([k, f]) => [k, f.i ? [f.i.id, f.i.n] : 0, f.f ? [f.f.id, f.f.n] : 0, f.o ? [f.o.id, f.o.n] : 0, f.burn, f.bm, f.prog]), armor: P.armor, sel: P.sel, pos: [P.x, P.y, P.z, P.yaw, P.pitch], dim, rp: retPos, d1: flatEdits(editsAll[1]), d2: flatEdits(editsAll[2]), wd: wyrmDown, hp: P.hp, hunger: P.hunger, time: P.time, qi, R, fly: P.flying })); saveProfile();
-  if (ok) { lastSave = Date.now(); const s = $('saveInd'); if (s) { s.textContent = '✔ Partie sauvegardée'; s.className = 'on'; clearTimeout(saveGame.t); saveGame.t = setTimeout(() => { s.className = ''; }, 1600); } }
+  const ok = store.set(curWorld ? wKey(curWorld) : saveKey(gm), JSON.stringify({ dp: DEEP, seed: curSeed, e, inv: inv.map(s => s ? (s.d === undefined ? [s.id, s.n] : [s.id, s.n, s.d]) : 0), xp: P.xp, lvl: P.lvl, pets: mobs.filter(m => m.tame).map(m => m.type), ch: [...CH].map(([k, c]) => [k, c.o, c.s.map(t => t ? [t.id, t.n] : 0)]), fu: [...FU].map(([k, f]) => [k, f.i ? [f.i.id, f.i.n] : 0, f.f ? [f.f.id, f.f.n] : 0, f.o ? [f.o.id, f.o.n] : 0, f.burn, f.bm, f.prog]), armor: P.armor, sel: P.sel, pos: [P.x, P.y, P.z, P.yaw, P.pitch], dim, rp: retPos, d1: flatEdits(editsAll[1]), d2: flatEdits(editsAll[2]), wd: wyrmDown, hp: P.hp, hunger: P.hunger, time: P.time, qi, R, fly: P.flying })); saveProfile();
+  if (!ok && Date.now() - saveFailT > 60000) { saveFailT = Date.now(); toast('Mémoire pleine : supprime d\'anciens mondes (Mes mondes).'); }
+  if (ok) { wTouch(); lastSave = Date.now(); const s = $('saveInd'); if (s) { s.textContent = '✔ Partie sauvegardée'; s.className = 'on'; clearTimeout(saveGame.t); saveGame.t = setTimeout(() => { s.className = ''; }, 1600); } }
   else if (manual) toast('Sauvegarde impossible : stockage du navigateur plein ou bloqué.', false);
   return ok; }
 
@@ -1485,7 +1494,7 @@ function renderHud() { hudDirty = false; hotbarEl.textContent = '';
 function showName() { const id = heldItem(); $('itemname').textContent = id ? ITEMS[id].n : ''; $('itemname').style.opacity = id ? 1 : 0; clearTimeout(nameT); nameT = setTimeout(() => { $('itemname').style.opacity = 0; }, 1600); }
 // menu
 function renderModes() { const el = $('modes'); el.textContent = ''; for (const m in MODES) { const b = document.createElement('button'); b.type = 'button'; b.className = 'mode' + (m === gm ? ' on' : ''); b.innerHTML = '<img alt="" src="' + iconURL(MODES[m].icon) + '"><span><b>' + MODES[m].n + '</b><br><small>' + MODES[m].d + '</small></span>'; b.addEventListener('click', () => { gm = m; renderModes(); }); el.appendChild(b); }
-  const has = !!store.get(saveKey(gm)); $('btnPlay').textContent = has ? 'Continuer' : 'Jouer'; $('btnNew').style.display = has ? '' : 'none'; }
+  wMigrate(); const all = wList(), ws = all.filter(w => w.gm === gm); $('btnPlay').textContent = ws.length ? 'Continuer' : 'Jouer'; $('btnNew').style.display = ws.length ? '' : 'none'; $('btnWorlds').textContent = 'Mes mondes (' + all.length + ')'; }
 function renderSkins() { const g = $('skinGrid'); g.textContent = ''; for (const s of SKINS) { const un = !!profile.unlocked[s.id], d = document.createElement('button'); d.type = 'button'; d.className = 'skin' + (un ? '' : ' lock') + (profile.skin === s.id ? ' on' : '');
     const c = document.createElement('canvas'); c.width = 64; c.height = 112; drawSkin2D(c, s, null); d.appendChild(c); const n = document.createElement('b'); n.textContent = un ? s.n : '???'; d.appendChild(n);
     if (!un) { const sm = document.createElement('small'); sm.textContent = s.req[2]; d.appendChild(sm); const bar = document.createElement('i'), u = document.createElement('u'); u.style.width = clamp(profile.st[s.req[0]] / s.req[1], 0, 1) * 100 + '%'; bar.appendChild(u); d.appendChild(bar); }
@@ -1609,8 +1618,16 @@ $('btnGoogle').addEventListener('click', () => {
   const go = () => { try { google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: r => { try { const u = jwtPayload(r.credential); loginAs({ id: 'g' + u.sub, name: u.name || u.email || 'Joueur', provider: 'google', pic: u.picture || '' }); enterGame(); } catch (e) { $('acctErr').textContent = 'Connexion Google échouée.'; } } }); google.accounts.id.prompt(); gisReady = true; } catch (e) { $('acctErr').textContent = 'Connexion Google indisponible.'; } };
   if (window.google && window.google.accounts) go(); else { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = go; s.onerror = () => { $('acctErr').textContent = 'Impossible de joindre Google (hors ligne ?).'; }; document.head.appendChild(s); } });
 $('btnAcct').addEventListener('click', () => { saveGame(); logout(); openAcct(); });
-$('btnPlay').addEventListener('click', () => { tryLandscape(); startGame(!!store.get(saveKey(gm))); });
-$('btnNew').addEventListener('click', () => { const b = $('btnNew'); if (b.dataset.ok === '1') { store.del(saveKey(gm)); b.dataset.ok = ''; renderModes(); tryLandscape(); startGame(false); } else { b.dataset.ok = '1'; b.textContent = 'Confirmer : effacer'; setTimeout(() => { b.dataset.ok = ''; b.textContent = 'Nouveau monde'; }, 3000); } });
+$('btnPlay').addEventListener('click', () => { tryLandscape(); const ws = wList().filter(w => w.gm === gm).sort((a, b) => b.t - a.t); if (ws.length) startGame(true, ws[0].id); else startGame(false); });
+$('btnNew').addEventListener('click', () => { tryLandscape(); startGame(false); });
+function renderWorlds() { const box = $('wList'); box.textContent = ''; wMigrate(); const l = wList().sort((a, b) => b.t - a.t); if (!l.length) { const p = document.createElement('p'); p.textContent = 'Aucun monde pour le moment. Lance une partie : elle sera enregistrée toute seule.'; box.appendChild(p); return; }
+  l.forEach(w => { const r = document.createElement('div'); r.className = 'wrow'; const d = new Date(w.t), nm = document.createElement('span'); nm.innerHTML = '<b></b><br><small></small>'; nm.firstChild.textContent = w.name; nm.querySelector('small').textContent = MODES[w.gm].n + ' · ' + d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); r.appendChild(nm);
+    const mk = (t, f, alt) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (alt ? ' alt' : ''); b.textContent = t; b.addEventListener('click', f); r.appendChild(b); };
+    mk('Jouer', () => { $('worlds').hidden = true; tryLandscape(); startGame(true, w.id); });
+    mk('Renommer', () => { const v = prompt('Nouveau nom du monde', w.name); if (v && v.trim()) { const l2 = wList(), x = l2.find(q => q.id === w.id); if (x) { x.name = v.trim().slice(0, 30); wSaveList(l2); } renderWorlds(); } }, 1);
+    mk('Suppr.', () => { if (confirm('Supprimer « ' + w.name + ' » ? C\'est définitif.')) { store.del(wKey(w.id)); wSaveList(wList().filter(q => q.id !== w.id)); renderWorlds(); renderModes(); } }, 1); box.appendChild(r); }); }
+$('btnWorlds').addEventListener('click', () => { renderWorlds(); $('worlds').hidden = false; }); $('wBack').addEventListener('click', () => { $('worlds').hidden = true; renderModes(); });
+$('pRename').addEventListener('click', () => { if (!curWorld) { toast('Rien à renommer ici.'); return; } const v = prompt('Nom du monde', wName()); if (v && v.trim()) { const l = wList(), x = l.find(q => q.id === curWorld); if (x) { x.name = v.trim().slice(0, 30); wSaveList(l); toast('Monde renommé : ' + x.name, true); saveInfo(); } } });
 $('btnResume').addEventListener('click', () => { initAudio(); setScreen('play'); requestLock(); });
 $('pResume').addEventListener('click', () => { setScreen('play'); requestLock(); });
 $('pSound').addEventListener('click', () => { soundOn = !soundOn; $('pSound').textContent = 'Son : ' + (soundOn ? 'oui' : 'non'); applyVol(); });
@@ -1624,14 +1641,14 @@ $('sRd').addEventListener('input', () => { SET.rd = +$('sRd').value; $('sRdV').t
 $('sFov').addEventListener('input', () => { SET.fov = +$('sFov').value; $('sFovV').textContent = SET.fov + '°'; applyGfx(); saveSet(); });
 $('sHi').addEventListener('change', () => { SET.hi = $('sHi').checked; applyGfx(); saveSet(); });
 $('contBack').addEventListener('click', closeCont); $('pSet').addEventListener('click', () => { syncSet(); setScreen('settings'); }); $('sBack').addEventListener('click', () => setScreen('pause'));
-const saveInfo = () => { const t = lastSave ? Math.max(0, Math.round((Date.now() - lastSave) / 1000)) : -1; $('saveInfo').textContent = t < 0 ? 'Pas encore sauvegardé pendant cette session. Sauvegarde automatique toutes les 20 s.' : 'Dernière sauvegarde : ' + (t < 5 ? 'à l\'instant' : t < 60 ? 'il y a ' + t + ' s' : 'il y a ' + Math.round(t / 60) + ' min') + '. Sauvegarde automatique toutes les 20 s.'; };
+const saveInfo = () => { const wn = wName(); const t = lastSave ? Math.max(0, Math.round((Date.now() - lastSave) / 1000)) : -1; $('saveInfo').textContent = (wn ? '« ' + wn + ' » · ' : '') + (t < 0 ? 'Pas encore sauvegardé pendant cette session. Sauvegarde automatique toutes les 5 min.' : 'Dernière sauvegarde : ' + (t < 5 ? 'à l\'instant' : t < 60 ? 'il y a ' + t + ' s' : 'il y a ' + Math.round(t / 60) + ' min') + '. Sauvegarde automatique toutes les 5 min.'); };
 $('invBack').addEventListener('click', () => { if (screen === 'inv') closeInv(); }); $('pSave').addEventListener('click', () => { if (saveGame(true)) { toast('Partie sauvegardée'); sfx('pick'); } saveInfo(); });
 setInterval(() => { if (screen === 'pause') saveInfo(); }, 1000);
 $('btnMp').addEventListener('click', () => { $('mp').hidden = false; mpStatus(''); }); $('mpBack').addEventListener('click', () => { $('mp').hidden = true; mpLeave(); }); $('mpHost').addEventListener('click', mpHost); $('mpJoin').addEventListener('click', mpJoin); $('pMic').addEventListener('click', mpMic); $('pOpen').addEventListener('click', mpOpen);
 $('pMenu').addEventListener('click', () => { saveGame(true); openMenu(); });
 $('btnRespawn').addEventListener('click', () => { respawn(); setScreen(isTouch ? 'play' : 'resume'); });
 $('btnWin').addEventListener('click', () => { setScreen(isTouch ? 'play' : 'resume'); });
-window.addEventListener('pagehide', () => saveGame()); document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); }); setInterval(() => { if (screen === 'play') saveGame(); }, 20000);
+window.addEventListener('pagehide', () => saveGame()); document.addEventListener('visibilitychange', () => { if (document.hidden) saveGame(); }); setInterval(() => { if (screen === 'play') saveGame(); }, 300000);
 window.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') { e.preventDefault(); if (screen === 'play' || screen === 'pause') { if (saveGame(true)) toast('Partie sauvegardée'); } } });
 
 // ---------- chargement du monde
@@ -1647,9 +1664,10 @@ async function loadWorld(seed, e, center, rad, sv) { rad = rad === undefined ? L
   for (let k = 0; k < 500; k++) { stream(cx, cz, 26, rad); const [n, t] = meshedNear(cx, cz, rad), [n1, t1] = meshedNear(cx, cz, 1), el = performance.now() - t0;
     set((el > 6000 ? 'Appareil lent, encore un instant…' : 'Sculpture du relief…') + ' ' + n + '/' + t, Math.max(n / t, Math.min(.95, el / 9000)));
     if (n >= t || (n1 >= t1 && el > 2500) || (el > 12000 && getChunk(cx >> 4, cz >> 4))) break; await nextFrame(); } worldReady = true; }
-async function startGame(cont) { try { await startGame0(cont); } catch (e) { try { $('ldTxt').textContent = 'Erreur : ' + e.message + ' ' + ((e.stack || '').split('\n')[1] || '').slice(-70); } catch (_) {} } }
-async function startGame0(cont) {
-  initAudio(); setScreen('loading'); let sv = null; if (cont) { try { sv = JSON.parse(store.get(saveKey(gm))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
+async function startGame(cont, wid) { try { await startGame0(cont, wid); setTimeout(() => { try { saveGame(false); } catch (e) {} }, 3500); } catch (e) { try { $('ldTxt').textContent = 'Erreur : ' + e.message + ' ' + ((e.stack || '').split('\n')[1] || '').slice(-70); } catch (_) {} } }
+async function startGame0(cont, wid) {
+  if (MP && MP.on && !MP.host) curWorld = null; else if (cont && wid) { const w = wList().find(x => x.id === wid); if (w) gm = w.gm; curWorld = wid; } else curWorld = wNew(gm);
+  initAudio(); setScreen('loading'); let sv = null; if (cont && wid) { try { sv = JSON.parse(store.get(wKey(wid))); if (sv && !sv.dp) { for (let i = 1; i < sv.e.length; i += 4) sv.e[i] += DEEP; sv.pos[1] += DEEP; sv.dp = DEEP; } } catch (e) { sv = null; } }
   await loadWorld(sv ? sv.seed : MP && MP.fSeed != null ? MP.fSeed : (Math.random() * 1e9) | 0, sv ? sv.e : MP && MP.fE ? MP.fE : null, sv ? [sv.pos[0], sv.pos[2]] : null, undefined, sv); resetWeather(); retPos = (sv && sv.rp) || null; wyrmDown = !!(sv && sv.wd); wyrm = null; $('bossbar').hidden = true; $('ldTxt').textContent = 'Étape 2/4 : joueur…'; await nextFrame(); resetRun(); inv = new Array(36).fill(null); P.armor = [0, 0, 0, 0]; P.flying = false; P.vx = P.vy = P.vz = 0; P.invul = 2; thirdPerson = false; brk.p = 0;
   CH.clear(); FU.clear(); P.xp = 0; P.lvl = 0; btnT.length = 0;
   if (sv) { sv.inv.forEach((s, i) => { inv[i] = s ? { id: s[0], n: s[1], d: s[2] == null ? undefined : s[2] } : null; }); P.xp = sv.xp || 0; P.lvl = sv.lvl || 0; (sv.pets || []).forEach(t => { if (MT[t]) { spawnMob(t, P.x + 1.5, P.y + .5, P.z + 1.5); const pm = mobs[mobs.length - 1]; pm.tame = 1; if (pm.collar) pm.collar.visible = true; } }); (sv.ch || []).forEach(([k, o, ss]) => CH.set(k, { o, s: ss.map(t => t ? { id: t[0], n: t[1] } : null) })); (sv.fu || []).forEach(([k, a, b, c, burn, bm, prog]) => FU.set(k, { i: a ? { id: a[0], n: a[1] } : null, f: b ? { id: b[0], n: b[1] } : null, o: c ? { id: c[0], n: c[1] } : null, burn: burn || 0, bm: bm || 1, prog: prog || 0 })); P.armor = sv.armor || P.armor; P.sel = sv.sel || 0; [P.x, P.y, P.z, P.yaw, P.pitch] = sv.pos; P.hp = sv.hp; P.hunger = sv.hunger; P.time = sv.time; qi = sv.qi || 0; R = Object.assign(R, sv.R || {}); P.flying = !!sv.fly; if (dim === 2 && !wyrmDown) spawnWyrm(); }
